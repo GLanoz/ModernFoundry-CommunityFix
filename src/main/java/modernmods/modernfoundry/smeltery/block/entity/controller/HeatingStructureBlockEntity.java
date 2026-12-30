@@ -10,7 +10,6 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -63,7 +62,6 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Consumer;
 
 import static modernmods.hilt.util.RetexturedHelper.TAG_TEXTURE;
 
@@ -124,8 +122,6 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
   private int expandCounter = 0;
   /** If true, structure will check for an update next tick */
   private boolean structureUpdateQueued = false;
-  /** Only an observed component removal can eject items, never a failed scan alone. */
-  @Nullable private BlockPos removedComponent;
   /** If true, fluids have changed since the last update and should be synced to the client, synced at most once every 4 ticks */
   private boolean fluidUpdateQueued = false;
   /** Cache of the bounds for the case of no structure */
@@ -138,8 +134,6 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
   private final List<WeakReference<IDisplayFluidListener>> fluidDisplayListeners = new ArrayList<>();
 
   /* Misc helpers */
-  /** Function to drop an item */
-  protected final Consumer<ItemStack> dropItem = this::dropItem;
   /** Fluid being displayed in the block model */
   private FluidStack displayFluid = FluidStack.EMPTY;
 
@@ -290,24 +284,6 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
     tick = (tick + 1) % 20;
   }
 
-  /**
-   * Drops an item into the level
-   * @param stack  Item to drop
-   */
-  protected void dropItem(ItemStack stack) {
-    assert level != null;
-    if (!level.isClientSide && !stack.isEmpty()) {
-      double x = (double)(level.random.nextFloat() * 0.5F) + 0.25D;
-      double y = (double)(level.random.nextFloat() * 0.5F) + 0.25D;
-      double z = (double)(level.random.nextFloat() * 0.5F) + 0.25D;
-      BlockPos pos = this.worldPosition.relative(getBlockState().getValue(ControllerBlock.FACING));
-      ItemEntity itementity = new ItemEntity(level, (double)pos.getX() + x, (double)pos.getY() + y, (double)pos.getZ() + z, stack);
-      itementity.setDefaultPickUpDelay();
-      level.addFreshEntity(itementity);
-    }
-  }
-
-
   /* Load */
 
   @Override
@@ -368,6 +344,9 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
    */
   protected void setStructure(@Nullable StructureData structure) {
     this.structure = structure;
+    if (structure == null) {
+      meltingInventory.resize(0);
+    }
     fuelModule.clearFluidListeners();
   }
 
@@ -380,8 +359,6 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
     }
     boolean wasFormed = getBlockState().getValue(ControllerBlock.IN_STRUCTURE);
     StructureData oldStructure = structure;
-    BlockPos removed = removedComponent;
-    removedComponent = null;
     StructureData newStructure = multiblock.detectMultiblock(level, worldPosition, getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING));
 
     // update block state
@@ -421,16 +398,6 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
         oldStructure.clearMaster(this);
       }
       setStructure(null);
-      // A smaller valid structure already handles overflow in setStructure.
-      // For a real collapse detach all slots before spawning any item entities.
-      if (wasFormed && oldStructure != null && removed != null
-          && level.hasChunksAt(oldStructure.getMinPos(), oldStructure.getMaxPos())
-          && multiblock.shouldUpdate(level, oldStructure, removed, level.getBlockState(removed))
-          && level.getBlockEntity(worldPosition) == this) {
-        meltingInventory.resize(0, dropItem);
-        BlockState current = getBlockState();
-        level.sendBlockUpdated(worldPosition, current, current, Block.UPDATE_CLIENTS);
-      }
     }
 
     // update the error position, we do on both success and failure for the sake of expanding positions
@@ -460,9 +427,6 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
 
     assert level != null;
     if (multiblock.shouldUpdate(level, structure, pos, state)) {
-      if (!level.isClientSide && !worldPosition.equals(pos) && structure.contains(pos)) {
-        removedComponent = pos.immutable();
-      }
       updateStructure();
     }
   }

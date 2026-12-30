@@ -123,7 +123,7 @@ public class SmelteryBlockEntity extends HeatingStructureBlockEntity {
       int dx = structure.getInnerX(), dy = structure.getInnerY(), dz = structure.getInnerZ();
       int size = dx * dy * dz;
       tank.setCapacity(CAPACITY_PER_BLOCK * size);
-      meltingInventory.resize(size, dropItem);
+      meltingInventory.resize(size);
       // fuel rate: every 15 blocks in the wall makes the fuel cost 1 more
       // perimeter: 2 of the X and the Z wall, one of the floor
       fuelRate = 1 + ((2 * (dx * dy) + 2 * (dy * dz) + (dx * dz))) / BLOCKS_PER_FUEL;

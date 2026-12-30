@@ -77,9 +77,8 @@ public class HeatingStructureContainerMenu extends TriggeringMultiModuleContaine
     HeatingStructureBlockEntity structure = getTileEntityFromBuf(buf, HeatingStructureBlockEntity.class);
     if (structure != null && buf.readableBytes() > 0) {
       int slots = buf.readVarInt();
-      if (slots >= 0 && slots != structure.getMeltingInventory().getSlots()) {
-        structure.getMeltingInventory().resize(slots, stack -> {});
-      }
+      int active = buf.isReadable() ? buf.readVarInt() : slots;
+      structure.getMeltingInventory().syncClientSlots(slots, active);
     }
     return structure;
   }

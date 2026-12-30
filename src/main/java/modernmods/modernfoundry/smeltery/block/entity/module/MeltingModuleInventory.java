@@ -41,6 +41,8 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
   protected final IFluidHandler fluidHandler;
   /** Array of modules containing each slot */
   private MeltingModule[] modules;
+  /** Occupied slots beyond the current structure capacity remain extractable. */
+  private int activeSlots;
   /** If true, module cannot be resized */
   private final boolean strictSize;
   /** Number of nuggets to produce when melting an ore */
@@ -57,6 +59,7 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
     this.parent = parent;
     this.fluidHandler = fluidHandler;
     this.modules = new MeltingModule[size];
+    this.activeSlots = size;
     this.oreRate = oreRate;
     this.strictSize = size != 0;
   }
@@ -94,7 +97,7 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
 
   @Override
   public boolean isItemValid(int slot, ItemStack stack) {
-    return true;
+    return slot >= 0 && slot < activeSlots;
   }
 
   /** Returns true if a slot is defined in the array */
@@ -148,36 +151,38 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
     return modules[slot];
   }
 
-  /**
-   * Resizes the module to a new size
-   * @param newSize        New size
-   * @param stackConsumer  Consumer for any stacks that no longer fit
-   * @throws IllegalStateException  If this inventory cannot be resized
-   */
-  public void resize(int newSize, Consumer<ItemStack> stackConsumer) {
+  public int getActiveSlots() {
+    return activeSlots;
+  }
+
+  /** Structure changes never eject items. Keep the original slot and progress until extraction or expansion. */
+  public void resize(int newSize) {
     if (strictSize) {
       throw new IllegalStateException("Cannot resize this melting module inventory");
     }
-    if (newSize > MAX_SIZE) {
-      newSize = MAX_SIZE;
+    int capacity = Math.clamp(newSize, 0, MAX_SIZE);
+    int length = Math.max(capacity, modules.length);
+    while (length > capacity && getStackInSlot(length - 1).isEmpty()) {
+      length--;
     }
-    // nothing to do
-    if (newSize == modules.length) {
+    if (length != modules.length) {
+      modules = Arrays.copyOf(modules, length);
+    } else if (capacity == activeSlots) {
       return;
     }
-    // A drop can synchronously trigger another structure check or inventory read.
-    // Publish the new slots first so discarded items are no longer accessible.
-    MeltingModule[] previous = modules;
-    modules = Arrays.copyOf(previous, newSize);
+    activeSlots = capacity;
     parent.setChangedFast();
-    for (int i = newSize; i < previous.length; i++) {
-      MeltingModule removed = previous[i];
-      if (removed != null && !removed.getStack().isEmpty()) {
-        stackConsumer.accept(removed.getStack());
-      }
-    }
   }
 
+  /** The server supplies the exact menu layout, including any extraction-only slots. */
+  public void syncClientSlots(int slots, int active) {
+    if (!strictSize && slots >= 0 && slots <= MAX_SIZE && active >= 0 && active <= slots) {
+      if (modules.length != slots) {
+        modules = Arrays.copyOf(modules, slots);
+      }
+      activeSlots = active;
+    }
+  }
 
   /* Item handling */
 
@@ -217,7 +222,7 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
     if (stack.isEmpty()) {
       return ItemStack.EMPTY;
     }
-    if (slot < 0 || slot >= getSlots()) {
+    if (!isItemValid(slot, stack)) {
       return stack;
     }
 
@@ -262,7 +267,8 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
    * @return  True if a slot can heat
    */
   public boolean canHeat(int temperature) {
-    for (MeltingModule module : modules) {
+    for (int i = 0; i < activeSlots; i++) {
+      MeltingModule module = modules[i];
       if (module != null && module.canHeatItem(temperature)) {
         return true;
       }
@@ -290,7 +296,8 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
    * @param temperature  Heating structure temperature
    */
   public void heatItems(int temperature, int rate) {
-    for (MeltingModule module : modules) {
+    for (int i = 0; i < activeSlots; i++) {
+      MeltingModule module = modules[i];
       if (module != null) {
         module.heatItem(temperature, rate);
       }
@@ -301,7 +308,8 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
    * Cools down all items in the inventory, used when there is no fuel
    */
   public void coolItems() {
-    for (MeltingModule module : modules) {
+    for (int i = 0; i < activeSlots; i++) {
+      MeltingModule module = modules[i];
       if (module != null) {
         module.coolItem();
       }
@@ -327,14 +335,14 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
     for (int i = 0; i < modules.length; i++) {
       if (modules[i] != null && !modules[i].getStack().isEmpty()) {
         CompoundTag moduleTag = modules[i].writeToTag(registries);
-        moduleTag.putByte(TAG_SLOT, (byte)i);
+        writeIndex(moduleTag, TAG_SLOT, i);
         list.add(moduleTag);
       }
     }
     if (!list.isEmpty()) {
       nbt.put(TAG_ITEMS, list);
     }
-    nbt.putByte(TAG_SIZE, (byte)modules.length);
+    writeIndex(nbt, TAG_SIZE, modules.length);
     return nbt;
   }
 
@@ -353,7 +361,8 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
    */
   public void readFromTag(CompoundTag nbt, HolderLookup.Provider registries) {
     if (!strictSize) {
-      int newSize = nbt.getByte(TAG_SIZE) & 255;
+      int newSize = Math.clamp(readIndex(nbt, TAG_SIZE), 0, MAX_SIZE);
+      activeSlots = 0; // Restored by setStructure only for a formed controller.
       if (newSize != modules.length) {
         modules = Arrays.copyOf(modules, newSize);
       }
@@ -368,8 +377,8 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
     ListTag list = nbt.getList(TAG_ITEMS, Tag.TAG_COMPOUND);
     for (int i = 0; i < list.size(); i++) {
       CompoundTag item = list.getCompound(i);
-      if (item.contains(TAG_SLOT, Tag.TAG_BYTE)) {
-        int slot = item.getByte(TAG_SLOT) & 255;
+      if (item.contains(TAG_SLOT, Tag.TAG_BYTE) || item.contains(TAG_SLOT, Tag.TAG_INT)) {
+        int slot = readIndex(item, TAG_SLOT);
         if (validSlot(slot)) {
           getModule(slot).readFromTag(item, registries);
         }
@@ -377,6 +386,19 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
     }
   }
 
+
+  // Preserve unsigned byte saves while allowing inventories larger than 255 slots.
+  private static void writeIndex(CompoundTag tag, String key, int value) {
+    if (value <= 255) {
+      tag.putByte(key, (byte)value);
+    } else {
+      tag.putInt(key, value);
+    }
+  }
+
+  private static int readIndex(CompoundTag tag, String key) {
+    return tag.contains(key, Tag.TAG_BYTE) ? tag.getByte(key) & 255 : tag.getInt(key);
+  }
 
   /* Container sync */
 

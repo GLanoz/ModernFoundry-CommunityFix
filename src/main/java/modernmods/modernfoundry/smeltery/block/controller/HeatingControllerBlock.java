@@ -50,7 +50,10 @@ public abstract class HeatingControllerBlock extends ControllerBlock {
             serverPlayer.openMenu(container, buffer -> {
               buffer.writeBlockPos(pos);
               BlockEntityHelper.get(HeatingStructureBlockEntity.class, world, pos)
-                .ifPresent(te -> buffer.writeVarInt(te.getMeltingInventory().getSlots()));
+                .ifPresent(te -> {
+                  buffer.writeVarInt(te.getMeltingInventory().getSlots());
+                  buffer.writeVarInt(te.getMeltingInventory().getActiveSlots());
+                });
             });
             if (player.containerMenu instanceof BaseContainerMenu<?> menu) {
               menu.syncOnOpen(serverPlayer);
