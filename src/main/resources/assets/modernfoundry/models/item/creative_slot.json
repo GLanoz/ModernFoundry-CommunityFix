@@ -2,8 +2,12 @@
   "loader": "hilt:nbt_key",
   "parent": "neoforge:item/default",
   "textures": {
-    "default": "modernfoundry:item/slot/default"
+    "slotless": "modernfoundry:item/slot/slotless",
+    "upgrades": "modernfoundry:item/slot/mf_fix_gold",
+    "abilities": "modernfoundry:item/slot/mf_fix_gold",
+    "souls": "modernfoundry:item/materials/hollow_gem",
+    "defense": "modernfoundry:item/slot/defense",
+    "default": "modernfoundry:item/slot/mf_fix_gold"
   },
-  "nbt_key": "slot",
-  "extra_textures_key": "modernfoundry:creative_slot"
+  "nbt_key": "slot"
 }

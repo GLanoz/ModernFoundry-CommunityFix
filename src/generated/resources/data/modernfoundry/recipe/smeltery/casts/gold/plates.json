@@ -2,7 +2,13 @@
   "type": "modernfoundry:casting_table",
   "id": "modernfoundry:smeltery/casts/gold/plates",
   "cast": {
-    "tag": "c:plates"
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "c:plates"
+    },
+    "subtracted": {
+      "item": "modernfoundry:large_plate"
+    }
   },
   "cast_consumed": true,
   "neoforge:conditions": [

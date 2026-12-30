@@ -154,7 +154,7 @@ public class ModifiableArrow extends AbstractArrow implements ToolProjectile, Re
     this.knockback += knockback;
   }
 
-  public void setPierceLevel(byte pierceLevel) {
+  public void addPierceLevel(byte pierceLevel) {
     AbstractArrowAccess.setPierceLevel(this, (byte)(getPierceLevel() + pierceLevel));
   }
 

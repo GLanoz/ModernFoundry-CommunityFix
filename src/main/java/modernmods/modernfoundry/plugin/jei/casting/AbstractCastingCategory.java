@@ -93,15 +93,12 @@ public abstract class AbstractCastingCategory implements IRecipeCategory<IDispla
   @Override
   public void setRecipe(IRecipeLayoutBuilder builder, IDisplayableCastingRecipe recipe, IFocusGroup focuses) {
     List<ItemStack> outputs = recipe.getOutputs();
-    IRecipeSlotBuilder output = builder.addSlot(RecipeIngredientRole.OUTPUT, 93, 18).addItemStacks(recipe.getOutputs());
+    IRecipeSlotBuilder output = builder.addSlot(RecipeIngredientRole.OUTPUT, 93, 18).addItemStacks(outputs);
     // items
     List<ItemStack> casts = recipe.getCastItems();
+    IRecipeSlotBuilder cast = null;
     if (!casts.isEmpty()) {
-      IRecipeSlotBuilder cast = builder.addSlot(recipe.isConsumed() ? RecipeIngredientRole.INPUT : RecipeIngredientRole.CATALYST, 38, 19).addItemStacks(casts);
-      // if the same size, tie a focus link to the output and cast; means we have material variants on both
-      if (outputs.size() > 1 && casts.size() == outputs.size()) {
-        builder.createFocusLink(output, cast);
-      }
+      cast = builder.addSlot(recipe.isConsumed() ? RecipeIngredientRole.INPUT : RecipeIngredientRole.CATALYST, 38, 19).addItemStacks(casts);
     }
 
     // fluids
@@ -123,7 +120,19 @@ public abstract class AbstractCastingCategory implements IRecipeCategory<IDispla
            .setFluidRenderer(1, false, 6, h)
            .addIngredients(NeoForgeTypes.FLUID_STACK, inputs);
 
-    builder.createFocusLink(tank, faucet);
+    // Only link lists aligned by the recipe. Equal lengths alone do not imply a match.
+    boolean linkFluid = recipe.linkFluidsToOutput() && inputs.size() == outputs.size();
+    boolean linkCast = cast != null && recipe.linkCastToOutput() && outputs.size() > 1 && casts.size() == outputs.size();
+    if (linkFluid && linkCast) {
+      builder.createFocusLink(tank, faucet, output, cast);
+    } else if (linkFluid) {
+      builder.createFocusLink(tank, faucet, output);
+    } else {
+      builder.createFocusLink(tank, faucet);
+      if (linkCast) {
+        builder.createFocusLink(output, cast);
+      }
+    }
   }
 
   @Nullable

@@ -11,7 +11,13 @@
     "tag": "modernfoundry:casts/red_sand"
   },
   "pattern": {
-    "tag": "c:plates"
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "c:plates"
+    },
+    "subtracted": {
+      "item": "modernfoundry:large_plate"
+    }
   },
   "result": "modernfoundry:plate_red_sand_cast"
 }

@@ -41,7 +41,7 @@ public record ArrowPierceModule(LevelingInt amount, ModifierCondition<IToolStack
     if (condition.matches(tool, modifier) && arrow instanceof ModifiableArrow modifiableArrow) {
       int amount = this.amount.compute(modifier.getEffectiveLevel());
       if (amount > 0) {
-        modifiableArrow.setPierceLevel((byte) amount);
+        modifiableArrow.addPierceLevel((byte) amount);
       }
     }
   }
