@@ -124,6 +124,8 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
   private int expandCounter = 0;
   /** If true, structure will check for an update next tick */
   private boolean structureUpdateQueued = false;
+  /** Only an observed component removal can eject items, never a failed scan alone. */
+  @Nullable private BlockPos removedComponent;
   /** If true, fluids have changed since the last update and should be synced to the client, synced at most once every 4 ticks */
   private boolean fluidUpdateQueued = false;
   /** Cache of the bounds for the case of no structure */
@@ -378,6 +380,8 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
     }
     boolean wasFormed = getBlockState().getValue(ControllerBlock.IN_STRUCTURE);
     StructureData oldStructure = structure;
+    BlockPos removed = removedComponent;
+    removedComponent = null;
     StructureData newStructure = multiblock.detectMultiblock(level, worldPosition, getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING));
 
     // update block state
@@ -417,6 +421,16 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
         oldStructure.clearMaster(this);
       }
       setStructure(null);
+      // A smaller valid structure already handles overflow in setStructure.
+      // For a real collapse detach all slots before spawning any item entities.
+      if (wasFormed && oldStructure != null && removed != null
+          && level.hasChunksAt(oldStructure.getMinPos(), oldStructure.getMaxPos())
+          && multiblock.shouldUpdate(level, oldStructure, removed, level.getBlockState(removed))
+          && level.getBlockEntity(worldPosition) == this) {
+        meltingInventory.resize(0, dropItem);
+        BlockState current = getBlockState();
+        level.sendBlockUpdated(worldPosition, current, current, Block.UPDATE_CLIENTS);
+      }
     }
 
     // update the error position, we do on both success and failure for the sake of expanding positions
@@ -446,6 +460,9 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
 
     assert level != null;
     if (multiblock.shouldUpdate(level, structure, pos, state)) {
+      if (!level.isClientSide && !worldPosition.equals(pos) && structure.contains(pos)) {
+        removedComponent = pos.immutable();
+      }
       updateStructure();
     }
   }
