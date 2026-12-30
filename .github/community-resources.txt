@@ -131,3 +131,4 @@ data/modernfoundry/recipe/smeltery/casts/gold/plates.json
 data/modernfoundry/recipe/smeltery/casts/red_sand/molding/plates.json
 data/modernfoundry/recipe/smeltery/casts/sand/molding/plates.json
 data/neoforge/loot_modifiers/global_loot_modifiers.json
+data/minecraft/tags/block/climbable.json
