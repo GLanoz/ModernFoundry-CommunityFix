@@ -165,18 +165,17 @@ public class MeltingModuleInventory implements IItemHandlerModifiable {
     if (newSize == modules.length) {
       return;
     }
-    // if shrinking, drop extra items
-    if (newSize < modules.length) {
-      for (int i = newSize; i < modules.length; i++) {
-        if (modules[i] != null && !modules[i].getStack().isEmpty()) {
-          stackConsumer.accept(modules[i].getStack());
-        }
+    // A drop can synchronously trigger another structure check or inventory read.
+    // Publish the new slots first so discarded items are no longer accessible.
+    MeltingModule[] previous = modules;
+    modules = Arrays.copyOf(previous, newSize);
+    parent.setChangedFast();
+    for (int i = newSize; i < previous.length; i++) {
+      MeltingModule removed = previous[i];
+      if (removed != null && !removed.getStack().isEmpty()) {
+        stackConsumer.accept(removed.getStack());
       }
     }
-
-    // resize the module array
-    modules = Arrays.copyOf(modules, newSize);
-    parent.setChangedFast();
   }
 
 
