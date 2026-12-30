@@ -1,5 +1,11 @@
 package modernmods.modernfoundry.library.tools.item;
 
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import modernmods.modernfoundry.smeltery.block.entity.component.TankBlockEntity;
+import modernmods.modernfoundry.library.tools.capability.fluid.ToolTankHelper;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import lombok.Getter;
@@ -360,8 +366,36 @@ public class ModifiableItem extends TieredItem implements IModifiableDisplay {
     return player == null || !volatileData.getBoolean(DEFER_OFFHAND) || player.getOffhandItem().isEmpty();
   }
   
+  /** Transfer only the volume accepted by a Foundry tank on the server. */
+  private static boolean mfPour(ItemStack stack, UseOnContext context) {
+    Player player = context.getPlayer();
+    if (player == null || !player.isShiftKeyDown() || stack.getCount() != 1) return false;
+    Level level = context.getLevel();
+    BlockPos pos = context.getClickedPos();
+    BlockEntity target = level.getBlockEntity(pos);
+    if (!(target instanceof TankBlockEntity)) return false;
+    ToolStack tool = ToolStack.from(stack);
+    ToolTankHelper helper = ToolTankHelper.TANK_HELPER;
+    int capacity = helper.getCapacity(tool);
+    if (capacity <= 0) return false;
+    FluidStack fluid = helper.getFluid(tool);
+    if (fluid == null || fluid.isEmpty() || fluid.getAmount() > capacity) return false;
+    IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, level.getBlockState(pos), target, context.getClickedFace());
+    if (tank == null) return false;
+    if (level.isClientSide) return true;
+    int accepted = tank.fill(fluid.copy(), IFluidHandler.FluidAction.EXECUTE);
+    if (accepted > 0) {
+      FluidStack rest = fluid.copy();
+      rest.shrink(accepted);
+      helper.setFluid(tool, rest);
+      tool.updateStack(stack, true);
+    }
+    return true;
+  }
+
   @Override
   public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+    if (mfPour(stack, context)) return InteractionResult.SUCCESS;
     if (stack.getCount() == 1) {
       ToolStack tool = ToolStack.from(stack);
       InteractionHand hand = context.getHand();

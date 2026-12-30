@@ -8,11 +8,11 @@ plugins {
 }
 
 
-version =minecraft_version + "-" + mod_version + "-" + tag_lanzador
+version = mod_version
 group = mod_group_id
 
 base {
-    archivesName = mod_name
+    archivesName = 'ModernFoundry'
 }                                                          
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
