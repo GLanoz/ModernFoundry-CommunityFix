@@ -1,0 +1,36 @@
+name: Community build
+on:
+  push:
+    branches: [community-fixes-1.6.2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile and package with bundled dependencies
+        run: bash gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx4G clean jarJar --stacktrace
+      - name: Verify packaged mod
+        id: verify
+        shell: bash
+        run: |
+          version=$(sed -n 's/^mod_version=//p' gradle.properties | tr -d '\r')
+          jar="build/libs/ModernFoundry-$version.jar"
+          python3 .github/check_community.py "$jar" "$version"
+          echo "jar=$jar" >> "$GITHUB_OUTPUT"
+          sha256sum "$jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModernFoundry-${{ github.sha }}
+          path: ${{ steps.verify.outputs.jar }}
+          if-no-files-found: error
