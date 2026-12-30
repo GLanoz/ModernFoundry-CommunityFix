@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "modernfoundry:casts/gold"
+            "items": "#modernfoundry:casts/gold"
           }
         ]
       },

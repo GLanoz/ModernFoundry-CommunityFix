@@ -5,13 +5,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:ambidextrous"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:ambidextrous"
+                  }
+                }
               }
             }
           }
@@ -23,13 +27,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:aqua_affinity"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:aqua_affinity"
+                  }
+                }
               }
             }
           }
@@ -41,13 +49,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:autosmelt"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:autosmelt"
+                  }
+                }
               }
             }
           }
@@ -59,13 +71,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:ballista"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:ballista"
+                  }
+                }
               }
             }
           }
@@ -77,13 +93,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:blocking"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:blocking"
+                  }
+                }
               }
             }
           }
@@ -95,13 +115,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:bonking"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:bonking"
+                  }
+                }
               }
             }
           }
@@ -113,13 +137,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:bouncy"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:bouncy"
+                  }
+                }
               }
             }
           }
@@ -131,13 +159,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:boundless"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:boundless"
+                  }
+                }
               }
             }
           }
@@ -149,13 +181,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:brushing"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:brushing"
+                  }
+                }
               }
             }
           }
@@ -167,13 +203,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:bucketing"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:bucketing"
+                  }
+                }
               }
             }
           }
@@ -185,13 +225,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:bulk_quiver"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:bulk_quiver"
+                  }
+                }
               }
             }
           }
@@ -203,13 +247,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:bursting"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:bursting"
+                  }
+                }
               }
             }
           }
@@ -221,13 +269,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:channeling"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:channeling"
+                  }
+                }
               }
             }
           }
@@ -239,13 +291,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:crafting_table"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:crafting_table"
+                  }
+                }
               }
             }
           }
@@ -257,13 +313,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:crystalshot"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:crystalshot"
+                  }
+                }
               }
             }
           }
@@ -275,13 +335,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:double_jump"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:double_jump"
+                  }
+                }
               }
             }
           }
@@ -293,13 +357,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:drill_attack"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:drill_attack"
+                  }
+                }
               }
             }
           }
@@ -311,13 +379,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:dual_wielding"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:dual_wielding"
+                  }
+                }
               }
             }
           }
@@ -329,13 +401,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:exchanging"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:exchanging"
+                  }
+                }
               }
             }
           }
@@ -347,13 +423,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:expanded"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:expanded"
+                  }
+                }
               }
             }
           }
@@ -365,13 +445,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:firestarter"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:firestarter"
+                  }
+                }
               }
             }
           }
@@ -383,13 +467,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:flamewake"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:flamewake"
+                  }
+                }
               }
             }
           }
@@ -401,13 +489,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:flinging"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:flinging"
+                  }
+                }
               }
             }
           }
@@ -419,13 +511,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:frost_walker"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:frost_walker"
+                  }
+                }
               }
             }
           }
@@ -437,13 +533,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:gilded"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:gilded"
+                  }
+                }
               }
             }
           }
@@ -455,13 +555,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:glowing"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:glowing"
+                  }
+                }
               }
             }
           }
@@ -473,13 +577,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:grapple"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:grapple"
+                  }
+                }
               }
             }
           }
@@ -491,13 +599,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:luck"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:luck"
+                  }
+                }
               }
             }
           }
@@ -509,13 +621,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:melting"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:melting"
+                  }
+                }
               }
             }
           }
@@ -527,13 +643,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:multishot"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:multishot"
+                  }
+                }
               }
             }
           }
@@ -545,13 +665,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:parrying"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:parrying"
+                  }
+                }
               }
             }
           }
@@ -563,13 +687,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:pathing"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:pathing"
+                  }
+                }
               }
             }
           }
@@ -581,13 +709,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:pockets"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:pockets"
+                  }
+                }
               }
             }
           }
@@ -599,13 +731,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:protection"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:protection"
+                  }
+                }
               }
             }
           }
@@ -617,13 +753,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:reach"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:reach"
+                  }
+                }
               }
             }
           }
@@ -635,13 +775,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:reflecting"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:reflecting"
+                  }
+                }
               }
             }
           }
@@ -653,13 +797,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:returning"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:returning"
+                  }
+                }
               }
             }
           }
@@ -671,13 +819,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:silky"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:silky"
+                  }
+                }
               }
             }
           }
@@ -689,13 +841,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:slimeball"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:slimeball"
+                  }
+                }
               }
             }
           }
@@ -707,13 +863,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:sliver"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:sliver"
+                  }
+                }
               }
             }
           }
@@ -725,13 +885,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:slurping"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:slurping"
+                  }
+                }
               }
             }
           }
@@ -743,13 +907,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:snowdrift"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:snowdrift"
+                  }
+                }
               }
             }
           }
@@ -761,13 +929,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:soul_belt"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:soul_belt"
+                  }
+                }
               }
             }
           }
@@ -779,13 +951,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:spilling"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:spilling"
+                  }
+                }
               }
             }
           }
@@ -797,13 +973,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:spitting"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:spitting"
+                  }
+                }
               }
             }
           }
@@ -815,13 +995,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:splashing"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:splashing"
+                  }
+                }
               }
             }
           }
@@ -833,13 +1017,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:springing"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:springing"
+                  }
+                }
               }
             }
           }
@@ -851,13 +1039,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:strength"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:strength"
+                  }
+                }
               }
             }
           }
@@ -869,13 +1061,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:stripping"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:stripping"
+                  }
+                }
               }
             }
           }
@@ -887,13 +1083,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:throwing"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:throwing"
+                  }
+                }
               }
             }
           }
@@ -905,13 +1105,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:tilling"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:tilling"
+                  }
+                }
               }
             }
           }
@@ -923,13 +1127,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:tool_belt"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:tool_belt"
+                  }
+                }
               }
             }
           }
@@ -941,13 +1149,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:trick_quiver"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:trick_quiver"
+                  }
+                }
               }
             }
           }
@@ -959,13 +1171,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:unbreakable"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:unbreakable"
+                  }
+                }
               }
             }
           }
@@ -977,13 +1193,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:warping"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:warping"
+                  }
+                }
               }
             }
           }
@@ -995,13 +1215,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:wetting"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:wetting"
+                  }
+                }
               }
             }
           }
@@ -1013,13 +1237,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_modifier",
-              "check": "upgrades",
-              "modifier": {
-                "type": "modernfoundry:single",
-                "modifier": "modernfoundry:wings"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_modifier",
+                  "check": "upgrades",
+                  "modifier": {
+                    "type": "modernfoundry:single",
+                    "modifier": "modernfoundry:wings"
+                  }
+                }
               }
             }
           }

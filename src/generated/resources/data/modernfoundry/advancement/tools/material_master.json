@@ -5,10 +5,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:amethyst_bronze"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:amethyst_bronze"
+                }
+              }
             }
           }
         ]
@@ -19,10 +23,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:bamboo"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:bamboo"
+                }
+              }
             }
           }
         ]
@@ -33,10 +41,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:blazewood"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:blazewood"
+                }
+              }
             }
           }
         ]
@@ -47,10 +59,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:blazing_bone"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:blazing_bone"
+                }
+              }
             }
           }
         ]
@@ -61,10 +77,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:bone"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:bone"
+                }
+              }
             }
           }
         ]
@@ -75,10 +95,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:chorus"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:chorus"
+                }
+              }
             }
           }
         ]
@@ -89,10 +113,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:cinderslime"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:cinderslime"
+                }
+              }
             }
           }
         ]
@@ -103,10 +131,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:cobalt"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:cobalt"
+                }
+              }
             }
           }
         ]
@@ -117,10 +149,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:copper"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:copper"
+                }
+              }
             }
           }
         ]
@@ -131,10 +167,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:darkthread"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:darkthread"
+                }
+              }
             }
           }
         ]
@@ -145,10 +185,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:enderslime_vine"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:enderslime_vine"
+                }
+              }
             }
           }
         ]
@@ -159,10 +203,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:flint"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:flint"
+                }
+              }
             }
           }
         ]
@@ -173,10 +221,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:hepatizon"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:hepatizon"
+                }
+              }
             }
           }
         ]
@@ -187,10 +239,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:ichorskin"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:ichorskin"
+                }
+              }
             }
           }
         ]
@@ -201,10 +257,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:iron"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:iron"
+                }
+              }
             }
           }
         ]
@@ -215,10 +275,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:jeweled_hide"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:jeweled_hide"
+                }
+              }
             }
           }
         ]
@@ -229,10 +293,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:knightmetal"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:knightmetal"
+                }
+              }
             }
           }
         ]
@@ -243,10 +311,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:knightslime"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:knightslime"
+                }
+              }
             }
           }
         ]
@@ -257,10 +329,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:leather"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:leather"
+                }
+              }
             }
           }
         ]
@@ -271,10 +347,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:manyullyn"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:manyullyn"
+                }
+              }
             }
           }
         ]
@@ -285,10 +365,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:nahuatl"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:nahuatl"
+                }
+              }
             }
           }
         ]
@@ -299,10 +383,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:necrotic_bone"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:necrotic_bone"
+                }
+              }
             }
           }
         ]
@@ -313,10 +401,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:pig_iron"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:pig_iron"
+                }
+              }
             }
           }
         ]
@@ -327,10 +419,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:queens_slime"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:queens_slime"
+                }
+              }
             }
           }
         ]
@@ -341,10 +437,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:rock"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:rock"
+                }
+              }
             }
           }
         ]
@@ -355,10 +455,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:rose_gold"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:rose_gold"
+                }
+              }
             }
           }
         ]
@@ -369,10 +473,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:scorched_stone"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:scorched_stone"
+                }
+              }
             }
           }
         ]
@@ -383,10 +491,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:seared_stone"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:seared_stone"
+                }
+              }
             }
           }
         ]
@@ -397,10 +509,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:skyslime_vine"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:skyslime_vine"
+                }
+              }
             }
           }
         ]
@@ -411,10 +527,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:slimeskin"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:slimeskin"
+                }
+              }
             }
           }
         ]
@@ -425,10 +545,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:slimesteel"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:slimesteel"
+                }
+              }
             }
           }
         ]
@@ -439,10 +563,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:slimewood"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:slimewood"
+                }
+              }
             }
           }
         ]
@@ -453,10 +581,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:string"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:string"
+                }
+              }
             }
           }
         ]
@@ -467,10 +599,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:twisting_vine"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:twisting_vine"
+                }
+              }
             }
           }
         ]
@@ -481,10 +617,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:vine"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:vine"
+                }
+              }
             }
           }
         ]
@@ -495,10 +635,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:weeping_vine"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:weeping_vine"
+                }
+              }
             }
           }
         ]
@@ -509,10 +653,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:whitestone"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:whitestone"
+                }
+              }
             }
           }
         ]
@@ -523,10 +671,14 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:has_material",
-              "material": "modernfoundry:wood"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:has_material",
+                  "material": "modernfoundry:wood"
+                }
+              }
             }
           }
         ]

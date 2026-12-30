@@ -5,21 +5,25 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:tag",
-                  "tag": "modernfoundry:modifiable/ranged/bows"
-                },
-                {
-                  "type": "modernfoundry:stat_in_range",
-                  "max": 1.0,
-                  "min": 1.0,
-                  "stat": "modernfoundry:accuracy"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:tag",
+                      "tag": "modernfoundry:modifiable/ranged/bows"
+                    },
+                    {
+                      "type": "modernfoundry:stat_in_range",
+                      "max": 1.0,
+                      "min": 1.0,
+                      "stat": "modernfoundry:accuracy"
+                    }
+                  ]
                 }
-              ]
+              }
             }
           }
         ]

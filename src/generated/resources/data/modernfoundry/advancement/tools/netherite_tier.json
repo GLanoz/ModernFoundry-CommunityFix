@@ -5,13 +5,17 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "modernfoundry:stat_in_set",
-              "stat": "modernfoundry:harvest_tier",
-              "values": [
-                "minecraft:netherite"
-              ]
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "modernfoundry:stat_in_set",
+                  "stat": "modernfoundry:harvest_tier",
+                  "values": [
+                    "minecraft:netherite"
+                  ]
+                }
+              }
             }
           }
         ]

@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "modernfoundry:casts/single_use/blank"
+            "items": "#modernfoundry:casts/single_use/blank"
           }
         ]
       },

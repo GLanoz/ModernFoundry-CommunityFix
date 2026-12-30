@@ -5,22 +5,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:blaze"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:blaze"
                 }
-              ]
+              }
             }
           }
         ]
@@ -31,22 +35,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:bone"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:bone"
                 }
-              ]
+              }
             }
           }
         ]
@@ -57,22 +65,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:copper"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:copper"
                 }
-              ]
+              }
             }
           }
         ]
@@ -83,22 +95,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:darkthread"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:darkthread"
                 }
-              ]
+              }
             }
           }
         ]
@@ -109,22 +125,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:dragon_scale"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:dragon_scale"
                 }
-              ]
+              }
             }
           }
         ]
@@ -135,22 +155,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:ender_pearl"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:ender_pearl"
                 }
-              ]
+              }
             }
           }
         ]
@@ -161,22 +185,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:gold"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:gold"
                 }
-              ]
+              }
             }
           }
         ]
@@ -187,22 +215,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:gunpowder"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:gunpowder"
                 }
-              ]
+              }
             }
           }
         ]
@@ -213,22 +245,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:ice"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:ice"
                 }
-              ]
+              }
             }
           }
         ]
@@ -239,22 +275,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:iron"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:iron"
                 }
-              ]
+              }
             }
           }
         ]
@@ -265,22 +305,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:knightmetal"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:knightmetal"
                 }
-              ]
+              }
             }
           }
         ]
@@ -291,22 +335,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:leather"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:leather"
                 }
-              ]
+              }
             }
           }
         ]
@@ -317,22 +365,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:necrotic_bone"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:necrotic_bone"
                 }
-              ]
+              }
             }
           }
         ]
@@ -343,22 +395,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:pig_iron"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:pig_iron"
                 }
-              ]
+              }
             }
           }
         ]
@@ -369,22 +425,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:rose_gold"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:rose_gold"
                 }
-              ]
+              }
             }
           }
         ]
@@ -395,22 +455,26 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:set",
-                  "items": [
-                    "modernfoundry:slime_helmet"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:set",
+                      "items": [
+                        "modernfoundry:slime_helmet"
+                      ]
+                    },
+                    {
+                      "type": "modernfoundry:has_material",
+                      "index": 0,
+                      "material": "modernfoundry:string"
+                    }
                   ]
-                },
-                {
-                  "type": "modernfoundry:has_material",
-                  "index": 0,
-                  "material": "modernfoundry:string"
                 }
-              ]
+              }
             }
           }
         ]

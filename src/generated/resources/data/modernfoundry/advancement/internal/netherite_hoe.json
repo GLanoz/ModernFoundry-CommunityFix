@@ -4,23 +4,27 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:tag",
-                  "tag": "modernfoundry:modifiable/interactable/right"
-                },
-                {
-                  "type": "modernfoundry:tool_action",
-                  "action": "till"
-                },
-                {
-                  "type": "modernfoundry:has_volatile_key",
-                  "key": "modernfoundry:netherite"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:tag",
+                      "tag": "modernfoundry:modifiable/interactable/right"
+                    },
+                    {
+                      "type": "modernfoundry:tool_action",
+                      "action": "till"
+                    },
+                    {
+                      "type": "modernfoundry:has_volatile_key",
+                      "key": "modernfoundry:netherite"
+                    }
+                  ]
                 }
-              ]
+              }
             }
           }
         ]

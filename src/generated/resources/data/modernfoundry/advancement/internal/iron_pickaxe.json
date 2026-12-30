@@ -4,26 +4,30 @@
       "conditions": {
         "items": [
           {
-            "type": "modernfoundry:tool_stack",
-            "predicate": {
-              "type": "hilt:and",
-              "predicates": [
-                {
-                  "type": "hilt:tag",
-                  "tag": "modernfoundry:modifiable/harvest"
-                },
-                {
-                  "type": "modernfoundry:tool_action",
-                  "action": "pickaxe_dig"
-                },
-                {
-                  "type": "modernfoundry:stat_in_set",
-                  "stat": "modernfoundry:harvest_tier",
-                  "values": [
-                    "minecraft:iron"
+            "items": "#modernfoundry:modifiable",
+            "predicates": {
+              "modernfoundry:tool_stack": {
+                "predicate": {
+                  "type": "hilt:and",
+                  "predicates": [
+                    {
+                      "type": "hilt:tag",
+                      "tag": "modernfoundry:modifiable/harvest"
+                    },
+                    {
+                      "type": "modernfoundry:tool_action",
+                      "action": "pickaxe_dig"
+                    },
+                    {
+                      "type": "modernfoundry:stat_in_set",
+                      "stat": "modernfoundry:harvest_tier",
+                      "values": [
+                        "minecraft:iron"
+                      ]
+                    }
                   ]
                 }
-              ]
+              }
             }
           }
         ]
