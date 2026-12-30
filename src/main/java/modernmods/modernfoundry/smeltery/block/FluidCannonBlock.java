@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import modernmods.hilt.block.InventoryBlock;
+import modernmods.modernfoundry.shared.block.OwnedInventoryBlock;
 import modernmods.modernfoundry.smeltery.block.component.SearedTankBlock;
 import modernmods.modernfoundry.smeltery.block.entity.FluidCannonBlockEntity;
 import modernmods.modernfoundry.smeltery.block.entity.FluidCannonBlockEntity.IFluidCannon;
@@ -87,7 +87,7 @@ public class FluidCannonBlock extends SearedTankBlock implements IFluidCannon, E
   @Override
   public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving) {
     if (state.getBlock() != newState.getBlock() && world.getBlockEntity(pos) instanceof FluidCannonBlockEntity cannon) {
-      InventoryBlock.dropInventoryItems(world, pos, cannon.getItemHandler());
+      OwnedInventoryBlock.dropOwned(world, pos, cannon.getItemHandler());
     }
     super.onRemove(state, world, pos, newState, isMoving);
   }

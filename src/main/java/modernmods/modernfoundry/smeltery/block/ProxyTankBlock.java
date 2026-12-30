@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import modernmods.hilt.block.InventoryBlock;
+import modernmods.modernfoundry.shared.block.OwnedInventoryBlock;
 import modernmods.modernfoundry.smeltery.block.entity.ProxyTankBlockEntity;
 
 import javax.annotation.Nullable;
@@ -116,7 +116,7 @@ public class ProxyTankBlock extends Block implements EntityBlock {
   @Override
   public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving) {
     if (state.getBlock() != newState.getBlock() && world.getBlockEntity(pos) instanceof ProxyTankBlockEntity tank) {
-      InventoryBlock.dropInventoryItems(world, pos, tank.getItemTank());
+      OwnedInventoryBlock.dropOwned(world, pos, tank.getItemTank());
     }
     super.onRemove(state, world, pos, newState, isMoving);
   }

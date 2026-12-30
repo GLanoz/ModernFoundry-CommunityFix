@@ -155,3 +155,9 @@ data/modernfoundry/advancement/tools/tinker_tool.json
 data/modernfoundry/advancement/tools/upgrade_slots.json
 data/modernfoundry/advancement/world/slime_collector.json
 data/modernfoundry/advancement/world/slimeskull.json
+data/modernfoundry/loot_table/blocks/foundry_controller.json
+data/modernfoundry/loot_table/blocks/smeltery_controller.json
+data/modernfoundry/loot_table/blocks/seared_melter.json
+data/modernfoundry/loot_table/blocks/scorched_alloyer.json
+data/modernfoundry/loot_table/blocks/seared_channel.json
+data/modernfoundry/loot_table/blocks/scorched_channel.json

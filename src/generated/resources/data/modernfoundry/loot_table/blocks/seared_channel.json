@@ -11,7 +11,20 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "modernfoundry:seared_channel"
+          "name": "modernfoundry:seared_channel",
+          "functions": [
+            {
+              "function": "minecraft:copy_custom_data",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "op": "replace",
+                  "source": "tank",
+                  "target": "foundry_contents"
+                }
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1.0

@@ -29,6 +29,7 @@ public class HeaterBlockEntity extends NameableBlockEntity implements ILegacyCap
   private static final String TAG_ITEM = "item";
   private static final Component TITLE = TConstruct.makeTranslation("gui", "heater");
 
+  @lombok.Getter
   private final HeaterItemHandler itemHandler = new HeaterItemHandler(this);
   private final LazyOptional<IItemHandler> itemCapability = LazyOptional.of(() -> itemHandler);
 
