@@ -1,5 +1,7 @@
 package modernmods.modernfoundry.smeltery.block;
 
+import net.neoforged.neoforge.items.IItemHandler;
+import net.minecraft.world.Containers;
 import modernmods.hilt.util.BlockEntityHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,7 +29,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import modernmods.modernfoundry.shared.block.OwnedInventoryBlock;
+import modernmods.hilt.block.InventoryBlock;
 import modernmods.modernfoundry.library.utils.NBTTags;
 import modernmods.modernfoundry.library.utils.TagUtil;
 import modernmods.modernfoundry.smeltery.block.component.SearedTankBlock;
@@ -39,7 +41,7 @@ import javax.annotation.Nullable;
 
 import static modernmods.modernfoundry.smeltery.block.component.SearedTankBlock.LIGHT;
 
-public class CastingTankBlock extends OwnedInventoryBlock implements ITankBlock, EntityBlock {
+public class CastingTankBlock extends InventoryBlock implements ITankBlock, EntityBlock {
   public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
   public CastingTankBlock(Properties properties) {
@@ -160,5 +162,19 @@ public class CastingTankBlock extends OwnedInventoryBlock implements ITankBlock,
   @Override
   public int getCapacity() {
     return CastingTankBlockEntity.DEFAULT_CAPACITY;
+  }
+
+  @Override
+  public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+    if (!level.isClientSide && !state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof CastingTankBlockEntity owner) {
+      Containers.dropContents(level, pos, owner);
+      owner.clearContent();
+    }
+    super.onRemove(state, level, pos, next, moving);
+  }
+
+  @Override
+  protected void dropInventoryItems(BlockState state, Level level, BlockPos pos, IItemHandler handler) {
+    // Already handled the old owner. Hilt may now see the replacement's inventory.
   }
 }

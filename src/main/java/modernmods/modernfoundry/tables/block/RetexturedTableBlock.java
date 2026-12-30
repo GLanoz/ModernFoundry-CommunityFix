@@ -1,5 +1,8 @@
 package modernmods.modernfoundry.tables.block;
 
+import net.neoforged.neoforge.items.IItemHandler;
+import net.minecraft.world.Containers;
+import modernmods.modernfoundry.tables.block.entity.table.RetexturedTableBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
@@ -37,5 +40,19 @@ public abstract class RetexturedTableBlock extends TabbedTableBlock {
   @Override
   public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader world, BlockPos pos, Player player) {
     return RetexturedBlock.getPickBlock(world, pos, state);
+  }
+
+  @Override
+  public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+    if (!level.isClientSide && !state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof RetexturedTableBlockEntity owner) {
+      Containers.dropContents(level, pos, owner);
+      owner.clearContent();
+    }
+    super.onRemove(state, level, pos, next, moving);
+  }
+
+  @Override
+  protected void dropInventoryItems(BlockState state, Level level, BlockPos pos, IItemHandler handler) {
+    // Already handled the old owner. Hilt may now see the replacement's inventory.
   }
 }

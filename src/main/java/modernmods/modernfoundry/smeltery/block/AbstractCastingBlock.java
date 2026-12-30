@@ -2,6 +2,7 @@ package modernmods.modernfoundry.smeltery.block;
 
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.Containers;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -108,5 +109,15 @@ public abstract class AbstractCastingBlock extends TableBlock {
       return casting.getAnalogSignal();
     }
     return 0;
+  }
+
+  @Override
+  public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+    if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof CastingBlockEntity casting) {
+      Containers.dropContents(level, pos, casting);
+      casting.clearContent();
+      level.updateNeighbourForOutputSignal(pos, this);
+    }
+    super.onRemove(state, level, pos, newState, isMoving);
   }
 }

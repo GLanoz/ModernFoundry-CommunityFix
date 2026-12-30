@@ -1,9 +1,5 @@
 package modernmods.modernfoundry.smeltery.block;
 
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -449,16 +445,4 @@ public class ChannelBlock extends Block implements EntityBlock {
 			}
     }
 	}
-
-  @Override
-  public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
-    super.setPlacedBy(level, pos, state, placer, stack);
-    if (level.isClientSide) return;
-    CompoundTag data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-    if (!data.contains("foundry_contents", CompoundTag.TAG_COMPOUND)) return;
-    CompoundTag saved = data.getCompound("foundry_contents");
-    if (level.getBlockEntity(pos) instanceof ChannelBlockEntity channel) {
-      channel.restoreContents(saved);
-    }
-  }
 }

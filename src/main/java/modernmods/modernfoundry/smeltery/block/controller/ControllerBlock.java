@@ -1,12 +1,5 @@
 package modernmods.modernfoundry.smeltery.block.controller;
 
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
-import modernmods.modernfoundry.smeltery.block.entity.ITankBlockEntity;
-import modernmods.modernfoundry.smeltery.block.entity.controller.HeatingStructureBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -25,13 +18,13 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.pathfinder.PathType;
-import modernmods.modernfoundry.shared.block.OwnedInventoryBlock;
+import modernmods.hilt.block.InventoryBlock;
 import modernmods.modernfoundry.smeltery.block.component.SearedBlock;
 
 import javax.annotation.Nullable;
 
 /** Shared logic for all multiblock structure controllers */
-public abstract class ControllerBlock extends OwnedInventoryBlock {
+public abstract class ControllerBlock extends InventoryBlock {
   public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
   public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
   public static final BooleanProperty IN_STRUCTURE = SearedBlock.IN_STRUCTURE;
@@ -151,27 +144,5 @@ public abstract class ControllerBlock extends OwnedInventoryBlock {
         world.addParticle(particle, x + side, y, z + front, 0.0D, 0.0D, 0.0D);
       }
     }
-  }
-
-  @Override
-  public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
-    super.setPlacedBy(level, pos, state, placer, stack);
-    if (level.isClientSide) return;
-    CompoundTag data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-    if (!data.contains("foundry_contents", CompoundTag.TAG_COMPOUND)) return;
-    CompoundTag saved = data.getCompound("foundry_contents");
-    var owner = level.getBlockEntity(pos);
-    if (owner instanceof HeatingStructureBlockEntity controller) {
-      // Capacity belongs to the new structure, not the one that was dismantled.
-      var tank = controller.getTank();
-      saved.putInt("capacity", tank.getCapacity());
-      tank.read(saved);
-    } else if (owner instanceof ITankBlockEntity tank) {
-      tank.getTank().readFromNBT(level.registryAccess(), saved);
-    } else {
-      return;
-    }
-    owner.setChanged();
-    level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
   }
 }

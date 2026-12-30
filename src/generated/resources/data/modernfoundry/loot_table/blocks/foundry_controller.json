@@ -18,17 +18,6 @@
             },
             {
               "function": "hilt:fill_retextured_block"
-            },
-            {
-              "function": "minecraft:copy_custom_data",
-              "source": "block_entity",
-              "ops": [
-                {
-                  "op": "replace",
-                  "source": "tank",
-                  "target": "foundry_contents"
-                }
-              ]
             }
           ],
           "name": "modernfoundry:foundry_controller"

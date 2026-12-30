@@ -445,10 +445,4 @@ public class ChannelBlockEntity extends HiltBlockEntity implements IFluidPacketR
 		CompoundTag tankTag = nbt.getCompound(TAG_TANK);
 		tank.readFromNBT(tankTag);
 	}
-
-  public void restoreContents(CompoundTag saved) {
-    tank.readFromNBT(saved);
-    setChanged();
-    if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
-  }
 }

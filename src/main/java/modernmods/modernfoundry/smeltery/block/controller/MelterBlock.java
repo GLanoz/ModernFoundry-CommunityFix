@@ -1,5 +1,7 @@
 package modernmods.modernfoundry.smeltery.block.controller;
 
+import net.neoforged.neoforge.items.IItemHandler;
+import modernmods.modernfoundry.smeltery.block.InventoryDrops;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
@@ -58,5 +60,18 @@ public class MelterBlock extends TinyMultiblockControllerBlock {
       double sideOffset = rand.nextDouble() * 0.6D - 0.3D;
       spawnFireParticles(world, state, x, y, z, frontOffset, sideOffset);
     }
+  }
+
+  @Override
+  public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+    if (!level.isClientSide && !state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof MelterBlockEntity owner) {
+      InventoryDrops.release(level, pos, owner.getItemHandler());
+    }
+    super.onRemove(state, level, pos, next, moving);
+  }
+
+  @Override
+  protected void dropInventoryItems(BlockState state, Level level, BlockPos pos, IItemHandler handler) {
+    // Already handled the old owner. Hilt may now see the replacement's inventory.
   }
 }

@@ -1,5 +1,7 @@
 package modernmods.modernfoundry.smeltery.block.controller;
 
+import net.neoforged.neoforge.items.IItemHandler;
+import modernmods.modernfoundry.smeltery.block.InventoryDrops;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -101,6 +103,7 @@ public abstract class HeatingControllerBlock extends ControllerBlock {
   @Override
   public void onRemove(BlockState state, Level worldIn, BlockPos pos, BlockState newState, boolean isMoving) {
     if (!newState.is(this) && worldIn.getBlockEntity(pos) instanceof HeatingStructureBlockEntity te) {
+      if (!worldIn.isClientSide) InventoryDrops.release(worldIn, pos, te.getMeltingInventory());
       te.invalidateStructure();
     }
     super.onRemove(state, worldIn, pos, newState, isMoving);
@@ -130,5 +133,10 @@ public abstract class HeatingControllerBlock extends ControllerBlock {
       return state;
     }
     return super.mirror(state, mirror);
+  }
+
+  @Override
+  protected void dropInventoryItems(BlockState state, Level level, BlockPos pos, IItemHandler handler) {
+    // Already handled the old owner. Hilt may now see the replacement's inventory.
   }
 }

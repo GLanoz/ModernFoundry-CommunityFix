@@ -1,5 +1,7 @@
 package modernmods.modernfoundry.smeltery.block.component;
 
+import net.neoforged.neoforge.items.IItemHandler;
+import modernmods.modernfoundry.smeltery.block.InventoryDrops;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -24,7 +26,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.HitResult;
-import modernmods.modernfoundry.shared.block.OwnedInventoryBlock;
+import modernmods.hilt.block.InventoryBlock;
 import modernmods.hilt.block.RetexturedBlock;
 import modernmods.hilt.util.RetexturedHelper;
 import modernmods.modernfoundry.smeltery.block.entity.component.DuctBlockEntity;
@@ -34,7 +36,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /** Filtering drain block, have to reimplement either inventory block logic or seared block logic unfortunately */
-public class SearedDuctBlock extends OwnedInventoryBlock {
+public class SearedDuctBlock extends InventoryBlock {
   public static final BooleanProperty IN_STRUCTURE = SearedBlock.IN_STRUCTURE;
   public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
   public SearedDuctBlock(Properties properties) {
@@ -55,6 +57,9 @@ public class SearedDuctBlock extends OwnedInventoryBlock {
   @Deprecated
   public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving) {
     if (!newState.is(this) && world.getBlockEntity(pos) instanceof SmelteryComponentBlockEntity te) {
+      if (!world.isClientSide && te instanceof DuctBlockEntity duct) {
+        InventoryDrops.release(world, pos, duct.getItemHandler());
+      }
       te.notifyMasterOfChange(pos, newState);
     }
     super.onRemove(state, world, pos, newState, isMoving);
@@ -108,5 +113,10 @@ public class SearedDuctBlock extends OwnedInventoryBlock {
   @Override
   public BlockState mirror(BlockState state, Mirror mirror) {
     return state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
+  }
+
+  @Override
+  protected void dropInventoryItems(BlockState state, Level level, BlockPos pos, IItemHandler handler) {
+    // Already handled the old owner. Hilt may now see the replacement's inventory.
   }
 }
