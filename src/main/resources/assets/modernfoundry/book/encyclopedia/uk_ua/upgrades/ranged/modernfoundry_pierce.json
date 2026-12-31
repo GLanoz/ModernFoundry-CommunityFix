@@ -1,0 +1,15 @@
+{
+  "modifier_id": "modernfoundry:pierce",
+  "text": [
+    {
+      "text": "Стріли ігнорують 1 одиницю броні за рівень. Ефект триває 4 секунди після влучання."
+    }
+  ],
+  "more_text_space": true,
+  "tool_filter": "modernfoundry:modifiable/ranged",
+  "effects": [
+    "Рівні можна застосовувати поступово",
+    "Максимум 3 рівні",
+    "Потребує 1 слота покращення за кожен рівень"
+  ]
+}

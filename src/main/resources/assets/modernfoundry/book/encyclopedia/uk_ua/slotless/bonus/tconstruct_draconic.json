@@ -1,0 +1,13 @@
+{
+  "modifier_id": "modernfoundry:draconic",
+  "text": [
+    {
+      "text": "Надає +1 слот здібності."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Максимум 1 рівень",
+    "Без слота"
+  ]
+}

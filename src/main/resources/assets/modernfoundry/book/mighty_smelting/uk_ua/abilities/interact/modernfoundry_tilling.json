@@ -1,0 +1,14 @@
+{
+  "modifier_id": "modernfoundry:tilling",
+  "text": [
+    {
+      "text": "Не витрачай діаманти на мотику."
+    }
+  ],
+  "tool_filter": "modernfoundry:modifiable/interactable",
+  "effects": [
+    "Дозволяє обробляти землю за допомогою інструмента",
+    "Один рівень",
+    "Потрібен 1 слот здібностей"
+  ]
+}

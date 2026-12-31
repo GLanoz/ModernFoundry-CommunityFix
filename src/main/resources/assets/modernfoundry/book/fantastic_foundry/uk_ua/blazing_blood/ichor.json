@@ -1,0 +1,16 @@
+{
+  "title": "Іхор",
+  "item": [
+    "modernfoundry:ichor_slime_ball",
+    "modernfoundry:ichor_congealed_slime",
+    "modernfoundry:ichor_slime",
+    "modernfoundry:ichor_slime_crystal",
+    "modernfoundry:ichor_slime_crystal_block"
+  ],
+  "text": [
+    {
+      "text": "Палаючу кров можна отримати, розплавивши іхор, хоча це не найкращий спосіб, адже спочатку для його плавлення потрібне гарячіше паливо. У підсумку це все ж дає приріст, тож так можна збільшити запаси після того, як отримаєш палаючу кров з іншого джерела.",
+      "paragraph": true
+    }
+  ]
+}

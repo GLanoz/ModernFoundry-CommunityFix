@@ -1,0 +1,15 @@
+{
+  "modifier_id": "modernfoundry:haste",
+  "text": [
+    {
+      "text": "Збільшує швидкість копання всіх інструментів у руках на 10% за рівень."
+    }
+  ],
+  "more_text_space": true,
+  "tool_filter": "modernfoundry:modifiable/armor",
+  "effects": [
+    "Рівні можна застосовувати поступово",
+    "Максимум 5 рівнів",
+    "Потребує 1 слота покращення за кожен рівень"
+  ]
+}

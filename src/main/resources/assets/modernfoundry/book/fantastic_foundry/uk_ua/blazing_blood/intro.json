@@ -1,0 +1,14 @@
+{
+  "title": "Палаюча кров",
+  "image": {
+    "file": "modernfoundry:book/images/manyullyn_alloy.png",
+    "width": 179,
+    "height": 69
+  },
+  "text": [
+    {
+      "text": "Отже, Modern Foundry, хочеш створювати кращі сплави, але звичайна лава надто слабка? Чому б не перетворити сутність живих блейзів на рідину, щоб втілити свої бажання?",
+      "paragraph": true
+    }
+  ]
+}

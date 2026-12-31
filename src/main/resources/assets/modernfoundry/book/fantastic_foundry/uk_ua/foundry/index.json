@@ -1,0 +1,24 @@
+{
+  "title": "Ливарня",
+  "subText": "Немає нічого фантастичнішого за Ливарню.",
+  "hidden": [
+    "structurereq",
+    "fgui2"
+  ],
+  "operations": [
+    {
+      "before": "features",
+      "action": "add_group",
+      "data": "Деталі"
+    },
+    {
+      "before": "scorched_tanks",
+      "action": "column_break"
+    },
+    {
+      "before": "scorched_tanks",
+      "action": "add_group",
+      "data": "Блоки"
+    }
+  ]
+}

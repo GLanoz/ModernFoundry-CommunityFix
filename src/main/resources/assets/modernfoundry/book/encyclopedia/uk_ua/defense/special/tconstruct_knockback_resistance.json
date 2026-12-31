@@ -1,0 +1,13 @@
+{
+  "modifier_id": "modernfoundry:knockback_resistance",
+  "text": [
+    {
+      "text": "Зменшує силу отриманого відкидання на 10%."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Максимум 1 рівень на елемент.",
+    "Потребує 1 слот захисту"
+  ]
+}

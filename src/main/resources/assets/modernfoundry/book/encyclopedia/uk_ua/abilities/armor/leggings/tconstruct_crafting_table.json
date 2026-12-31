@@ -1,0 +1,13 @@
+{
+  "modifier_id": "modernfoundry:crafting_table",
+  "text": [
+    {
+      "text": "Додає до інвентарю інструмента верстак 3×3."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Максимум 1 рівень",
+    "Потребує 1 слот здібності"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Інтерфейс сплавника",
+  "image": {
+    "file": "modernfoundry:book/images/alloyergui.png",
+    "width": 166,
+    "height": 78
+  },
+  "text": [
+    {
+      "text": "Звичайний інтерфейс сплавника; кількість резервуарів може відрізнятися.",
+      "paragraph": true
+    }
+  ]
+}

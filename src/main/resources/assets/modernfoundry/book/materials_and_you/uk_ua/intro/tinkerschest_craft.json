@@ -1,0 +1,9 @@
+{
+  "title": "Створення скрині Modern Foundry",
+  "recipe": "modernfoundry:tables/tinkers_chest",
+  "description": [
+    {
+      "text": "Після створення ти можеш пофарбувати скриню в будь-який колір."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "modifier_id": "modernfoundry:headlight",
+  "text": [
+    {
+      "text": "Візуально підсвічує блоки навколо тебе."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Один рівень",
+    "Потребує 1 слота покращення"
+  ]
+}

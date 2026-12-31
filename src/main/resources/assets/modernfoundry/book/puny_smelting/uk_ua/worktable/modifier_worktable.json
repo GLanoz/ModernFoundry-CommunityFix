@@ -1,0 +1,9 @@
+{
+  "title": "Верстак модифікаторів",
+  "recipe": "modernfoundry:tables/modifier_worktable",
+  "description": [
+    {
+      "text": "Щоб почати змінювати модифікатори, створи верстак із найкращого природного каменю."
+    }
+  ]
+}

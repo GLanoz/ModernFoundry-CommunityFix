@@ -1,0 +1,15 @@
+{
+  "modifier_id": "modernfoundry:haste",
+  "text": [
+    {
+      "text": "На інструментах для збирання ресурсів надає +4 до швидкості копання за рівень."
+    }
+  ],
+  "more_text_space": true,
+  "tool_filter": "modernfoundry:modifiable/harvest",
+  "effects": [
+    "Рівні можна застосовувати поступово",
+    "Максимум 5 рівнів",
+    "Потребує 1 слота покращення за кожен рівень"
+  ]
+}

@@ -1,0 +1,66 @@
+intro=Вступ
+
+tools=Інструменти
+tools.group_small=Малі
+tools.group_large=Широкі
+tools.group_ranged=Дальнього бою
+tools.group_ancient=Стародавні
+tools.group_staff=Посохи
+tools.modernfoundry.earth_staff=Земного слизу
+tools.modernfoundry.sky_staff=Небесного слизу
+tools.modernfoundry.ichor_staff=Іхору
+tools.modernfoundry.ender_staff=Ендер-слизу
+armor=Обладунки
+
+materials_harvest=Загальні матеріали
+materials_harvest.subtext=Матеріали для створення зброї ближнього бою або інструментів для добування.
+materials_ranged=Матеріали для дальнього бою
+materials_ranged.subtext=Матеріали для створення зброї дальнього бою.
+materials_ammo=Матеріали для боєприпасів
+materials_ammo.subtext=Матеріали для створення стріл і сюрікенів.
+materials_armor=Матеріали для обладунків
+materials_armor.subtext=Матеріали для створення обладунків і щитів.
+materials_slime=Матеріали слизового костюма
+materials_slime.subtext=У цьому розділі описано властивості всіх матеріалів, які використовуються для створення слизового костюма.
+
+upgrades=Покращення
+upgrades.subtext=Кількість слотів покращень для кожного інструмента обмежена.
+upgrades.group_general=Загальні
+upgrades.group_harvest=Добування
+upgrades.group_weapon=Ближній бій
+upgrades.group_ranged=Дальній бій
+upgrades.group_damage=Посилення шкоди
+upgrades.group_armor=Обладунки
+upgrades.group_armor.helmet=Шолом
+upgrades.group_armor.chestplate=Нагрудник
+upgrades.group_armor.leggings=Поножі
+upgrades.group_armor.boots=Чоботи
+upgrades.boots.modernfoundry.feather_fall=М’яке приземлення
+
+defense=Захист
+defense.subtext=Замість властивостей матеріалів обладунки мають слоти захисту, які посилюють оборону.
+defense.group_protection=Захист
+defense.group_special=Особливі
+
+slotless=Безслотові модифікатори
+slotless.subtext=Безслотові модифікатори не потребують слотів.
+slotless.group_general=Загальні
+slotless.group_bonus=Бонусні
+slotless.group_cosmetic=Косметичні
+
+abilities=Здібності
+abilities.subtext=Для модифікаторів здібностей передбачено менше слотів, ніж для покращень, але кожен слот дає сильніший ефект.
+abilities.group_general=Загальні
+abilities.group_harvest=Добування
+abilities.group_melee=Ближній бій
+abilities.group_ranged=Дальній бій
+abilities.group_interact=Взаємодія
+abilities.group_armor=Обладунки
+abilities.group_armor.helmet=Шолом
+abilities.group_armor.chestplate=Нагрудник
+abilities.group_armor.leggings=Поножі
+abilities.group_armor.boots=Чоботи
+abilities.group_armor.shield=Щит
+
+fluid_effects=Ефекти рідин
+fluid_effects.subtext=Ефекти рідин визначають поведінку рідини під час контакту з блоком або істотою через різні модифікатори, як-от плювання, розбризкування та розпилення.

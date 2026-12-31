@@ -1,0 +1,13 @@
+{
+  "modifier_id": "modernfoundry:recapitated",
+  "text": [
+    {
+      "text": "Надає +1 слот покращення."
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "Максимум 1 рівень",
+    "Без слота"
+  ]
+}

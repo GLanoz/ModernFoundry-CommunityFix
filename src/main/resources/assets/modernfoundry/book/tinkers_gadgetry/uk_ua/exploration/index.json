@@ -1,0 +1,29 @@
+{
+  "title": "Дослідження",
+  "subText": "Багато майстрів згадують ресурси, корисні для модифікаторів або матеріалів інструментів, але не пояснюють, де їх дістати. На щастя, під час мандрів я знайшов чимало таких ресурсів і можу поділитися своїми відкриттями.",
+  "operations": [
+    {
+      "before": "steel_shard",
+      "action": "add_group",
+      "data": "Ресурси"
+    },
+    {
+      "before": "skyslime_island",
+      "action": "column_break"
+    },
+    {
+      "before": "skyslime_island",
+      "action": "add_group",
+      "data": "Острови"
+    },
+    {
+      "before": "skyslime_geode",
+      "action": "column_break"
+    },
+    {
+      "before": "skyslime_geode",
+      "action": "add_group",
+      "data": "Жеоди"
+    }
+  ]
+}

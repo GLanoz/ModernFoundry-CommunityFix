@@ -1,0 +1,12 @@
+{
+  "title": "Сплавник",
+  "image": {
+    "file": "modernfoundry:book/images/alloyer.png"
+  },
+  "text": [
+    {
+      "text": "Час створювати сплави!",
+      "paragraph": true
+    }
+  ]
+}

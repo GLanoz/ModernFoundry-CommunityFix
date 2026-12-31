@@ -1,0 +1,39 @@
+intro=Вступ
+entity_melting=Плавлення істот
+melee_harvest_materials=Матеріали 3-го рівня загального призначення
+melee_harvest_materials.subtext=Ці матеріали можна отримати шляхом сплавлення, а потім відлити з них деталі інструментів для зброї ближнього бою або інструментів для збирання ресурсів.
+ranged_materials=Матеріали 3-го рівня для дальнього бою
+ranged_materials.subtext=Ці матеріали можна отримати шляхом сплавлення, а потім відлити з них деталі інструментів для зброї дальнього бою, наприклад луків.
+armor_materials=Матеріали 3-го рівня для обладунків
+armor_materials.subtext=З цих матеріалів можна відливати обладунки та щити.
+
+tools=Великі інструменти
+tools.subtext=Для створення всіх великих інструментів потрібне ковадло Modern Foundry.
+tools.group_general=Загальні
+tools.group_ranged=Дальній бій
+tools.group_info=Інформація
+
+armor=Могутні обладунки
+armor.subtext=Сплави відкривають ширший вибір матеріалів для створення обладунків. Вони можуть надавати додаткові здібності, яких немає в базових комплектах, як-от спорядження мандрівника.
+
+smeltery=Плавильня
+
+abilities=Здібності
+abilities.subtext=Здібності потужніші за покращення, але для них доступна менша кількість слотів.
+abilities.group_general=Загальні
+abilities.group_harvest=Збирання ресурсів
+abilities.group_melee=Ближній бій
+abilities.group_ranged=Дальній бій
+abilities.group_interact=Взаємодія
+abilities.group_armor=Обладунки
+abilities.group_armor.helmet=Шолом
+abilities.group_armor.chestplate=Нагрудник
+abilities.group_armor.leggings=Поножі
+abilities.group_armor.boots=Чоботи
+abilities.group_armor.shield=Щит
+upgrades.subtext=Інструменти можна покращувати за допомогою модифікаторів, але на кожен інструмент можна застосувати лише обмежену кількість.
+
+defense=Захист
+defense.subtext=Модифікатори захисту можна застосовувати лише до обладунків, використовуючи слоти захисту.
+defense.group_protection=Захист
+defense.group_special=Особливі
