@@ -2,9 +2,7 @@ package modernmods.modernfoundry.tools.recipe;
 
 import lombok.Getter;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -17,7 +15,6 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.CommonHooks;
 import modernmods.modernfoundry.compat.neoforged.neoforge.registries.ForgeRegistries;
 import modernmods.hilt.data.loadable.field.ContextKey;
 import modernmods.hilt.data.loadable.primitive.BooleanLoadable;
@@ -104,17 +101,6 @@ public class EnchantmentConvertingRecipe extends AbstractWorktableRecipe {
     enchantments.forEach((enchantment, level) -> mutable.set(enchantment, level));
     return mutable.toImmutable();
   }
-
-  /** Finds the current holder for a dynamic enchantment value. */
-  @Nullable
-  private static Holder<Enchantment> getEnchantmentHolder(Enchantment enchantment) {
-    HolderLookup.RegistryLookup<Enchantment> lookup = CommonHooks.resolveLookup(Registries.ENCHANTMENT);
-    if (lookup == null) {
-      return null;
-    }
-    return lookup.listElements().filter(holder -> holder.value() == enchantment).findFirst().map(holder -> (Holder<Enchantment>)holder).orElse(null);
-  }
-
 
   /* Text */
 
@@ -293,7 +279,7 @@ public class EnchantmentConvertingRecipe extends AbstractWorktableRecipe {
       tools = ModifierManager.INSTANCE.getEquivalentEnchantments(modifiers::contains)
         .flatMap(enchantment -> IntStream.rangeClosed(1, enchantment.getMaxLevel())
           .mapToObj(level -> {
-            Holder<Enchantment> holder = getEnchantmentHolder(enchantment);
+            Holder<Enchantment> holder = ModifierManager.INSTANCE.getEnchantmentHolder(enchantment);
             return holder == null ? ItemStack.EMPTY : EnchantedBookItem.createForEnchantment(new EnchantmentInstance(holder, level));
           }))
         .filter(stack -> !stack.isEmpty())

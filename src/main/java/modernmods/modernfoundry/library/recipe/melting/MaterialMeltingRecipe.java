@@ -2,6 +2,10 @@ package modernmods.modernfoundry.library.recipe.melting;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import lombok.Getter;
+import it.unimi.dsi.fastutil.objects.AbstractObject2IntMap;
+import modernmods.modernfoundry.tools.TinkerToolParts;
+import modernmods.modernfoundry.tools.data.material.MaterialIds;
+import net.minecraft.world.item.Item;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -59,13 +63,21 @@ public class MaterialMeltingRecipe implements IMeltingRecipe, IMultiRecipe<IDisp
     this(id, input, temperature, result, List.of());
   }
 
+  // The glass arrow head is made in the part builder for one unit (250 mB).
+  // Respect casting costs from data packs and leave other materials untouched.
+  private int materialCost(Item item) {
+    int cost = MaterialCastingLookup.getItemCost(item);
+    return cost == 0 && input.getVariant().getId().equals(MaterialIds.glass)
+      && item == TinkerToolParts.arrowHead.get() ? 1 : cost;
+  }
+
   @Override
   public boolean matches(IMeltingContainer inv, Level worldIn) {
     if (input.isUnknown()) {
       return false;
     }
     ItemStack stack = inv.getStack();
-    if (stack.isEmpty() || MaterialCastingLookup.getItemCost(stack.getItem()) == 0) {
+    if (stack.isEmpty() || materialCost(stack.getItem()) == 0) {
       return false;
     }
     return input.matchesVariant(stack);
@@ -78,20 +90,20 @@ public class MaterialMeltingRecipe implements IMeltingRecipe, IMultiRecipe<IDisp
 
   @Override
   public int getTime(IMeltingContainer inv) {
-    int cost = MaterialCastingLookup.getItemCost(inv.getStack().getItem());
+    int cost = materialCost(inv.getStack().getItem());
     return IMeltingRecipe.calcTimeForAmount(temperature, result.getAmount() * cost);
   }
 
   @Override
   public FluidStack getOutput(IMeltingContainer inv) {
-    int cost = MaterialCastingLookup.getItemCost(inv.getStack().getItem());
+    int cost = materialCost(inv.getStack().getItem());
     return result.get().copyWithAmount(result.getAmount() * cost);
   }
 
   @Override
   public void handleByproducts(IMeltingContainer inv, IFluidHandler handler) {
     if (!byproducts.isEmpty()) {
-      int cost = MaterialCastingLookup.getItemCost(inv.getStack().getItem());
+      int cost = materialCost(inv.getStack().getItem());
       for (FluidOutput byproduct : byproducts) {
         handler.fill(byproduct.get().copyWithAmount(byproduct.getAmount() * cost), FluidAction.EXECUTE);
       }
@@ -120,7 +132,13 @@ public class MaterialMeltingRecipe implements IMeltingRecipe, IMultiRecipe<IDisp
           .filter(entry -> entry.getKey().canUseMaterial(inputId.getId()))
           .sorted(Comparator.<Entry<IMaterialItem>,Integer>comparing(Entry::getIntValue).thenComparing(entry -> Loadables.ITEM.getKey(entry.getKey().asItem())))
           .toList();
-        // if we found nothing, do nothing. Should never happen so error
+        if (inputId.getId().equals(MaterialIds.glass)) {
+          var head = TinkerToolParts.arrowHead.get();
+          if (head.canUseMaterial(inputId.getId()) && MaterialCastingLookup.getItemCost((IMaterialItem)head) == 0) {
+            entries = new java.util.ArrayList<>(entries);
+            entries.add(0, new AbstractObject2IntMap.BasicEntry<IMaterialItem>(head, materialCost(head)));
+          }
+        }
         if (entries.isEmpty()) {
           TConstruct.LOG.warn("Failed to create display recipe for {}: found no tool parts that support {}", id, inputId);
           multiRecipes = List.of();

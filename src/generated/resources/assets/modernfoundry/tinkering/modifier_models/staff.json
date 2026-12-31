@@ -17,7 +17,7 @@
       "texture_large": "modernfoundry:item/tool/staff/large_modifiers/modernfoundry_diamond"
     },
     "modernfoundry:embellishment": {
-      "type": "modernfoundry:material",
+      "type": "modernfoundry:persistent_material",
       "texture": "modernfoundry:item/tool/staff/modifiers/modernfoundry_embellishment",
       "texture_large": "modernfoundry:item/tool/staff/large_modifiers/modernfoundry_embellishment"
     },

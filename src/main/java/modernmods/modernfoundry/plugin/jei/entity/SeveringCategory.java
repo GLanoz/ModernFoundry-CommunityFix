@@ -49,11 +49,19 @@ public class SeveringCategory implements IRecipeCategory<SeveringRecipe> {
   @Override
   public void setRecipe(IRecipeLayoutBuilder builder, SeveringRecipe recipe, IFocusGroup focuses) {
     EntityIngredient input = recipe.getIngredient();
+    var display = input.getDisplay();
+    var spawnEggs = input.getEggs();
     IIngredientAcceptor<?> entities = builder.addSlot(RecipeIngredientRole.INPUT, 3, 3)
            .setCustomRenderer(HiltJEIConstants.ENTITY_TYPE, entityRenderer)
-           .addIngredients(HiltJEIConstants.ENTITY_TYPE, input.getDisplay());
-    IIngredientAcceptor<?> eggs = builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).addItemStacks(input.getEggs());
-    builder.createFocusLink(entities, eggs);
+           .addIngredients(HiltJEIConstants.ENTITY_TYPE, display);
+    // Players and some modded mobs have no egg. JEI drops empty stacks before linking.
+    var validEggs = spawnEggs.stream().filter(stack -> !stack.isEmpty()).toList();
+    if (!validEggs.isEmpty()) {
+      var eggs = builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).addItemStacks(validEggs);
+      if (validEggs.size() == display.size() && validEggs.size() == spawnEggs.size()) {
+        builder.createFocusLink(entities, eggs);
+      }
+    }
 
     // output
     builder.addSlot(RecipeIngredientRole.OUTPUT, 76, 11).addItemStack(recipe.getOutput());

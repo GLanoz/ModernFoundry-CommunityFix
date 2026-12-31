@@ -88,11 +88,7 @@ public class UpdateModifiersPacket implements IThreadsafePacket {
     return lookup;
   }
 
-  private static Map<Enchantment,Modifier> resolveEnchantments(Map<ResourceLocation,Modifier> pending) {
-    HolderLookup.RegistryLookup<Enchantment> lookup = CommonHooks.resolveLookup(Registries.ENCHANTMENT);
-    if (lookup == null) {
-      return Map.of();
-    }
+  private static Map<Enchantment,Modifier> resolveEnchantments(Map<ResourceLocation,Modifier> pending, HolderLookup.RegistryLookup<Enchantment> lookup) {
     ImmutableMap.Builder<Enchantment,Modifier> builder = ImmutableMap.builder();
     for (Entry<ResourceLocation,Modifier> entry : pending.entrySet()) {
       lookup.get(ResourceKey.create(Registries.ENCHANTMENT, entry.getKey())).ifPresent(holder -> builder.put(holder.value(), entry.getValue()));
@@ -180,7 +176,9 @@ public class UpdateModifiersPacket implements IThreadsafePacket {
 
   @Override
   public void handleThreadsafe(IPayloadContext context) {
-    Map<Enchantment,Modifier> enchantments = pendingEnchantments != null ? resolveEnchantments(pendingEnchantments) : enchantmentMap;
-    ModifierManager.INSTANCE.updateModifiersFromServer(allModifiers, tags, enchantments, enchantmentTagMappings);
+    // Use the receiving player's registry for both resolving IDs and displaying books.
+    var registry = context.player().registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+    Map<Enchantment,Modifier> enchantments = pendingEnchantments != null ? resolveEnchantments(pendingEnchantments, registry.asLookup()) : enchantmentMap;
+    ModifierManager.INSTANCE.updateModifiersFromServer(allModifiers, tags, enchantments, enchantmentTagMappings, registry);
   }
 }

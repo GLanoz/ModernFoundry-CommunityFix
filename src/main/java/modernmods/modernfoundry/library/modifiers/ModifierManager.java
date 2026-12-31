@@ -58,7 +58,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Objects;
+import net.minecraft.core.Holder;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -328,7 +328,8 @@ public class ModifierManager extends SimpleJsonResourceReloadListener {
   }
 
   /** Updates the modifiers from the server */
-  void updateModifiersFromServer(Map<ModifierId,Modifier> modifiers, Map<TagKey<Modifier>,List<Modifier>> tags, Map<Enchantment,Modifier> enchantmentMap, Map<TagKey<Enchantment>,Modifier> enchantmentTagMappings) {
+  void updateModifiersFromServer(Map<ModifierId,Modifier> modifiers, Map<TagKey<Modifier>,List<Modifier>> tags, Map<Enchantment,Modifier> enchantmentMap, Map<TagKey<Enchantment>,Modifier> enchantmentTagMappings, Registry<Enchantment> registry) {
+    this.enchantmentRegistry = registry;
     this.dynamicModifiers = modifiers;
     this.dynamicModifiersLoaded = true;
     this.tags = tags;
@@ -340,6 +341,12 @@ public class ModifierManager extends SimpleJsonResourceReloadListener {
 
 
   /* Query the registry */
+
+  @Nullable
+  public Holder<Enchantment> getEnchantmentHolder(Enchantment enchantment) {
+    Registry<Enchantment> registry = enchantmentRegistry;
+    return registry == null ? null : registry.getResourceKey(enchantment).flatMap(key -> registry.getHolder(key)).orElse(null);
+  }
 
   /** Fetches a static modifier by ID, only use if you need access to modifiers before the world loads*/
   public Modifier getStatic(ModifierId id) {
@@ -408,7 +415,8 @@ public class ModifierManager extends SimpleJsonResourceReloadListener {
     return Stream.concat(
       enchantmentMap.entrySet().stream().filter(predicate).map(Entry::getKey),
       enchantmentTagMap.entrySet().stream().filter(predicate).flatMap(entry -> RegistryHelper.getTagValueStream(registry, entry.getKey()))
-    ).distinct().sorted(Comparator.comparing(enchantment -> Objects.requireNonNull(registry.getKey(enchantment))));
+    ).distinct().filter(enchantment -> registry.getKey(enchantment) != null)
+      .sorted(Comparator.comparing(registry::getKey));
   }
 
   /** Gets a list of all modifier IDs */

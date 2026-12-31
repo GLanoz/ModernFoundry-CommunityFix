@@ -470,6 +470,7 @@ public class JEIPlugin implements IModPlugin {
   public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
     IIngredientManager manager = jeiRuntime.getIngredientManager();
 
+    logSmelteryItems(jeiRuntime, "before");
     List<ItemStack> removeItems = new ArrayList<>();
     Consumer<ItemStack> removeItem = removeItems::add;
     List<ItemStack> addItems = new ArrayList<>();
@@ -503,7 +504,7 @@ public class JEIPlugin implements IModPlugin {
       }
     }
     String showOnlyParts = Config.CLIENT.showOnlyPartMaterial.get();
-    if (!showOnlyTools.isEmpty()) {
+    if (!showOnlyParts.isEmpty()) {
       for (Holder<Item> item : BuiltInRegistries.ITEM.getTagOrEmpty(TinkerTags.Items.TOOL_PARTS)) {
         if (item.value() instanceof IMaterialItem part) {
           part.addVariants(removeItem, "");
@@ -592,5 +593,25 @@ public class JEIPlugin implements IModPlugin {
     }
 
     modIdHelper = jeiRuntime.getJeiHelpers().getModIdHelper();
+    logSmelteryItems(jeiRuntime, "after");
+  }
+
+  private static void logSmelteryItems(IJeiRuntime runtime, String phase) {
+    var items = runtime.getIngredientManager().getAllIngredients(VanillaTypes.ITEM_STACK);
+    var registered = items.stream().map(ItemStack::getItem).collect(Collectors.toSet());
+    var missing = new java.util.TreeSet<String>();
+    var hidden = new java.util.TreeSet<String>();
+    var seen = new java.util.HashSet<Item>();
+    for (ItemStack stack : TinkerSmeltery.tabSmeltery.get().getDisplayItems()) {
+      Item item = stack.getItem();
+      if (!seen.add(item)) continue;
+      String id = BuiltInRegistries.ITEM.getKey(item).toString();
+      if (!registered.contains(item)) {
+        missing.add(id);
+      } else if (!runtime.getIngredientVisibility().isIngredientVisible(VanillaTypes.ITEM_STACK, stack)) {
+        hidden.add(id);
+      }
+    }
+    TConstruct.LOG.info("CommunityFix JEI {} filtering: smeltery tab {} items, missing {}, hidden {}", phase, seen.size(), missing, hidden);
   }
 }

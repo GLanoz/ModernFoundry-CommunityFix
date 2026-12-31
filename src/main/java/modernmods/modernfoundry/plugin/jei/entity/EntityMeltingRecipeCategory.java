@@ -85,12 +85,20 @@ public class EntityMeltingRecipeCategory implements IRecipeCategory<EntityMeltin
   public void setRecipe(IRecipeLayoutBuilder builder, EntityMeltingRecipe recipe, IFocusGroup focuses) {
     // inputs, filtered by spawn egg item
     EntityIngredient input = recipe.getIngredient();
+    var display = input.getDisplay();
+    var spawnEggs = input.getEggs();
     IIngredientAcceptor<?> entities = builder.addSlot(RecipeIngredientRole.INPUT, 19, 11)
                                              .setCustomRenderer(HiltJEIConstants.ENTITY_TYPE, entityRenderer)
-                                             .addIngredients(HiltJEIConstants.ENTITY_TYPE, input.getDisplay());
+                                             .addIngredients(HiltJEIConstants.ENTITY_TYPE, display);
     // add spawn eggs as hidden inputs
-    IIngredientAcceptor<?> eggs = builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).addItemStacks(input.getEggs());
-    builder.createFocusLink(entities, eggs);
+    // Players and some modded mobs have no egg. JEI drops empty stacks before linking.
+    var validEggs = spawnEggs.stream().filter(stack -> !stack.isEmpty()).toList();
+    if (!validEggs.isEmpty()) {
+      var eggs = builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).addItemStacks(validEggs);
+      if (validEggs.size() == display.size() && validEggs.size() == spawnEggs.size()) {
+        builder.createFocusLink(entities, eggs);
+      }
+    }
 
     // output
     builder.addSlot(RecipeIngredientRole.OUTPUT, 115, 11)
