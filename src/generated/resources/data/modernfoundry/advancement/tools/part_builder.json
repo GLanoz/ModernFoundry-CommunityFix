@@ -22,7 +22,8 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:part_builder"
+      "id": "modernfoundry:part_builder",
+      "count": 1
     },
     "show_toast": true,
     "title": {

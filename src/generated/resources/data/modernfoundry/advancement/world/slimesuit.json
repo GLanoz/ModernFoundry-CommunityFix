@@ -58,8 +58,11 @@
     "frame": "goal",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:slimy_chestplate",
-      "nbt": "{Damage:0,tic_broken:0b,tic_materials:[\"modernfoundry:bone\",\"modernfoundry:skyslime\"]}"
+      "id": "modernfoundry:slimy_chestplate",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": "{Damage:0,tic_broken:0b,tic_materials:[\"modernfoundry:bone\",\"modernfoundry:skyslime\"]}"
+      }
     },
     "show_toast": true,
     "title": {

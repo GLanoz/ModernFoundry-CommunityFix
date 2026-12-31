@@ -58,8 +58,11 @@
     "frame": "goal",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:plate_chestplate",
-      "nbt": "{Damage:0,tic_broken:0b,tic_display:1b,tic_materials:[\"modernfoundry:ui_render#head\",\"modernfoundry:ui_render#handle\",\"modernfoundry:ui_render#extra\",\"modernfoundry:ui_render#large\",\"modernfoundry:ui_render#extra_large\"]}"
+      "id": "modernfoundry:plate_chestplate",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": "{Damage:0,tic_broken:0b,tic_display:1b,tic_materials:[\"modernfoundry:ui_render#head\",\"modernfoundry:ui_render#handle\",\"modernfoundry:ui_render#extra\",\"modernfoundry:ui_render#large\",\"modernfoundry:ui_render#extra_large\"]}"
+      }
     },
     "show_toast": true,
     "title": {

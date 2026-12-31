@@ -9,7 +9,9 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structure": "modernfoundry:sky_slime_island"
+                "structures": [
+                  "modernfoundry:sky_slime_island"
+                ]
               }
             }
           }
@@ -26,7 +28,8 @@
     "frame": "goal",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:sky_slime_sapling"
+      "id": "modernfoundry:sky_slime_sapling",
+      "count": 1
     },
     "show_toast": true,
     "title": {

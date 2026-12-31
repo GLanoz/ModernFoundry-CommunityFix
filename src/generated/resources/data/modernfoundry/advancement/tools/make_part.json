@@ -20,8 +20,11 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:pick_head",
-      "nbt": "{Material:\"modernfoundry:wood\"}"
+      "id": "modernfoundry:pick_head",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": "{Material:\"modernfoundry:wood\"}"
+      }
     },
     "show_toast": true,
     "title": {

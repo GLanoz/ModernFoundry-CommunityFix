@@ -39,7 +39,8 @@
     "frame": "goal",
     "hidden": false,
     "icon": {
-      "item": "minecraft:target"
+      "id": "minecraft:target",
+      "count": 1
     },
     "show_toast": true,
     "title": {

@@ -9,7 +9,9 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structure": "modernfoundry:blood_island"
+                "structures": [
+                  "modernfoundry:blood_island"
+                ]
               }
             }
           }
@@ -26,7 +28,8 @@
     "frame": "goal",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:blood_slime_sapling"
+      "id": "modernfoundry:blood_slime_sapling",
+      "count": 1
     },
     "show_toast": true,
     "title": {

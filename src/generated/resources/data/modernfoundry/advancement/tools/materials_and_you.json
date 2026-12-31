@@ -22,7 +22,8 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:materials_and_you"
+      "id": "modernfoundry:materials_and_you",
+      "count": 1
     },
     "show_toast": true,
     "title": {

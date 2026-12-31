@@ -16,7 +16,8 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:smeltery_controller"
+      "id": "modernfoundry:smeltery_controller",
+      "count": 1
     },
     "show_toast": true,
     "title": {

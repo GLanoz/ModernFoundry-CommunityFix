@@ -1264,7 +1264,8 @@
     "frame": "challenge",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:silky_cloth"
+      "id": "modernfoundry:silky_cloth",
+      "count": 1
     },
     "show_toast": true,
     "title": {

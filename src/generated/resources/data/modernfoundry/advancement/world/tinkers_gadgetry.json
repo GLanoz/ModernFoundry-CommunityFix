@@ -22,7 +22,8 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:tinkers_gadgetry"
+      "id": "modernfoundry:tinkers_gadgetry",
+      "count": 1
     },
     "show_toast": true,
     "title": {

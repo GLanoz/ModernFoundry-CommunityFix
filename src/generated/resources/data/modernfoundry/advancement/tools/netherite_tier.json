@@ -31,7 +31,8 @@
     "frame": "goal",
     "hidden": false,
     "icon": {
-      "item": "minecraft:netherite_ingot"
+      "id": "minecraft:netherite_ingot",
+      "count": 1
     },
     "show_toast": true,
     "title": {

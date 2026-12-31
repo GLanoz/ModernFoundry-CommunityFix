@@ -22,7 +22,8 @@
     "frame": "goal",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:encyclopedia"
+      "id": "modernfoundry:encyclopedia",
+      "count": 1
     },
     "show_toast": true,
     "title": {

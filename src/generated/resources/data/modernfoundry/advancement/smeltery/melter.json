@@ -109,7 +109,8 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:seared_melter"
+      "id": "modernfoundry:seared_melter",
+      "count": 1
     },
     "show_toast": true,
     "title": {

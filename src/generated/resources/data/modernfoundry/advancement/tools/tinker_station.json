@@ -22,7 +22,8 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:tinker_station"
+      "id": "modernfoundry:tinker_station",
+      "count": 1
     },
     "show_toast": true,
     "title": {

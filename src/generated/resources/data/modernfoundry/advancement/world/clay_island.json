@@ -9,7 +9,9 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structure": "modernfoundry:clay_island"
+                "structures": [
+                  "modernfoundry:clay_island"
+                ]
               }
             }
           }
@@ -26,7 +28,8 @@
     "frame": "goal",
     "hidden": false,
     "icon": {
-      "item": "minecraft:clay_ball"
+      "id": "minecraft:clay_ball",
+      "count": 1
     },
     "show_toast": true,
     "title": {

@@ -16,7 +16,8 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:foundry_controller"
+      "id": "modernfoundry:foundry_controller",
+      "count": 1
     },
     "show_toast": true,
     "title": {

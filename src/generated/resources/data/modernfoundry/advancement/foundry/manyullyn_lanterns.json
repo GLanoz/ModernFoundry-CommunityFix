@@ -11,7 +11,9 @@
             "items": [
               "modernfoundry:scorched_lantern"
             ],
-            "nbt": "{tank:{Amount:50,FluidName:\"modernfoundry:molten_manyullyn\"}}"
+            "predicates": {
+              "minecraft:custom_data": "{tank:{Amount:50,FluidName:\"modernfoundry:molten_manyullyn\"}}"
+            }
           }
         ]
       },
@@ -27,7 +29,9 @@
             "items": [
               "modernfoundry:seared_lantern"
             ],
-            "nbt": "{tank:{Amount:50,FluidName:\"modernfoundry:molten_manyullyn\"}}"
+            "predicates": {
+              "minecraft:custom_data": "{tank:{Amount:50,FluidName:\"modernfoundry:molten_manyullyn\"}}"
+            }
           }
         ]
       },
@@ -42,8 +46,11 @@
     "frame": "challenge",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:scorched_lantern",
-      "nbt": "{tank:{Amount:50,FluidName:\"modernfoundry:molten_manyullyn\"}}"
+      "id": "modernfoundry:scorched_lantern",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": "{tank:{Amount:50,FluidName:\"modernfoundry:molten_manyullyn\"}}"
+      }
     },
     "show_toast": true,
     "title": {

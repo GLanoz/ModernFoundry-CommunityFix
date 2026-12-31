@@ -98,7 +98,8 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:scorched_alloyer"
+      "id": "modernfoundry:scorched_alloyer",
+      "count": 1
     },
     "show_toast": true,
     "title": {

@@ -29,7 +29,8 @@
     "frame": "goal",
     "hidden": false,
     "icon": {
-      "item": "minecraft:zombie_head"
+      "id": "minecraft:zombie_head",
+      "count": 1
     },
     "show_toast": true,
     "title": {

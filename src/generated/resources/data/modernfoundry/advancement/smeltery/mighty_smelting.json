@@ -22,7 +22,8 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:mighty_smelting"
+      "id": "modernfoundry:mighty_smelting",
+      "count": 1
     },
     "show_toast": true,
     "title": {

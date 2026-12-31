@@ -9,10 +9,14 @@
             "predicate": {
               "equipment": {
                 "feet": {
-                  "type": "modernfoundry:tool_stack",
-                  "predicate": {
-                    "type": "modernfoundry:has_volatile_key",
-                    "key": "modernfoundry:snow_boots"
+                  "items": "#modernfoundry:modifiable",
+                  "predicates": {
+                    "modernfoundry:tool_stack": {
+                      "predicate": {
+                        "type": "modernfoundry:has_volatile_key",
+                        "key": "modernfoundry:snow_boots"
+                      }
+                    }
                   }
                 }
               },

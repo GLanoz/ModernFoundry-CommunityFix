@@ -490,8 +490,11 @@
     "frame": "challenge",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:slime_helmet",
-      "nbt": "{Damage:0,tic_broken:0b,tic_materials:[\"modernfoundry:gunpowder\",\"modernfoundry:enderslime\"]}"
+      "id": "modernfoundry:slime_helmet",
+      "count": 1,
+      "components": {
+        "minecraft:custom_data": "{Damage:0,tic_broken:0b,tic_materials:[\"modernfoundry:gunpowder\",\"modernfoundry:enderslime\"]}"
+      }
     },
     "show_toast": true,
     "title": {

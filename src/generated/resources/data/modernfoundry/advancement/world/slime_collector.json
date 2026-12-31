@@ -62,7 +62,8 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:ichor_slime_ball"
+      "id": "modernfoundry:ichor_slime_ball",
+      "count": 1
     },
     "show_toast": true,
     "title": {

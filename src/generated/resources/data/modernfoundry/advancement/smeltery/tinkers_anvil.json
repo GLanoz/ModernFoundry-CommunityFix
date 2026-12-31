@@ -34,7 +34,8 @@
     "frame": "goal",
     "hidden": false,
     "icon": {
-      "item": "modernfoundry:tinkers_anvil"
+      "id": "modernfoundry:tinkers_anvil",
+      "count": 1
     },
     "show_toast": true,
     "title": {

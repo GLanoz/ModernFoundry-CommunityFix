@@ -15,34 +15,11 @@
       "modernfoundry:gameplay/starting_book"
     ]
   },
-  "sends_telemetry_event": true,
+  "sends_telemetry_event": false,
   "neoforge:conditions": [
     {
-      "advancement": {
-        "criteria": {
-          "tick": {
-            "conditions": {},
-            "trigger": "minecraft:tick"
-          }
-        },
-        "requirements": [
-          [
-            "tick"
-          ]
-        ],
-        "rewards": {
-          "loot": [
-            "modernfoundry:gameplay/starting_book"
-          ]
-        },
-        "sends_telemetry_event": false
-      },
-      "conditions": [
-        {
-          "type": "modernfoundry:config",
-          "prop": "spawn_with_book"
-        }
-      ]
+      "type": "modernfoundry:config",
+      "prop": "spawn_with_book"
     }
   ]
 }
