@@ -609,23 +609,22 @@ public class JEIPlugin implements IModPlugin {
     if (level == null) return;
     var params = new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), false, level.registryAccess());
     // Tables and fluids are variant-only tabs tagged c:hidden_from_recipe_viewers.
-    var tabs = List.of(TinkerCommons.tabGeneral, TinkerTools.tabTools, TinkerToolParts.tabToolParts,
-                       TinkerSmeltery.tabSmeltery, TinkerWorld.tabWorld);
+    List<CreativeModeTab> tabs = List.of(TinkerCommons.tabGeneral.get(), TinkerTools.tabTools.get(),
+        TinkerToolParts.tabToolParts.get(), TinkerSmeltery.tabSmeltery.get(), TinkerWorld.tabWorld.get());
     var helper = manager.getIngredientHelper(VanillaTypes.ITEM_STACK);
     var known = new java.util.HashSet<Object>();
     for (ItemStack stack : manager.getAllIngredients(VanillaTypes.ITEM_STACK)) {
       if (isFoundryStack(stack)) known.add(helper.getUid(stack, UidContext.Ingredient));
     }
     List<ItemStack> pending = new ArrayList<>();
-    for (var holder : tabs) {
-      CreativeModeTab tab = holder.get();
+    for (CreativeModeTab tab : tabs) {
       int before = tab.getDisplayItems().size();
       int start = pending.size();
       if (before == 0) {
         try {
           tab.buildContents(params);
         } catch (RuntimeException ex) {
-          TConstruct.LOG.warn("Could not rebuild creative tab {}", holder.getId(), ex);
+          TConstruct.LOG.warn("Could not rebuild creative tab {}", tab.getDisplayName().getString(), ex);
           continue;
         }
       }
@@ -636,7 +635,7 @@ public class JEIPlugin implements IModPlugin {
         }
       }
       TConstruct.LOG.info("CommunityFix JEI {}: {} -> {} stacks, {} missing variants queued",
-          holder.getId(), before, tab.getDisplayItems().size(), pending.size() - start);
+          tab.getDisplayName().getString(), before, tab.getDisplayItems().size(), pending.size() - start);
     }
     // Restore only absent subtypes, then let the usual config filters run.
     if (!pending.isEmpty()) manager.addIngredientsAtRuntime(VanillaTypes.ITEM_STACK, pending);
