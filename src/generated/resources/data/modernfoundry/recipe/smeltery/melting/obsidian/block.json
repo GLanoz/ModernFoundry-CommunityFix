@@ -2,7 +2,7 @@
   "type": "modernfoundry:melting",
   "id": "modernfoundry:smeltery/melting/obsidian/block",
   "ingredient": {
-    "tag": "c:obsidian"
+    "tag": "c:obsidians/normal"
   },
   "result": {
     "amount": 1000,
