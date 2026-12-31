@@ -2,9 +2,6 @@ package modernmods.modernfoundry.gadgets.entity;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.server.level.ServerEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
@@ -14,10 +11,8 @@ import net.minecraft.world.level.Explosion.BlockInteraction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 import modernmods.modernfoundry.compat.neoforged.neoforge.entity.IEntityAdditionalSpawnData;
-import modernmods.modernfoundry.compat.neoforged.neoforge.network.NetworkHooks;
 import modernmods.modernfoundry.gadgets.TinkerGadgets;
 
-import javax.annotation.Nonnull;
 
 /** @deprecated use {@link modernmods.modernfoundry.tools.entity.ThrownShuriken} */
 @Deprecated
@@ -56,11 +51,5 @@ public class EFLNEntity extends ThrowableItemProjectile implements IEntityAdditi
   @Override
   public void readSpawnData(FriendlyByteBuf additionalData) {
     this.setItem(ItemStack.OPTIONAL_STREAM_CODEC.decode((RegistryFriendlyByteBuf)additionalData));
-  }
-
-  @Nonnull
-  @Override
-  public Packet<ClientGamePacketListener> getAddEntityPacket(ServerEntity entity) {
-    return NetworkHooks.getEntitySpawningPacket(this);
   }
 }

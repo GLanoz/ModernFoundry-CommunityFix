@@ -4,9 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.server.level.ServerEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
@@ -17,11 +14,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import modernmods.modernfoundry.compat.neoforged.neoforge.entity.IEntityAdditionalSpawnData;
-import modernmods.modernfoundry.compat.neoforged.neoforge.network.NetworkHooks;
 import modernmods.modernfoundry.gadgets.TinkerGadgets;
 import modernmods.modernfoundry.shared.TinkerCommons;
 
-import javax.annotation.Nonnull;
 
 /** @deprecated use {@link modernmods.modernfoundry.tools.entity.ThrownShuriken} */
 @Deprecated
@@ -80,11 +75,5 @@ public class GlowballEntity extends ThrowableItemProjectile implements IEntityAd
   @Override
   public void readSpawnData(FriendlyByteBuf additionalData) {
     this.setItem(ItemStack.OPTIONAL_STREAM_CODEC.decode((RegistryFriendlyByteBuf)additionalData));
-  }
-
-  @Nonnull
-  @Override
-  public Packet<ClientGamePacketListener> getAddEntityPacket(ServerEntity entity) {
-    return NetworkHooks.getEntitySpawningPacket(this);
   }
 }
