@@ -37,6 +37,12 @@ import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
 import mezz.jei.api.runtime.IIngredientManager;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.item.CreativeModeTab;
+import modernmods.modernfoundry.shared.TinkerCommons;
+import modernmods.modernfoundry.tools.TinkerTools;
+import modernmods.modernfoundry.tools.TinkerToolParts;
+import modernmods.modernfoundry.world.TinkerWorld;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet.Named;
 import net.minecraft.core.RegistryAccess;
@@ -470,6 +476,7 @@ public class JEIPlugin implements IModPlugin {
   public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
     IIngredientManager manager = jeiRuntime.getIngredientManager();
 
+    restoreCreativeItems(manager);
     logSmelteryItems(jeiRuntime, "before");
     List<ItemStack> removeItems = new ArrayList<>();
     Consumer<ItemStack> removeItem = removeItems::add;
@@ -594,6 +601,49 @@ public class JEIPlugin implements IModPlugin {
 
     modIdHelper = jeiRuntime.getJeiHelpers().getModIdHelper();
     logSmelteryItems(jeiRuntime, "after");
+  }
+
+  /** JEI can finish collecting stacks before the client has populated all tabs on login. */
+  private static void restoreCreativeItems(IIngredientManager manager) {
+    Level level = Minecraft.getInstance().level;
+    if (level == null) return;
+    var params = new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), false, level.registryAccess());
+    // Tables and fluids are variant-only tabs tagged c:hidden_from_recipe_viewers.
+    var tabs = List.of(TinkerCommons.tabGeneral, TinkerTools.tabTools, TinkerToolParts.tabToolParts,
+                       TinkerSmeltery.tabSmeltery, TinkerWorld.tabWorld);
+    var helper = manager.getIngredientHelper(VanillaTypes.ITEM_STACK);
+    var known = new java.util.HashSet<Object>();
+    for (ItemStack stack : manager.getAllIngredients(VanillaTypes.ITEM_STACK)) {
+      if (isFoundryStack(stack)) known.add(helper.getUid(stack, UidContext.Ingredient));
+    }
+    List<ItemStack> pending = new ArrayList<>();
+    for (var holder : tabs) {
+      CreativeModeTab tab = holder.get();
+      int before = tab.getDisplayItems().size();
+      int start = pending.size();
+      if (before == 0) {
+        try {
+          tab.buildContents(params);
+        } catch (RuntimeException ex) {
+          TConstruct.LOG.warn("Could not rebuild creative tab {}", holder.getId(), ex);
+          continue;
+        }
+      }
+      for (ItemStack stack : tab.getDisplayItems()) {
+        if (isFoundryStack(stack) && stack.getItem().isEnabled(level.enabledFeatures())
+            && known.add(helper.getUid(stack, UidContext.Ingredient))) {
+          pending.add(stack.copy());
+        }
+      }
+      TConstruct.LOG.info("CommunityFix JEI {}: {} -> {} stacks, {} missing variants queued",
+          holder.getId(), before, tab.getDisplayItems().size(), pending.size() - start);
+    }
+    // Restore only absent subtypes, then let the usual config filters run.
+    if (!pending.isEmpty()) manager.addIngredientsAtRuntime(VanillaTypes.ITEM_STACK, pending);
+  }
+
+  private static boolean isFoundryStack(ItemStack stack) {
+    return !stack.isEmpty() && TConstruct.MOD_ID.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace());
   }
 
   private static void logSmelteryItems(IJeiRuntime runtime, String phase) {
