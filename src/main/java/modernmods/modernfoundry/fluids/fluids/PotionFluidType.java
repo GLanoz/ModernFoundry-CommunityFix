@@ -3,6 +3,8 @@ package modernmods.modernfoundry.fluids.fluids;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -28,15 +30,22 @@ public class PotionFluidType extends FluidType {
     super(properties);
   }
 
+  /** Hilt 1.13 carries the vanilla component. Older Foundry fluids use custom data. */
+  public static PotionContents contents(FluidStack stack) {
+    PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+    return contents != null ? contents : new PotionContents(PotionUtils.getPotion(TagUtil.getTag(stack)));
+  }
+
   @Override
   public String getDescriptionId(FluidStack stack) {
-    return Potion.getName(Optional.of(PotionUtils.getPotion(TagUtil.getTag(stack))), "item.minecraft.potion.effect.");
+    return Potion.getName(contents(stack).potion(), "item.minecraft.potion.effect.");
   }
 
   @Override
   public ItemStack getBucket(FluidStack fluidStack) {
     ItemStack itemStack = new ItemStack(fluidStack.getFluid().getBucket());
     TagUtil.setTag(itemStack, TagUtil.getTag(fluidStack));
+    itemStack.set(DataComponents.POTION_CONTENTS, contents(fluidStack));
     return itemStack;
   }
 
@@ -50,6 +59,10 @@ public class PotionFluidType extends FluidType {
        */
       @Override
       public int getTintColor(FluidStack stack) {
+        PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+        if (contents != null) {
+          return contents.getColor() | 0xFF000000;
+        }
         CompoundTag tag = TagUtil.getTag(stack);
         if (tag != null && tag.contains("CustomPotionColor", Tag.TAG_ANY_NUMERIC)) {
           return tag.getInt("CustomPotionColor") | 0xFF000000;

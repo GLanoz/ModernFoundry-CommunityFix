@@ -120,6 +120,7 @@ public class CastingTankBlockEntity extends TableBlockEntity implements ITankBlo
 
     // clicked tank? move fluid
     if (clickedTank) {
+      if (TankItem.interactWithPlacedTank(tank, player, hand)) return;
       if (!FluidTransferHelper.interactWithContainer(level, worldPosition, tank, player, hand).didTransfer()) {
         FluidTransferHelper.interactWithFilledBucket(level, worldPosition, tank, player, hand, getBlockState().getValue(CastingTankBlock.FACING));
       }
@@ -202,7 +203,8 @@ public class CastingTankBlockEntity extends TableBlockEntity implements ITankBlo
 
     // need to take the item out of the input slot to prevent a nested call from getting too far if we do modify the tank
     setInputItem(ItemStack.EMPTY);
-    TransferResult result = FluidTransferHelper.interactWithStack(tank, input, IFluidContainerTransfer.TransferDirection.AUTO);
+    TransferResult result = TankItem.bottlePotion(tank, input);
+    if (result == null) result = FluidTransferHelper.interactWithStack(tank, input, IFluidContainerTransfer.TransferDirection.AUTO);
 
     // if no transfer happened
     if (result == null) {

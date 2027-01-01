@@ -1,6 +1,12 @@
 package modernmods.modernfoundry.smeltery.item;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemUtils;
+import modernmods.modernfoundry.fluids.fluids.PotionFluidType;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -104,13 +110,16 @@ public class TankItem extends BlockTooltipItem {
     // take over right click, assuming the target has an item. If not, then we want to place 1 item in the slot
     if (action == ClickAction.SECONDARY && slot.allowModification(player)) {
       ItemStack slotStack = slot.getItem();
+      // The target tank handles both stacks together, including unlike tank types.
+      if (slotStack.getItem() instanceof TankItem) return false;
       // if it's the same item, we might want to transfer fluid or just move 1 item; overrideOtherStackedOnMe will handle deciding which to take
       if (!slotStack.isEmpty() && held.getItem() != slotStack.getItem() && mayHaveFluid(slotStack)) {
         // target must be stack size 1, if not then it's not safe to modify it
         if (slotStack.getCount() == 1) {
           // transfer fluid - but we work with just 1 tank at a time instead of trying to transfer the whole stack
           FluidTank tank = getTank(held, 1);
-          TransferResult result = FluidTransferHelper.interactWithStack(tank, slotStack, TransferDirection.REVERSE);
+          TransferResult result = bottlePotion(tank, slotStack);
+          if (result == null) result = FluidTransferHelper.interactWithStack(tank, slotStack, TransferDirection.REVERSE);
           // update held tank and slot item if something changed
           if (result != null) {
             // play sound
@@ -157,6 +166,78 @@ public class TankItem extends BlockTooltipItem {
     return false;
   }
 
+  /** Transfer whole increments for both stacks. Only write per-item amounts to inventory. */
+  private static boolean transferTanks(ItemStack target, ItemStack cursor, Slot slot, SlotAccess access) {
+    if (ItemStack.isSameItemSameComponents(target, cursor)) return false;
+    int a = target.getCount(), b = cursor.getCount();
+    FluidTank left = getTank(target, 1);
+    FluidTank right = getTank(cursor, 1);
+    boolean pour = !right.isEmpty();
+    FluidTank source = pour ? right : left;
+    FluidTank dest = pour ? left : right;
+    int from = pour ? b : a, to = pour ? a : b;
+    if (source.isEmpty() || from <= 0 || to <= 0) return true;
+    if (to > 16 && ((TankItem)(pour ? target : cursor).getItem()).limitStackSize) return true;
+    int space = dest.fill(source.getFluid().copyWithAmount(dest.getCapacity()), FluidAction.SIMULATE);
+    long available = Math.min((long) source.getFluidAmount() * from, (long) space * to);
+    int gcd = from, n = to;
+    while (n != 0) {
+      int next = gcd % n;
+      gcd = n;
+      n = next;
+    }
+    int step = from / gcd * to;
+    long amount = available - available % step;
+    if (amount <= 0) return true;
+    FluidStack moved = source.drain((int)(amount / from), FluidAction.EXECUTE);
+    if (moved.getAmount() != amount / from
+        || dest.fill(moved.copyWithAmount((int)(amount / to)), FluidAction.EXECUTE) != amount / to) return true;
+    ItemStack newTarget = setTank(target.copy(), left);
+    ItemStack newCursor = setTank(cursor.copy(), right);
+    if (slot.mayPlace(newTarget) && access.set(newCursor)) slot.set(newTarget);
+    return true;
+  }
+
+  /** Hilt's legacy bottle output copies custom data but omits vanilla potion contents. */
+  @Nullable
+  public static TransferResult bottlePotion(FluidTank tank, ItemStack bottle) {
+    if (!bottle.is(Items.GLASS_BOTTLE) || !(tank.getFluid().getFluidType() instanceof PotionFluidType)) return null;
+    FluidStack sample = tank.drain(250, FluidAction.SIMULATE);
+    if (sample.getAmount() != 250) return null;
+    ItemStack potion = new ItemStack(Items.POTION);
+    potion.set(DataComponents.POTION_CONTENTS, PotionFluidType.contents(sample));
+    tank.drain(250, FluidAction.EXECUTE);
+    bottle.shrink(1);
+    return new TransferResult(potion, sample, true);
+  }
+
+  /** Creative bucket replacement otherwise keeps the original and discards duplicate results. */
+  public static boolean interactWithPlacedTank(FluidTank tank, Player player, InteractionHand hand) {
+    ItemStack held = player.getItemInHand(hand);
+    if (held.is(Items.GLASS_BOTTLE) && tank.getFluid().getFluidType() instanceof PotionFluidType) {
+      if (!player.level().isClientSide) {
+        TransferResult result = bottlePotion(tank, held.copyWithCount(1));
+        if (result != null) {
+          player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, result.stack()));
+          FluidTransferHelper.playFillSound(player.level(), player.blockPosition(), player, result.fluid());
+        }
+      }
+      return true;
+    }
+    if (!player.isCreative() || !(held.getItem() instanceof TankItem item)) return false;
+    if (player.level().isClientSide) return true;
+    FluidTank carried = item.getTank(held);
+    boolean take = !tank.isEmpty() && carried.getFluidAmount() < carried.getCapacity();
+    FluidStack moved = take ? FluidTransferHelper.tryTransfer(tank, carried, Integer.MAX_VALUE)
+                            : FluidTransferHelper.tryTransfer(carried, tank, Integer.MAX_VALUE);
+    if (!moved.isEmpty()) {
+      player.setItemInHand(hand, setTank(held.copy(), carried));
+      if (take) FluidTransferHelper.playFillSound(player.level(), player.blockPosition(), player, moved);
+      else FluidTransferHelper.playEmptySound(player.level(), player.blockPosition(), player, moved);
+    }
+    return true;
+  }
+
   /** Updates the item the player is holding from the old instance */
   public static void updateHeldItem(Player player, ItemStack held, ItemStack result) {
     if (player.containerMenu.getCarried() == held) {
@@ -170,16 +251,16 @@ public class TankItem extends BlockTooltipItem {
   public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack held, Slot slot, ClickAction action, Player player, SlotAccess pAccess) {
     // take over right click, unless there is no held item (we still want split stack support)
     if (action == ClickAction.SECONDARY && slot.allowModification(player) && !held.isEmpty() && mayHaveFluid(held)) {
-      // we can safely modify tanks of size larger than 1,
-      // though our fluid transfer logic does not handle well transferring between two tanks with no 1mb increments
-      if (stack.getCount() == 1 || held.getItem() instanceof TankItem) {
+      if (held.getItem() instanceof TankItem) return transferTanks(stack, held, slot, pAccess);
+      if (stack.getCount() == 1) {
         // transfer the fluid
         FluidTank tank = getTank(stack);
         // if both tanks are empty, just do standard stack operations; makes it nice and easy to move just 1 item at a time
         if (tank.isEmpty() && ItemStack.isSameItemSameComponents(stack, held)) {
           return false;
         }
-        TransferResult result = FluidTransferHelper.interactWithStack(tank, held, TransferDirection.AUTO);
+        TransferResult result = bottlePotion(tank, held);
+        if (result == null) result = FluidTransferHelper.interactWithStack(tank, held, TransferDirection.AUTO);
         if (result != null) {
           // play sound
           if (player.level().isClientSide) {

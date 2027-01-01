@@ -85,6 +85,10 @@ public class SearedTankBlock extends SearedBlock implements ITankBlock, EntityBl
   @Deprecated
   @Override
   protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    if (world.getBlockEntity(pos) instanceof TankBlockEntity tank
+        && TankItem.interactWithPlacedTank(tank.getTank(), player, hand)) {
+      return ItemInteractionResult.sidedSuccess(world.isClientSide);
+    }
     if (FluidTransferHelper.interactWithTank(world, pos, player, hand, hit)) {
       return ItemInteractionResult.sidedSuccess(world.isClientSide);
     }

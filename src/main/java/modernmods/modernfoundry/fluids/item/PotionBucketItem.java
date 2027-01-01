@@ -10,6 +10,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PotionItem;
@@ -46,7 +47,7 @@ public class PotionBucketItem extends PotionItem {
 
   @Override
   public String getDescriptionId(ItemStack stack) {
-    Holder<Potion> potion = PotionUtils.getPotion(TagUtil.getTag(stack));
+    Holder<Potion> potion = stack.has(DataComponents.POTION_CONTENTS) ? PotionUtils.getPotion(stack) : PotionUtils.getPotion(TagUtil.getTag(stack));
     String bucketKey = Potion.getName(Optional.of(potion), getDescriptionId() + ".effect.");
     if (Util.canTranslate(bucketKey)) {
       return bucketKey;
@@ -56,7 +57,7 @@ public class PotionBucketItem extends PotionItem {
 
   @Override
   public Component getName(ItemStack stack) {
-    Holder<Potion> potion = PotionUtils.getPotion(TagUtil.getTag(stack));
+    Holder<Potion> potion = stack.has(DataComponents.POTION_CONTENTS) ? PotionUtils.getPotion(stack) : PotionUtils.getPotion(TagUtil.getTag(stack));
     String bucketKey = Potion.getName(Optional.of(potion), getDescriptionId() + ".effect.");
     if (Util.canTranslate(bucketKey)) {
       return Component.translatable(bucketKey);
@@ -128,6 +129,9 @@ public class PotionBucketItem extends PotionItem {
     public FluidStack getFluid() {
       FluidStack stack = new FluidStack(((PotionBucketItem)container.getItem()).getFluid(), FluidType.BUCKET_VOLUME);
       TagUtil.setTag(stack, TagUtil.getTag(container));
+      if (container.has(DataComponents.POTION_CONTENTS)) {
+        stack.set(DataComponents.POTION_CONTENTS, container.get(DataComponents.POTION_CONTENTS));
+      }
       return stack;
     }
   }
