@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionContents;
 import modernmods.modernfoundry.compat.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
@@ -45,9 +46,16 @@ public class PotionBucketItem extends PotionItem {
     return supplier.get();
   }
 
+  /** Pre-component buckets may carry only the legacy Potion tag. */
+  private static PotionContents bucketContents(ItemStack stack) {
+    PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+    if (contents != null && !contents.equals(PotionContents.EMPTY)) return contents;
+    return new PotionContents(PotionUtils.getPotion(TagUtil.getTag(stack)));
+  }
+
   @Override
   public String getDescriptionId(ItemStack stack) {
-    Holder<Potion> potion = stack.has(DataComponents.POTION_CONTENTS) ? PotionUtils.getPotion(stack) : PotionUtils.getPotion(TagUtil.getTag(stack));
+    Holder<Potion> potion = bucketContents(stack).potion().orElse(Potions.WATER);
     String bucketKey = Potion.getName(Optional.of(potion), getDescriptionId() + ".effect.");
     if (Util.canTranslate(bucketKey)) {
       return bucketKey;
@@ -57,7 +65,7 @@ public class PotionBucketItem extends PotionItem {
 
   @Override
   public Component getName(ItemStack stack) {
-    Holder<Potion> potion = stack.has(DataComponents.POTION_CONTENTS) ? PotionUtils.getPotion(stack) : PotionUtils.getPotion(TagUtil.getTag(stack));
+    Holder<Potion> potion = bucketContents(stack).potion().orElse(Potions.WATER);
     String bucketKey = Potion.getName(Optional.of(potion), getDescriptionId() + ".effect.");
     if (Util.canTranslate(bucketKey)) {
       return Component.translatable(bucketKey);
@@ -78,9 +86,9 @@ public class PotionBucketItem extends PotionItem {
       CriteriaTriggers.CONSUME_ITEM.trigger(serverPlayer, stack);
     }
 
-    // effects are 2x duration
+    // Bucket effects last 2.5 times as long.
     if (!level.isClientSide) {
-      for (MobEffectInstance effect : PotionUtils.getMobEffects(stack)) {
+      for (MobEffectInstance effect : bucketContents(stack).getAllEffects()) {
         if (effect.getEffect().value().isInstantenous()) {
           effect.getEffect().value().applyInstantenousEffect(player, player, living, effect.getAmplifier(), 2.5D);
         } else {
@@ -111,7 +119,7 @@ public class PotionBucketItem extends PotionItem {
 
   @Override
   public void appendHoverText(ItemStack pStack, Item.TooltipContext pContext, List<Component> pTooltip, TooltipFlag pFlag) {
-    PotionUtils.addPotionTooltip(pStack, pTooltip, 2.5f);
+    bucketContents(pStack).addPotionTooltip(pTooltip::add, 2.5f, 20.0F);
   }
 
   @Override
@@ -129,9 +137,7 @@ public class PotionBucketItem extends PotionItem {
     public FluidStack getFluid() {
       FluidStack stack = new FluidStack(((PotionBucketItem)container.getItem()).getFluid(), FluidType.BUCKET_VOLUME);
       TagUtil.setTag(stack, TagUtil.getTag(container));
-      if (container.has(DataComponents.POTION_CONTENTS)) {
-        stack.set(DataComponents.POTION_CONTENTS, container.get(DataComponents.POTION_CONTENTS));
-      }
+      stack.set(DataComponents.POTION_CONTENTS, bucketContents(container));
       return stack;
     }
   }

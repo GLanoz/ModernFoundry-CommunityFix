@@ -123,6 +123,7 @@ public class PotionFluidType extends FluidType {
   /** Creates a potion bucket for the given potion */
   public static ItemStack potionBucket(ResourceKey<Potion> potion) {
     ItemStack stack = new ItemStack(TinkerFluids.potion);
+    stack.set(DataComponents.POTION_CONTENTS, new PotionContents(BuiltInRegistries.POTION.getHolderOrThrow(potion)));
     if (!potion.location().equals(Potions.WATER.unwrapKey().orElseThrow().location())) {
       TagUtil.setTag(stack, potionTag(potion.location()));
     }
@@ -132,11 +133,6 @@ public class PotionFluidType extends FluidType {
   /** Creates a potion bucket for the given potion */
   @SuppressWarnings("deprecation")  // forge registries have nullable keys, like why would you want that?
   public static ItemStack potionBucket(Potion potion) {
-    ItemStack stack = new ItemStack(TinkerFluids.potion);
-    Holder<Potion> holder = BuiltInRegistries.POTION.wrapAsHolder(potion);
-    if (!holder.is(Potions.WATER)) {
-      TagUtil.setTag(stack, potionTag(BuiltInRegistries.POTION.getKey(potion)));
-    }
-    return stack;
+    return potionBucket(BuiltInRegistries.POTION.wrapAsHolder(potion).unwrapKey().orElseThrow());
   }
 }

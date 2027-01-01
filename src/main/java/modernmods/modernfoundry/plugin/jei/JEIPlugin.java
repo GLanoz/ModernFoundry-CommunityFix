@@ -665,7 +665,7 @@ public class JEIPlugin implements IModPlugin {
           pending.add(stack.copy());
         }
       }
-      TConstruct.LOG.info("CommunityFix JEI {}: {} -> {} stacks, {} missing variants queued",
+      TConstruct.LOG.debug("CommunityFix JEI {}: {} -> {} stacks, {} missing variants queued",
           tab.getDisplayName().getString(), before, tab.getDisplayItems().size(), pending.size() - start);
     }
     // Restore only absent subtypes, then let the usual config filters run.
@@ -677,6 +677,7 @@ public class JEIPlugin implements IModPlugin {
   }
 
   private static void logSmelteryItems(IJeiRuntime runtime, String phase) {
+    if (!TConstruct.LOG.isDebugEnabled()) return;
     var items = runtime.getIngredientManager().getAllIngredients(VanillaTypes.ITEM_STACK);
     var registered = items.stream().map(ItemStack::getItem).collect(Collectors.toSet());
     var missing = new java.util.TreeSet<String>();
@@ -692,6 +693,6 @@ public class JEIPlugin implements IModPlugin {
         hidden.add(id);
       }
     }
-    TConstruct.LOG.info("CommunityFix JEI {} filtering: smeltery tab {} items, missing {}, hidden {}", phase, seen.size(), missing, hidden);
+    TConstruct.LOG.debug("CommunityFix JEI {} filtering: smeltery tab {} items, missing {}, hidden {}", phase, seen.size(), missing, hidden);
   }
 }

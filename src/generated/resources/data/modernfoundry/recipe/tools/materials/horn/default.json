@@ -1,7 +1,7 @@
 {
   "type": "modernfoundry:material",
   "id": "modernfoundry:tools/materials/horn/default",
-  "conditions": [
+  "neoforge:conditions": [
     {
       "type": "hilt:tag_combination_filled",
       "ignore": "modernfoundry:variant_horns",

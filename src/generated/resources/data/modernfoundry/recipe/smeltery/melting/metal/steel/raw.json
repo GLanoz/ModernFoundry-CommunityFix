@@ -8,7 +8,7 @@
       "tag": "c:molten_iron"
     }
   ],
-  "conditions": [
+  "neoforge:conditions": [
     {
       "type": "hilt:tag_filled",
       "tag": "c:raw_materials/steel"
