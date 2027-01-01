@@ -33,6 +33,7 @@ import modernmods.modernfoundry.library.tools.definition.ToolDefinition;
 import modernmods.modernfoundry.library.tools.definition.module.display.ToolNameHook;
 import modernmods.modernfoundry.library.tools.helper.ModifierUtil;
 import modernmods.modernfoundry.library.tools.nbt.IToolStackView;
+import modernmods.modernfoundry.library.tools.nbt.ToolStack;
 import modernmods.modernfoundry.library.tools.nbt.ModDataNBT;
 import modernmods.modernfoundry.tools.menu.ToolContainerMenu;
 
@@ -269,7 +270,7 @@ public class ToolInventoryCapability extends InventoryModifierHookIterator<Modif
     } else {
       // space leftover? does it match?
       int limit = Math.min(current.getMaxStackSize(), slotLimit);
-      if (current.getCount() >= limit || !ItemStack.isSameItem(current, stack)) {
+      if (current.getCount() >= limit || !ItemStack.isSameItemSameComponents(current, stack)) {
         return stack;
       }
       int maxSize = current.getCount() + stack.getCount();
@@ -491,6 +492,15 @@ public class ToolInventoryCapability extends InventoryModifierHookIterator<Modif
   }
 
   /** Provider for an inventory tool capability */
+  @Nullable
+  public static ToolInventoryCapability getHandler(ItemStack stack) {
+    if (ModifierUtil.getVolatileInt(stack, TOTAL_SLOTS) <= 0) {
+      return null;
+    }
+    ToolStack tool = ToolStack.from(stack);
+    return new ToolInventoryCapability(() -> tool);
+  }
+
   public static class Provider implements IToolCapabilityProvider {
     private final LazyOptional<ToolInventoryCapability> handler;
     @SuppressWarnings("unused")

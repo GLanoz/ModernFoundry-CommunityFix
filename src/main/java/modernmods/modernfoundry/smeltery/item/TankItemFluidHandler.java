@@ -62,7 +62,7 @@ public class TankItemFluidHandler implements IFluidHandlerItem, ICapabilityProvi
 
   @Override
   public boolean isFluidValid(int tank, FluidStack stack) {
-    return true;
+    return tank == 0 && getTank().isFluidValid(0, stack);
   }
 
   @Override

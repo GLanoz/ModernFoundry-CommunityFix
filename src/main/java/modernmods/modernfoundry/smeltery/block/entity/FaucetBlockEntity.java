@@ -296,9 +296,12 @@ public class FaucetBlockEntity extends HiltBlockEntity {
         }
 
         // transfer it
-        this.drained.shrink(filled);
         fillStack.setAmount(filled);
-        output.fill(fillStack, IFluidHandler.FluidAction.EXECUTE);
+        int accepted = output.fill(fillStack, IFluidHandler.FluidAction.EXECUTE);
+        if (accepted > 0) {
+          this.drained.shrink(Math.min(accepted, filled));
+          setChanged();
+        }
       }
     }
     else {

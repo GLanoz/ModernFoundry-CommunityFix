@@ -211,6 +211,12 @@ public class TankItem extends BlockTooltipItem {
     if (!fluid.isEmpty()) {
       tag.putString("FluidName", BuiltInRegistries.FLUID.getKey(fluid.getFluid()).toString());
       tag.putInt("Amount", fluid.getAmount());
+      if (!fluid.isComponentsPatchEmpty()) {
+        CompoundTag encoded = (CompoundTag) fluid.save(TagUtil.registryLookup());
+        if (encoded.contains("components", Tag.TAG_COMPOUND)) {
+          tag.put("components", encoded.getCompound("components"));
+        }
+      }
     }
     return tag;
   }
@@ -226,17 +232,33 @@ public class TankItem extends BlockTooltipItem {
     if (fluidName == null || amount <= 0) {
       return FluidStack.EMPTY;
     }
+    if (tag.contains("components", Tag.TAG_COMPOUND)) {
+      CompoundTag encoded = new CompoundTag();
+      encoded.putString("id", fluidName.toString());
+      encoded.putInt("amount", amount);
+      encoded.put("components", tag.getCompound("components"));
+      return FluidStack.parseOptional(TagUtil.registryLookup(), encoded);
+    }
     return BuiltInRegistries.FLUID.getOptional(fluidName).map(fluid -> new FluidStack(fluid, amount)).orElse(FluidStack.EMPTY);
   }
 
   /** Writes a tank to the legacy tank item tag shape. */
   public static CompoundTag writeTank(FluidTank tank) {
-    return writeFluid(tank.getFluid());
+    FluidStack fluid = tank.getFluid();
+    // Item data always describes one tank, even when the handler operates on a stack.
+    if (tank instanceof ScaledFluidTank scaled && !fluid.isEmpty()) {
+      fluid = fluid.copyWithAmount(fluid.getAmount() / scaled.scale());
+    }
+    return writeFluid(fluid);
   }
 
   /** Reads a tank from the legacy tank item tag shape. */
   public static void readTank(FluidTank tank, CompoundTag tag) {
-    tank.setFluid(readFluid(tag));
+    FluidStack fluid = readFluid(tag);
+    if (tank instanceof ScaledFluidTank scaled && !fluid.isEmpty()) {
+      fluid.setAmount((int) Math.min(tank.getCapacity(), (long) fluid.getAmount() * scaled.scale()));
+    }
+    tank.setFluid(fluid);
   }
 
   /**

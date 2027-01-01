@@ -78,14 +78,20 @@ public final class TagUtil {
     return stack.has(DataComponents.CUSTOM_DATA);
   }
 
-  /** Reads an item stack using the built-in registry lookup. */
-  public static ItemStack readItem(CompoundTag tag) {
-    return ItemStack.parseOptional(BUILTIN_LOOKUP, tag);
+  /** Prefer world registries for components such as enchantments on the logical server. */
+  public static HolderLookup.Provider registryLookup() {
+    var server = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+    return server != null && server.isSameThread() ? server.registryAccess() : BUILTIN_LOOKUP;
   }
 
-  /** Saves an item stack using the built-in registry lookup. */
+  /** Reads an item stack using available registries. */
+  public static ItemStack readItem(CompoundTag tag) {
+    return ItemStack.parseOptional(registryLookup(), tag);
+  }
+
+  /** Saves an item stack using available registries. */
   public static CompoundTag saveItem(ItemStack stack, CompoundTag tag) {
-    return (CompoundTag)stack.save(BUILTIN_LOOKUP, tag);
+    return (CompoundTag)stack.save(registryLookup(), tag);
   }
 
   /** Creates a fluid stack and applies the custom data tag if present. */

@@ -18,9 +18,13 @@ public class ScaledFluidTank extends FluidTank {
     this.scale = scale;
   }
 
+  int scale() {
+    return scale;
+  }
+
   /** Creates a new instance */
   public static FluidTank create(int capacity, int scale) {
-    if (scale == 1) {
+    if (scale <= 1) {
       return new FluidTank(capacity);
     }
     return new ScaledFluidTank(capacity, scale);

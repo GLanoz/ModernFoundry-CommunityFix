@@ -73,21 +73,25 @@ public abstract class AbstractChestBlockEntity extends NameableBlockEntity {
     super.saveAdditional(tags, registries);
     // move the items from the serialized result
     // we don't care about the size and need it here for compat with old worlds
-    CompoundTag handlerNBT = itemHandler.serializeNBT(TagUtil.BUILTIN_LOOKUP);
+    CompoundTag handlerNBT = itemHandler.serializeNBT(registries);
     tags.put(KEY_ITEMS, handlerNBT.getList(KEY_ITEMS, Tag.TAG_COMPOUND));
   }
 
   /** Reads the inventory from NBT */
   public void readInventory(CompoundTag tags) {
+    readInventory(tags, getLevel() == null ? TagUtil.registryLookup() : getLevel().registryAccess());
+  }
+
+  private void readInventory(CompoundTag tags, HolderLookup.Provider registries) {
     // copy in just the items key for deserializing, don't want to change the size
     CompoundTag handlerNBT = new CompoundTag();
     handlerNBT.put(KEY_ITEMS, tags.getList(KEY_ITEMS, Tag.TAG_COMPOUND));
-    itemHandler.deserializeNBT(TagUtil.BUILTIN_LOOKUP, handlerNBT);
+    itemHandler.deserializeNBT(registries, handlerNBT);
   }
 
   @Override
   public void loadAdditional(CompoundTag tags, HolderLookup.Provider registries) {
     super.loadAdditional(tags, registries);
-    readInventory(tags);
+    readInventory(tags, registries);
   }
 }

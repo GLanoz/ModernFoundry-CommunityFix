@@ -35,9 +35,6 @@ public abstract class FuelModule implements ContainerData {
   /** Parent TE */
   protected final HiltBlockEntity parent;
 
-  /** Last fuel recipe used */
-  @Nullable
-  private MeltingFuel lastRecipe;
   /** Last fluid handler where fluid was extracted */
   @Nullable
   protected LazyOptional<IFluidHandler> fluidHandler;
@@ -85,14 +82,7 @@ public abstract class FuelModule implements ContainerData {
    */
   @Nullable
   protected MeltingFuel findRecipe(Fluid fluid) {
-    if (lastRecipe != null && lastRecipe.matches(fluid)) {
-      return lastRecipe;
-    }
-    MeltingFuel recipe = MeltingFuelLookup.findFuel(fluid);
-    if (recipe != null) {
-      lastRecipe = recipe;
-    }
-    return recipe;
+    return MeltingFuelLookup.findFuel(fluid);
   }
 
 
@@ -128,11 +118,16 @@ public abstract class FuelModule implements ContainerData {
     MeltingFuel recipe = findRecipe(fluid.getFluid());
     if (recipe != null) {
       int amount = recipe.getAmount(fluid.getFluid());
-      if (fluid.getAmount() >= amount) {
+      if (amount > 0 && fluid.getAmount() >= amount) {
+        FluidStack request = fluid.copyWithAmount(amount);
+        if (!FluidStack.matches(request, handler.drain(request, FluidAction.SIMULATE))) {
+          return 0;
+        }
         if (consume) {
-          FluidStack drained = handler.drain(fluid.copyWithAmount(amount), FluidAction.EXECUTE);
-          if (drained.getAmount() != amount) {
+          FluidStack drained = handler.drain(request, FluidAction.EXECUTE);
+          if (!FluidStack.matches(request, drained)) {
             TConstruct.LOG.error("Invalid amount of fuel drained from tank");
+            return 0;
           }
           fuel += recipe.getDuration();
           fuelQuality = recipe.getDuration();

@@ -347,12 +347,12 @@ public class MultitankFuelModule extends FuelModule implements IFluidHandler {
   @Nonnull
   @Override
   public FluidStack getFluidInTank(int tank) {
-    return getTank(tank).getFluidInTank(tank);
+    return getTank(tank).getFluidInTank(0);
   }
 
   @Override
   public int getTankCapacity(int tank) {
-    return getTank(tank).getTankCapacity(tank);
+    return getTank(tank).getTankCapacity(0);
   }
 
   @Override

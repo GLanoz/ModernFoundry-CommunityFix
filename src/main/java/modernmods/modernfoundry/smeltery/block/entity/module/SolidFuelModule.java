@@ -106,13 +106,21 @@ public class SolidFuelModule extends FuelModule {
     return 0;
   }
 
-  /** Fetches any relevant fuel handlers from the target position */
+  /** Identity check also catches replacements when legacy listeners are unavailable. */
+  @Nullable
+  private BlockEntity cachedSource;
+
   private void fetchHandlers() {
-    // if we have handlers, nothing to do
-    if (fluidHandler != null && itemHandler != null) {
+    Level level = getLevel();
+    BlockEntity te = level.hasChunkAt(fuelPos) ? level.getBlockEntity(fuelPos) : null;
+    if (te != null && te.isRemoved()) {
+      te = null;
+    }
+    if (cachedSource == te && fluidHandler != null && itemHandler != null) {
       return;
     }
-    BlockEntity te = getLevel().getBlockEntity(fuelPos);
+    resetHandler(null);
+    cachedSource = te;
     if (te != null) {
       // first, identify a capability that has what we need
       // on the chance both are present, we prioritize fluid; we don't expect that to change
@@ -175,6 +183,7 @@ public class SolidFuelModule extends FuelModule {
 
   /** Gets the fluid handler for proxy */
   public IFluidHandler getTank() {
+    if (parent.getLevel() != null) fetchHandlers();
     if (fluidHandler != null) {
       return fluidHandler.orElse(EmptyFluidHandler.INSTANCE);
     }

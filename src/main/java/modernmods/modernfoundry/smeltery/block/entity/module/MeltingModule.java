@@ -17,7 +17,6 @@ import modernmods.modernfoundry.library.recipe.melting.IMeltingRecipe;
 import modernmods.modernfoundry.library.utils.TagUtil;
 
 import javax.annotation.Nullable;
-import java.util.Optional;
 import java.util.function.Predicate;
 
 /**
@@ -53,10 +52,7 @@ public class MeltingModule implements IMeltingContainer, ContainerData {
   @Getter
   private int requiredTemp = 0;
 
-  /** Last recipe this slot contained */
-  private IMeltingRecipe lastRecipe;
-
-  /** Current item in this slot */
+/** Current item in this slot */
   @Getter
   private ItemStack stack = ItemStack.EMPTY;
 
@@ -157,7 +153,7 @@ public class MeltingModule implements IMeltingContainer, ContainerData {
       }
       // if the item is heated, cool down rapidly
     } else if (currentTime > 0 && requiredTime > 0) {
-      currentTime -= 5;
+      currentTime = Math.max(0, currentTime - 5);
     }
   }
 
@@ -172,18 +168,8 @@ public class MeltingModule implements IMeltingContainer, ContainerData {
       return null;
     }
 
-    // first, try last recipe for the slot
-    IMeltingRecipe last = lastRecipe;
-    if (last != null && last.matches(this, world)) {
-      return last;
-    }
-    // if that fails, try to find a new recipe
-    Optional<RecipeHolder<IMeltingRecipe>> newRecipe = world.getRecipeManager().getRecipeFor(TinkerRecipeTypes.MELTING.get(), this, world);
-    if (newRecipe.isPresent()) {
-      lastRecipe = newRecipe.get().value();
-      return lastRecipe;
-    }
-    return null;
+    return world.getRecipeManager().getRecipeFor(TinkerRecipeTypes.MELTING.get(), this, world)
+        .map(RecipeHolder::value).orElse(null);
   }
 
   /**

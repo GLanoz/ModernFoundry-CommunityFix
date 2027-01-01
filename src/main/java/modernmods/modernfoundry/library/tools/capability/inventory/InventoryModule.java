@@ -171,9 +171,9 @@ public class InventoryModule implements ModifierModule, InventoryModifierHook, V
             if (stack.isEmpty()) {
               list.remove(i);
             } else {
-              compound.getAllKeys().clear();
-              writeStack(stack, slot, compound);
+              list.set(i, writeStack(stack, slot, new CompoundTag()));
             }
+            modData.put(key, list);
             return;
           // try to keep the stacks in order by inserting after the last slot smaller than the target
           } else if (listSlot < slot) {
@@ -185,7 +185,6 @@ public class InventoryModule implements ModifierModule, InventoryModifierHook, V
         return;
       } else {
         list = new ListTag();
-        modData.put(key, list);
       }
 
       // list did not contain the slot, so add it
@@ -197,6 +196,7 @@ public class InventoryModule implements ModifierModule, InventoryModifierHook, V
         } else {
           list.add(insertIndex, compound);
         }
+        modData.put(key, list);
       }
     }
   }
@@ -267,7 +267,7 @@ public class InventoryModule implements ModifierModule, InventoryModifierHook, V
    * @return Tag written to, same as {@code compound}.
    */
   public static CompoundTag writeStack(ItemStack stack, int slot, CompoundTag compound) {
-    TagUtil.saveItem(stack, compound);
+    compound = TagUtil.saveItem(stack, compound);
     compound.putInt(TAG_SLOT, slot);
     return compound;
   }
