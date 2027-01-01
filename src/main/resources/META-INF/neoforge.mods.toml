@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="${loader_range}"
-issueTrackerURL="https://github.com/Modern-Mods/ModernFoundry/issues"
+issueTrackerURL="https://github.com/GLanoz/ModernFoundry-CommunityFix/issues"
 logoFile="logo.png"
 license="MIT"
 
@@ -8,11 +8,11 @@ license="MIT"
     modId="modernfoundry"
     version="${version}"
     displayName="Modern Foundry"
-    authors="Modern Mods"
+    authors="Modern Mods, GLanoz (CommunityFix)"
     description='''
 Build tools, refine materials, and master the Modern Foundry.
     '''
-    displayURL="https://github.com/Modern-Mods/ModernFoundry"
+    displayURL="https://github.com/GLanoz/ModernFoundry-CommunityFix"
     
 [[dependencies.modernfoundry]]
     modId="neoforge"

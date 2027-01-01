@@ -27,6 +27,8 @@ Use **Java 21** and **NeoForge for Minecraft 1.21.1**. The reference setup for C
 
 ![Tinkers' X Create](https://cdn.modrinth.com/data/3xgZFdrY/images/b71e9b23012af037d092f87059324ef34bc11a2d.png)
 
+*Screenshot by [kipawepro](https://github.com/kipawepro), author of [Tinkers Construct (Unofficial Port)](https://github.com/kipawepro/TinkersConstruct-port-1.21.1).*
+
 ## Project origins and credits
 
 CommunityFix has its own release cycle. It builds on three projects.
