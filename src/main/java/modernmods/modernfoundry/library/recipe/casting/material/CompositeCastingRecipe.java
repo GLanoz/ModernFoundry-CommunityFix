@@ -68,25 +68,10 @@ public class CompositeCastingRecipe extends MaterialCastingRecipe implements IMu
 
   /* JEI */
 
-  /** Grows the given list to the new size by repeating elements modulo */
-  private static <T> List<T> growList(List<T> list, int newSize) {
-    List<T> newList = new ArrayList<>(newSize);
-    newList.addAll(list);
-    int oldSize = list.size();
-    for (int i = oldSize; i < newSize; i++) {
-      newList.add(list.get(i % oldSize));
-    }
-    return newList;
-  }
-
   @Override
   public List<IDisplayableCastingRecipe> getRecipes(RegistryAccess access) {
     if (multiRecipes == null) {
-      List<MaterialFluidRecipe> recipes = MaterialCastingLookup.getSortedCompositeFluids();
-      List<FluidStack> displayFluids = new ArrayList<>(recipes.size());
-      List<ItemStack> displayInputs = new ArrayList<>(recipes.size());
-      List<ItemStack> displayResults = new ArrayList<>(recipes.size());
-      int maxTime = 0;
+      List<IDisplayableCastingRecipe> displays = new ArrayList<>();
       for (MaterialFluidRecipe recipe : MaterialCastingLookup.getAllCompositeFluids()) {
         MaterialVariant output = recipe.getOutput();
         MaterialVariantId outputId = output.getVariant();
@@ -122,45 +107,22 @@ public class CompositeCastingRecipe extends MaterialCastingRecipe implements IMu
         }
         if (inputs.isEmpty()) continue;
 
-        // store all cooling times now, before we duplicate fluids
+        // JEI tooltips list every stack in a slot even when focus links narrow the preview.
+        // Keep alternatives local to one material conversion, including its own cooling time.
+        int maxTime = 0;
         for (FluidStack fluid : fluids) {
-          // use the maximum time for cooling time. Will be recomputed dynamically but need a fallback
-          int time = ICastingRecipe.calcCoolingTime(recipe.getTemperature(), fluid.getAmount());
-          if (time > maxTime) {
-            maxTime = time;
-          }
+          maxTime = Math.max(maxTime, ICastingRecipe.calcCoolingTime(recipe.getTemperature(), fluid.getAmount()));
         }
-
-        // its important that input and fluids are the same size. If not, pad the smaller one by cycling elements
-        int inputSize = inputs.size();
-        int fluidSize = fluids.size();
-        if (inputSize != fluidSize) {
-          if (inputSize < fluidSize) {
-            inputs = growList(inputs, fluidSize);
-          } else {
-            fluids = growList(fluids, inputSize);
-          }
-        }
-        // add items to the lists
-        ItemStack result = this.result.withMaterial(outputId);
-        for (int i = 0; i < inputs.size(); i++) {
-          displayResults.add(result);
-        }
-        displayFluids.addAll(fluids);
-        displayInputs.addAll(inputs);
-      }
-
-      // if no fluids, nothing to display
-      if (displayFluids.isEmpty()) {
-        multiRecipes = List.of();
-      } else {
-        multiRecipes = List.of(DisplayCastingRecipe.from(this)
-          .casts(List.copyOf(displayInputs)).consumed()
-          .fluids(List.copyOf(displayFluids))
-          .results(List.copyOf(displayResults))
-          .coolingTime(maxTime).materialCasting(true)
+        ResourceLocation conversion = recipe.getId();
+        displays.add(DisplayCastingRecipe.from(this)
+          .id(getId().withSuffix("/jei/" + conversion.getNamespace() + "/" + conversion.getPath()))
+          .casts(List.copyOf(inputs)).consumed()
+          .fluids(List.copyOf(fluids))
+          .results(List.of(result.withMaterial(outputId)))
+          .coolingTime(maxTime).materialCasting(true).unlinkOutput()
           .build());
       }
+      multiRecipes = List.copyOf(displays);
     }
     return multiRecipes;
   }
