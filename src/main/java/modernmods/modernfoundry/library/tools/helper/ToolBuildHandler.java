@@ -1,5 +1,6 @@
 package modernmods.modernfoundry.library.tools.helper;
 
+import modernmods.modernfoundry.library.recipe.material.MaterialRecipeCache;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -143,9 +144,9 @@ public final class ToolBuildHandler {
       }
       // add all materials to the parent, conditionally to search
       if (!added) {
-        for (IMaterial material : MaterialRegistry.getInstance().getVisibleMaterials()) {
+        for (MaterialVariantId variant : MaterialRecipeCache.getDisplayVariants()) {
           // if we added it and we want a single material, we are done
-          ItemStack tool = createSingleMaterial(item, MaterialVariant.of(material));
+          ItemStack tool = createSingleMaterial(item, MaterialVariant.of(variant));
           if (!tool.isEmpty()) {
             tab.accept(tool);
             // if filter is set we wanted just the 1 item

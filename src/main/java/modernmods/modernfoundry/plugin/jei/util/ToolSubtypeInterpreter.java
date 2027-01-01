@@ -33,10 +33,11 @@ public enum ToolSubtypeInterpreter implements IIngredientSubtypeInterpreter<Item
         }
         // append first entry without a comma
         StringBuilder builder = new StringBuilder();
-        builder.append(first);
+        builder.append(isIngredient ? materialList.get(0).toString() : first.toString());
         for (int i = 1; i < materialList.size(); i++) {
           builder.append(',');
-          builder.append(materialList.get(i).getId());
+          MaterialVariantId id = materialList.get(i);
+          builder.append(isIngredient ? id.toString() : id.getId().toString());
         }
         return builder.toString();
       }

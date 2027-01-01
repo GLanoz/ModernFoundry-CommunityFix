@@ -1,5 +1,6 @@
 package modernmods.modernfoundry.library.tools.part;
 
+import modernmods.modernfoundry.library.recipe.material.MaterialRecipeCache;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -83,10 +84,9 @@ public interface IMaterialItem extends ItemLike, IMaterialUser {
       }
       // add all applicable materials to the tab, and possibly to serach
       if (!added) {
-        for (IMaterial material : MaterialRegistry.getInstance().getVisibleMaterials()) {
-          MaterialId id = material.getIdentifier();
-          if (this.canUseMaterial(id)) {
-            items.accept(this.withMaterial(id));
+        for (MaterialVariantId variant : MaterialRecipeCache.getDisplayVariants()) {
+          if (this.canUseMaterial(variant.getId())) {
+            items.accept(this.withMaterial(variant));
             // if filter is set we wanted just the 1 item
             if (!showOnlyMaterial.isEmpty()) {
               break;

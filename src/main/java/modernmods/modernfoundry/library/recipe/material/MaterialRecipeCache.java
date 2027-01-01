@@ -186,6 +186,21 @@ public class MaterialRecipeCache {
     return Collections.unmodifiableCollection(variants);
   }
 
+  /** Keep the original creative entries and add named recipe variants in a stable order.
+   * Read the current registry on each tab build, including after joining another server. */
+  public static List<MaterialVariantId> getDisplayVariants() {
+    List<MaterialVariantId> display = new ArrayList<>();
+    for (var material : MaterialRegistry.getInstance().getVisibleMaterials()) {
+      MaterialId id = material.getIdentifier();
+      display.add(id);
+      KNOWN_VARIANTS.get(id).stream()
+        .filter(variant -> !variant.getVariant().isEmpty())
+        .sorted(Comparator.comparing(MaterialVariantId::getVariant))
+        .forEach(display::add);
+    }
+    return display;
+  }
+
   /** Gets a sorted list of all known material variants */
   public static List<MaterialVariantId> getAllVariants() {
     if (SORTED_VARIANTS == null) {

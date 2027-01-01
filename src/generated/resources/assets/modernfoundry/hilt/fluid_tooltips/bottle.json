@@ -2,15 +2,15 @@
   "tag": "modernfoundry:tooltips/bottle",
   "units": [
     {
-      "key": "gui.mantle.fluid.bucket",
+      "key": "gui.modernfoundry.fluid.bucket",
       "needed": 1000
     },
     {
-      "key": "gui.mantle.fluid.bottle",
+      "key": "gui.modernfoundry.fluid.bottle",
       "needed": 250
     },
     {
-      "key": "gui.mantle.fluid.drop",
+      "key": "gui.modernfoundry.fluid.drop",
       "needed": 50
     }
   ]
