@@ -216,9 +216,18 @@ public class TankItem extends BlockTooltipItem {
     ItemStack held = player.getItemInHand(hand);
     if (held.is(Items.GLASS_BOTTLE) && tank.getFluid().getFluidType() instanceof PotionFluidType) {
       if (!player.level().isClientSide) {
+        // Creative createFilledResult skips identical potions. Reserve a real slot before draining.
+        boolean creative = player.isCreative();
+        int freeSlot = creative ? player.getInventory().getFreeSlot() : -1;
+        if (creative && freeSlot < 0) return true;
         TransferResult result = bottlePotion(tank, held.copyWithCount(1));
         if (result != null) {
-          player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, result.stack()));
+          if (creative) {
+            player.getInventory().setItem(freeSlot, result.stack());
+            player.getInventory().setChanged();
+          } else {
+            player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, result.stack()));
+          }
           FluidTransferHelper.playFillSound(player.level(), player.blockPosition(), player, result.fluid());
         }
       }
