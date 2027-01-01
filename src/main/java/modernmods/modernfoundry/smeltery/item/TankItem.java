@@ -220,7 +220,7 @@ public class TankItem extends BlockTooltipItem {
         boolean creative = player.isCreative();
         int freeSlot = creative ? player.getInventory().getFreeSlot() : -1;
         if (creative && freeSlot < 0) return true;
-        TransferResult result = bottlePotion(tank, held.copyWithCount(1));
+        TransferResult result = bottlePotion(creative ? snapshot(tank) : tank, held.copyWithCount(1));
         if (result != null) {
           if (creative) {
             player.getInventory().setItem(freeSlot, result.stack());
@@ -233,11 +233,26 @@ public class TankItem extends BlockTooltipItem {
       }
       return true;
     }
-    if (!player.isCreative() || !(held.getItem() instanceof TankItem item)) return false;
+    if (!player.isCreative() || held.isEmpty()) return false;
+    if (!(held.getItem() instanceof TankItem item)) {
+      if (tank.isEmpty() || !mayHaveFluid(held)) return false;
+      // Run the transfer on detached copies. Let normal handling deal with pouring into the block.
+      TransferResult result = FluidTransferHelper.interactWithStack(snapshot(tank), held.copyWithCount(1), TransferDirection.AUTO);
+      if (result == null || !result.didFill()) return false;
+      if (!player.level().isClientSide) {
+        int slot = player.getInventory().getFreeSlot();
+        if (slot >= 0) {
+          player.getInventory().setItem(slot, result.stack());
+          player.getInventory().setChanged();
+          FluidTransferHelper.playFillSound(player.level(), player.blockPosition(), player, result.fluid());
+        }
+      }
+      return true;
+    }
     if (player.level().isClientSide) return true;
     FluidTank carried = item.getTank(held);
     boolean take = !tank.isEmpty() && carried.getFluidAmount() < carried.getCapacity();
-    FluidStack moved = take ? FluidTransferHelper.tryTransfer(tank, carried, Integer.MAX_VALUE)
+    FluidStack moved = take ? FluidTransferHelper.tryTransfer(snapshot(tank), carried, Integer.MAX_VALUE)
                             : FluidTransferHelper.tryTransfer(carried, tank, Integer.MAX_VALUE);
     if (!moved.isEmpty()) {
       player.setItemInHand(hand, setTank(held.copy(), carried));
@@ -485,5 +500,10 @@ public class TankItem extends BlockTooltipItem {
   /** Fills a tank stack with the given fluid */
   public static ItemStack fillTank(EnumObject<TankType,? extends ItemLike> tank, TankType type, ResourceLocation fluid) {
     return setTank(tank.get(type), fluid, type.getCapacity());
+  }
+  private static FluidTank snapshot(FluidTank source) {
+    FluidTank copy = new FluidTank(source.getCapacity());
+    copy.setFluid(source.getFluid().copy());
+    return copy;
   }
 }

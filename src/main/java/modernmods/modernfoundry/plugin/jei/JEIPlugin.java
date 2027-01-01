@@ -86,6 +86,7 @@ import modernmods.modernfoundry.library.recipe.material.ShapelessMaterialsRecipe
 import modernmods.modernfoundry.library.recipe.melting.MeltingRecipe;
 import modernmods.modernfoundry.library.recipe.modifiers.ModifierRecipeLookup;
 import modernmods.modernfoundry.library.recipe.modifiers.adding.IDisplayModifierRecipe;
+import modernmods.modernfoundry.library.recipe.modifiers.adding.SwappableModifierRecipe;
 import modernmods.modernfoundry.library.recipe.modifiers.severing.SeveringRecipe;
 import modernmods.modernfoundry.library.recipe.molding.MoldingRecipe;
 import modernmods.modernfoundry.library.recipe.partbuilder.IDisplayPartBuilderRecipe;
@@ -178,6 +179,7 @@ public class JEIPlugin implements IModPlugin {
     registry.addRecipeCategories(new CastingBasinCategory(guiHelper));
     registry.addRecipeCategories(new CastingTableCategory(guiHelper));
     registry.addRecipeCategories(new MoldingRecipeCategory(guiHelper));
+    registry.addRecipeCategories(new StewTransferCategory(guiHelper));
     // melting and casting
     registry.addRecipeCategories(new MeltingCategory(guiHelper));
     registry.addRecipeCategories(new AlloyRecipeCategory(guiHelper));
@@ -225,6 +227,7 @@ public class JEIPlugin implements IModPlugin {
     assert level != null;
     RegistryAccess access = level.registryAccess();
     RecipeManager manager = level.getRecipeManager();
+    register.addRecipes(StewTransferCategory.TYPE, StewTransferCategory.recipes());
     // casting
     List<IDisplayableCastingRecipe> castingBasinRecipes = RecipeHelper.getJEIRecipes(access, manager, TinkerRecipeTypes.CASTING_BASIN.get(), IDisplayableCastingRecipe.class);
     register.addRecipes(TConstructJEIConstants.CASTING_BASIN, castingBasinRecipes);
@@ -271,6 +274,15 @@ public class JEIPlugin implements IModPlugin {
                                                                  String n2 = t2 == null ? "zzzzzzzzzz" : t2.getName();
                                                                  return n1.compareTo(n2);
                                                                }).collect(Collectors.toList());
+    // Recover loaded staff recipes if the generic JEI lookup missed them during tag sync.
+    for (var holder : manager.getAllRecipesFor(TinkerRecipeTypes.TINKER_STATION.get())) {
+      if (holder.id().getNamespace().equals(TConstruct.MOD_ID)
+          && holder.id().getPath().startsWith("tools/modifiers/slotless/embellishment/wood/")
+          && holder.value() instanceof SwappableModifierRecipe recipe
+          && !recipe.getToolWithoutModifier().isEmpty() && !modifierRecipes.contains(recipe)) {
+        modifierRecipes.add(recipe);
+      }
+    }
     register.addRecipes(TConstructJEIConstants.MODIFIERS, modifierRecipes);
 
     // beheading
@@ -310,6 +322,7 @@ public class JEIPlugin implements IModPlugin {
 
   @Override
   public void registerRecipeCatalysts(IRecipeCatalystRegistration registry) {
+    registry.addRecipeCatalyst(new ItemStack(TinkerSmeltery.searedCastingTank.get()), StewTransferCategory.TYPE);
     // tables
     registry.addRecipeCatalyst(new ItemStack(TinkerTables.partBuilder), TConstructJEIConstants.PART_BUILDER);
     registry.addRecipeCatalyst(new ItemStack(TinkerTables.tinkerStation), TConstructJEIConstants.MODIFIERS, TConstructJEIConstants.TOOL_BUILDING);
@@ -478,6 +491,20 @@ public class JEIPlugin implements IModPlugin {
 
     restoreCreativeItems(manager);
     logSmelteryItems(jeiRuntime, "before");
+    // The initial ingredient list can predate client recipe synchronization.
+    Level clientLevel = Minecraft.getInstance().level;
+    if (clientLevel != null && Config.CLIENT.showModifiersInJEI.get()
+        && manager.getAllIngredients(TConstructJEIConstants.MODIFIER_TYPE).stream()
+          .noneMatch(entry -> entry.getId().equals(TinkerModifiers.embellishment.getId()))) {
+      for (var holder : clientLevel.getRecipeManager().getAllRecipesFor(TinkerRecipeTypes.TINKER_STATION.get())) {
+        if (holder.value() instanceof SwappableModifierRecipe recipe
+            && recipe.getDisplayResult().getId().equals(TinkerModifiers.embellishment.getId())
+            && !recipe.getToolWithoutModifier().isEmpty() && recipe.getDisplayResult().isBound()) {
+          manager.addIngredientsAtRuntime(TConstructJEIConstants.MODIFIER_TYPE, List.of(recipe.getDisplayResult()));
+          break;
+        }
+      }
+    }
     List<ItemStack> removeItems = new ArrayList<>();
     Consumer<ItemStack> removeItem = removeItems::add;
     List<ItemStack> addItems = new ArrayList<>();
