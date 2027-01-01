@@ -13,6 +13,9 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import modernmods.hilt.fluid.FluidTransferHelper;
+import modernmods.hilt.fluid.transfer.FluidContainerTransferManager;
+import modernmods.modernfoundry.fluids.TinkerFluids;
+import modernmods.modernfoundry.library.recipe.FluidValues;
 import modernmods.hilt.fluid.transfer.IFluidContainerTransfer.TransferDirection;
 import modernmods.modernfoundry.TConstruct;
 import modernmods.modernfoundry.smeltery.TinkerSmeltery;
@@ -40,6 +43,12 @@ public final class StewTransferCategory implements IRecipeCategory<StewTransferC
     FluidTank tank = new FluidTank(1000);
     ItemStack input = new ItemStack(Items.RABBIT_STEW);
     var result = FluidTransferHelper.interactWithStack(tank, input.copy(), TransferDirection.AUTO);
+    // Hilt syncs container item IDs, not transfer definitions, to remote clients.
+    if (result == null && !Minecraft.getInstance().hasSingleplayerServer()
+        && FluidContainerTransferManager.INSTANCE.mayHaveTransfer(input)
+        && TinkerFluids.rabbitStew.get().defaultFluidState().is(TinkerFluids.rabbitStew.getTag())) {
+      return List.of(new Transfer(input, new FluidStack(TinkerFluids.rabbitStew.get(), FluidValues.BOWL), new ItemStack(Items.BOWL)));
+    }
     if (result == null || result.didFill() || tank.isEmpty()) return List.of();
     return List.of(new Transfer(input, tank.getFluid().copy(), result.stack()));
   }
