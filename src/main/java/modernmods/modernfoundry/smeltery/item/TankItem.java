@@ -253,9 +253,9 @@ public class TankItem extends BlockTooltipItem {
     FluidTank carried = item.getTank(held);
     boolean take = !tank.isEmpty() && carried.getFluidAmount() < carried.getCapacity();
     FluidStack moved = take ? FluidTransferHelper.tryTransfer(snapshot(tank), carried, Integer.MAX_VALUE)
-                            : FluidTransferHelper.tryTransfer(carried, tank, Integer.MAX_VALUE);
+                            : FluidTransferHelper.tryTransfer(snapshot(carried), tank, Integer.MAX_VALUE);
     if (!moved.isEmpty()) {
-      player.setItemInHand(hand, setTank(held.copy(), carried));
+      if (take) player.setItemInHand(hand, setTank(held.copy(), carried));
       if (take) FluidTransferHelper.playFillSound(player.level(), player.blockPosition(), player, moved);
       else FluidTransferHelper.playEmptySound(player.level(), player.blockPosition(), player, moved);
     }
