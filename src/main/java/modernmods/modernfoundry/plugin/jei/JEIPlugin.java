@@ -283,6 +283,10 @@ public class JEIPlugin implements IModPlugin {
         modifierRecipes.add(recipe);
       }
     }
+    // The retired slimesuit tag is empty unless a data pack supplies compatible armor.
+    modifierRecipes.removeIf(recipe -> recipe instanceof SwappableModifierRecipe swap
+        && swap.getDisplayResult().getId().equals(TinkerModifiers.embellishment.getId())
+        && swap.getToolWithoutModifier().isEmpty());
     register.addRecipes(TConstructJEIConstants.MODIFIERS, modifierRecipes);
 
     // beheading

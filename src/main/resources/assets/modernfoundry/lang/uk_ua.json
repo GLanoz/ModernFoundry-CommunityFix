@@ -2691,7 +2691,7 @@
   "modifier.modernfoundry.embellishment": "Оздоблення",
   "modifier.modernfoundry.embellishment.formatted": "%s як покриття",
   "modifier.modernfoundry.embellishment.flavor": "Передекоровано!",
-  "modifier.modernfoundry.embellishment.description": "Вигляд броні змінений для відповідності іншому матеріалу",
+  "modifier.modernfoundry.embellishment.description": "Змінює вигляд посоха відповідно до вибраного матеріалу.",
   "modifier.modernfoundry.dyed": "Кольоровість",
   "modifier.modernfoundry.dyed.formatted": "Колір: #%s",
   "modifier.modernfoundry.dyed.flavor": "Передекоровано!",

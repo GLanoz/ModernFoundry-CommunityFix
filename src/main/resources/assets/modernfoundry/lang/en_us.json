@@ -2723,7 +2723,7 @@
   "modifier.modernfoundry.embellishment": "Embellishment",
   "modifier.modernfoundry.embellishment.formatted": "%s Embellishment",
   "modifier.modernfoundry.embellishment.flavor": "Redecorate!",
-  "modifier.modernfoundry.embellishment.description": "Armor appearance changed to match a different material",
+  "modifier.modernfoundry.embellishment.description": "Changes the appearance of a staff to match the chosen material.",
   "modifier.modernfoundry.dyed": "Dyed",
   "modifier.modernfoundry.dyed.formatted": "Dyed %s",
   "modifier.modernfoundry.dyed.flavor": "Redecorate!",
