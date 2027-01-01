@@ -251,10 +251,10 @@ dependencies {
     }
     implementation files(hiltJar)
     compileOnly files(rootProject.file('libs/ponder-neoforge-1.0.82+mc1.21.1.jar'))
-    jarJar(implementation('modernmods:hilt:1.13')) {
+    jarJar(implementation("modernmods:hilt:${hilt_version}")) {
         version {
-            strictly '[1.13]'
-            prefer '1.13'
+            strictly "[${hilt_version}]"
+            prefer hilt_version
         }
     }
 
