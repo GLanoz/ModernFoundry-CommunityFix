@@ -96,7 +96,11 @@ public interface TrimModifierModel extends ModifierModel {
                 if (textColor != null) {
                   color = textColor.getValue() | 0xFF000000;
                 }
-                TConstruct.LOG.log(warnOnMissingTexture() ? org.apache.logging.log4j.Level.WARN : org.apache.logging.log4j.Level.DEBUG,
+                // Foundry armor trims use the tinted base unless a resource pack provides a dedicated sprite.
+                boolean tintedArmor = this instanceof Armor && materialId.startsWith(TConstruct.MOD_ID + ":")
+                  && material.assetName().startsWith(TConstruct.MOD_ID + "_") && textColor != null
+                  && !MissingTextureAtlasSprite.getLocation().equals(sprite.contents().name());
+                if (!tintedArmor) TConstruct.LOG.log(warnOnMissingTexture() ? org.apache.logging.log4j.Level.WARN : org.apache.logging.log4j.Level.DEBUG,
                   "Missing material specific texture {}, defaulting to tinting base texture #{}", path, ColorLoadable.NO_ALPHA.getString(color));
               }
               texture = new TrimTexture(sprite, color);

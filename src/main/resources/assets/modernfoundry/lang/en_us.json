@@ -563,6 +563,7 @@
 
   "item.modernfoundry.potion_bucket": "Uncraftable Potion Bucket",
   "item.modernfoundry.potion_bucket.effect.water": "Water Bucket",
+  "item.modernfoundry.potion_bucket.duration_hint": "Drinking from the bucket makes timed effects last 2.5× as long as from a bottle.",
   "item.modernfoundry.potion_bucket.contents": "%s Bucket",
 
   "item.modernfoundry.splash_bottle": "Splash Bottle",

@@ -164,7 +164,15 @@ public class PotionBucketItem extends PotionItem {
 
   @Override
   public void appendHoverText(ItemStack pStack, Item.TooltipContext pContext, List<Component> pTooltip, TooltipFlag pFlag) {
-    bucketContents(pStack).addPotionTooltip(pTooltip::add, 2.5f, 20.0F);
+    PotionContents contents = bucketContents(pStack);
+    contents.addPotionTooltip(pTooltip::add, 2.5f, 20.0F);
+    for (MobEffectInstance effect : contents.getAllEffects()) {
+      if (!effect.getEffect().value().isInstantenous() && effect.getDuration() > 0) {
+        pTooltip.add(Component.translatable("item.modernfoundry.potion_bucket.duration_hint")
+          .withStyle(net.minecraft.ChatFormatting.GRAY));
+        break;
+      }
+    }
   }
 
   @Override

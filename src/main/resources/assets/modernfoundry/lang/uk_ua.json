@@ -563,6 +563,7 @@
 
   "item.modernfoundry.potion_bucket": "Відро нестворюваного зілля",
   "item.modernfoundry.potion_bucket.effect.water": "Відро води",
+  "item.modernfoundry.potion_bucket.duration_hint": "Якщо пити з відра, ефекти тривають у 2,5 раза довше, ніж із пляшечки.",
   "item.modernfoundry.potion_bucket.contents": "Відро зілля (%s)",
 
   "item.modernfoundry.splash_bottle": "Вибухова пляшка",
