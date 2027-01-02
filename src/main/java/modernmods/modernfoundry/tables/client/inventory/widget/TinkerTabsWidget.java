@@ -96,12 +96,29 @@ public class TinkerTabsWidget implements Renderable, GuiEventListener, Narratabl
     }
   }
 
+  private record PendingCursor(BlockPos target, java.lang.ref.WeakReference<Level> level, double x, double y, long expires) {}
+  private static PendingCursor pending;
+
+  /** Only restore a matching server-confirmed tab transition, after vanilla resets the mouse. */
+  public void restoreTabCursor() {
+    PendingCursor saved = pending;
+    if (saved == null) return;
+    pending = null;
+    var client = parent.getMinecraft();
+    var tile = parent.getTileEntity();
+    if (tile == null || saved.level().get() != client.level || !saved.target().equals(tile.getBlockPos())
+        || System.nanoTime() > saved.expires()) return;
+    org.lwjgl.glfw.GLFW.glfwSetCursorPos(client.getWindow().getWindow(), saved.x(), saved.y());
+  }
+
   private void onNewTabSelection(BlockPos pos) {
     Level level = this.parent.getMinecraft().level;
 
     if (level != null) {
       BlockState state = level.getBlockState(pos);
       if (state.getBlock() instanceof ITabbedBlock) {
+        var mouse = parent.getMinecraft().mouseHandler;
+        pending = new PendingCursor(pos.immutable(), new java.lang.ref.WeakReference<>(level), mouse.xpos(), mouse.ypos(), System.nanoTime() + 3_000_000_000L);
         TinkerNetwork.getInstance().sendToServer(new StationTabPacket(pos));
 
         // sound!
