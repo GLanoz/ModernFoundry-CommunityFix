@@ -2,7 +2,8 @@ package modernmods.modernfoundry.tools.recipe;
 
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import modernmods.modernfoundry.compat.minecraft.world.item.alchemy.PotionUtils;
@@ -50,6 +51,17 @@ public class TippedToolTransformRecipe extends ToolBuildingRecipe {
     return TinkerModifiers.tippedToolTransformRecipeSerializer.get();
   }
 
+  /** The tipped modifier stores the registered base potion ID. */
+  private static String potionId(ItemStack stack) {
+    PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
+    if (contents != null && !contents.equals(PotionContents.EMPTY)) {
+      return contents.potion().flatMap(holder -> holder.unwrapKey())
+        .map(key -> key.location().toString()).orElse("");
+    }
+    CompoundTag legacy = TagUtil.getTag(stack);
+    return legacy == null ? "" : legacy.getString(PotionUtils.TAG_POTION);
+  }
+
   @Override
   public RecipeResult<LazyToolStack> getValidatedResult(ITinkerStationContainer inv, RegistryAccess access) {
     RecipeResult<LazyToolStack> result = super.getValidatedResult(inv, access);
@@ -67,9 +79,9 @@ public class TippedToolTransformRecipe extends ToolBuildingRecipe {
         }
         // if we found one, set its NBT into the result tool
         if (!stack.isEmpty()) {
-          CompoundTag tag = TagUtil.getTag(stack);
-          if (tag != null && tag.contains(PotionUtils.TAG_POTION, Tag.TAG_STRING)) {
-            tool.getPersistentData().putString(modifier, tag.getString(PotionUtils.TAG_POTION));
+          String id = potionId(stack);
+          if (!id.isEmpty()) {
+            tool.getPersistentData().putString(modifier, id);
           }
         }
       }
@@ -83,10 +95,10 @@ public class TippedToolTransformRecipe extends ToolBuildingRecipe {
       ItemStack result = super.getDisplayOutput().get(0);
       displayOutput = Arrays.stream(ingredients.get(0).getItems())
         .map(stack -> {
-          CompoundTag tag = TagUtil.getTag(stack);
-          if (tag != null) {
+          String id = potionId(stack);
+          if (!id.isEmpty()) {
             ItemStack copy = result.copy();
-            ToolStack.from(copy).getPersistentData().putString(modifier, tag.getString(PotionUtils.TAG_POTION));
+            ToolStack.from(copy).getPersistentData().putString(modifier, id);
             return copy;
           }
           return result;

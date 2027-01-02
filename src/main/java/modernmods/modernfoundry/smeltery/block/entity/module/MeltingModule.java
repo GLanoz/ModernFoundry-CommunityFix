@@ -45,6 +45,8 @@ public class MeltingModule implements IMeltingContainer, ContainerData {
   /** Current time of the item in the slot */
   @Getter
   private int currentTime = 0;
+  // Transient backoff for blocked output only. Never cache a recipe across reloads.
+  private int blockedChecks;
   /** Required time for the item in the slot */
   @Getter
   private int requiredTime = 0;
@@ -65,6 +67,7 @@ public class MeltingModule implements IMeltingContainer, ContainerData {
    * Resets recipe time values
    */
   private void resetRecipe() {
+    blockedChecks = 0;
     currentTime = 0;
     requiredTime = 0;
     requiredTemp = 0;
@@ -89,6 +92,7 @@ public class MeltingModule implements IMeltingContainer, ContainerData {
     }
 
     // update stack and heat required
+    blockedChecks = 0;
     this.stack = newStack;
     int newTime = 0;
     int newTemp = 0;
@@ -177,6 +181,10 @@ public class MeltingModule implements IMeltingContainer, ContainerData {
    * @return  True if the slot should clear its state
    */
   private boolean onItemFinishedHeating() {
+    if (currentTime == NO_SPACE && blockedChecks > 0) {
+      --blockedChecks;
+      return false;
+    }
     IMeltingRecipe recipe = findRecipe();
     if (recipe == null) {
       return true;
@@ -188,6 +196,8 @@ public class MeltingModule implements IMeltingContainer, ContainerData {
       return true;
     }
 
+    // Stagger the first retry across slots, then retry every fifth processing pass.
+    blockedChecks = currentTime == NO_SPACE ? 4 : Math.floorMod(slotIndex, 5);
     currentTime = NO_SPACE;
     return false;
   }
@@ -230,6 +240,7 @@ public class MeltingModule implements IMeltingContainer, ContainerData {
    * @param registries Registry provider for data component deserialization
    */
   public void readFromTag(CompoundTag nbt, HolderLookup.Provider registries) {
+    blockedChecks = 0;
     stack = ItemStack.parseOptional(registries, nbt);
     if (!stack.isEmpty()) {
       currentTime = nbt.getInt(TAG_CURRENT_TIME);

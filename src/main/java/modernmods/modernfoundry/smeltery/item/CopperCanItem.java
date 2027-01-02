@@ -30,6 +30,7 @@ import java.util.function.Consumer;
  * Fluid container holding 1 ingot of fluid
  */
 public class CopperCanItem extends Item {
+  private static final String TAG_STACK = "fluid_stack";
   private static final String TAG_FLUID = "fluid";
   private static final String TAG_FLUID_TAG = "fluid_tag";
 
@@ -58,12 +59,11 @@ public class CopperCanItem extends Item {
   public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
     Fluid fluid = getFluid(stack);
     if (fluid != Fluids.EMPTY) {
-      CompoundTag fluidTag = getFluidTag(stack);
+      FluidStack displayFluid = readFluid(stack, FluidValues.INGOT);
       MutableComponent text;
       if (!TankItem.hasFluidType(fluid)) {
         text = Component.literal(Loadables.FLUID.getKey(fluid).toString());
-      } else if (fluidTag != null) {
-        FluidStack displayFluid = TagUtil.createFluidStack(fluid, FluidValues.INGOT, fluidTag);
+      } else if (!displayFluid.isEmpty()) {
         text = displayFluid.getDisplayName().plainCopy();
       } else {
         text = Component.translatable(fluid.getFluidType().getDescriptionId());
@@ -81,6 +81,7 @@ public class CopperCanItem extends Item {
   public static void removeFluid(ItemStack stack) {
     CompoundTag nbt = TagUtil.getTag(stack);
     if (nbt != null) {
+      nbt.remove(TAG_STACK);
       nbt.remove(TAG_FLUID);
       nbt.remove(TAG_FLUID_TAG);
       TagUtil.setTag(stack, nbt);
@@ -90,6 +91,7 @@ public class CopperCanItem extends Item {
   /** Sets the fluid on the given stack whether or not its valiid */
   private static void setFluidInternal(ItemStack stack, ResourceLocation fluid, @Nullable CompoundTag fluidTag) {
     CompoundTag nbt = TagUtil.getOrCreateTag(stack);
+    nbt.remove(TAG_STACK);
     nbt.putString(TAG_FLUID, fluid.toString());
     if (fluidTag != null) {
       nbt.put(TAG_FLUID_TAG, fluidTag.copy());
@@ -125,7 +127,45 @@ public class CopperCanItem extends Item {
 
   /** Sets the fluid on the given stack */
   public static ItemStack setFluid(ItemStack stack, FluidStack fluid) {
-    return setFluid(stack, fluid.getFluid(), TagUtil.getTag(fluid));
+    tryStore(stack, fluid, true);
+    return stack;
+  }
+
+  // Keep the old format for simple fluids so previously filled cans still stack.
+  static boolean tryStore(ItemStack stack, FluidStack fluid, boolean execute) {
+    CompoundTag legacy = TagUtil.getTag(fluid);
+    if (fluid.isEmpty() || FluidStack.isSameFluidSameComponents(fluid,
+        TagUtil.createFluidStack(fluid.getFluid(), FluidValues.INGOT, legacy))) {
+      if (execute) setFluid(stack, fluid.getFluid(), legacy);
+      return true;
+    }
+    // Validate even in simulation. Never accept components that cannot be persisted.
+    var lookup = TagUtil.registryLookup();
+    CompoundTag saved;
+    try {
+      saved = (CompoundTag) fluid.copyWithAmount(FluidValues.INGOT).save(lookup);
+      if (!FluidStack.isSameFluidSameComponents(fluid, FluidStack.parseOptional(lookup, saved))) return false;
+    } catch (RuntimeException invalidComponent) {
+      return false;
+    }
+    if (execute) {
+      setFluid(stack, fluid.getFluid(), legacy);
+      CompoundTag tag = TagUtil.getOrCreateTag(stack);
+      tag.put(TAG_STACK, saved);
+      TagUtil.setTag(stack, tag);
+    }
+    return true;
+  }
+
+  static FluidStack readFluid(ItemStack stack, int amount) {
+    CompoundTag tag = TagUtil.getTag(stack);
+    Fluid fluid = getFluid(stack);
+    if (tag != null && tag.contains(TAG_STACK)) {
+      FluidStack saved = FluidStack.parseOptional(TagUtil.registryLookup(), tag.getCompound(TAG_STACK));
+      if (saved.isEmpty() || saved.getFluid() != fluid) return FluidStack.EMPTY;
+      return saved.copyWithAmount(amount);
+    }
+    return TagUtil.createFluidStack(fluid, amount, getFluidTag(stack));
   }
 
   /** Gets the fluid from the given stack */

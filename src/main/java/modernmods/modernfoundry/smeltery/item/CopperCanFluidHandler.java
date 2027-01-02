@@ -3,7 +3,6 @@ package modernmods.modernfoundry.smeltery.item;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
@@ -14,7 +13,6 @@ import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOption
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import modernmods.modernfoundry.library.recipe.FluidValues;
-import modernmods.modernfoundry.library.utils.TagUtil;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -62,12 +60,6 @@ public class CopperCanFluidHandler implements IFluidHandlerItem, ICapabilityProv
     return CopperCanItem.getFluid(container);
   }
 
-  /** Gets the contained fluid */
-  @Nullable
-  private CompoundTag getFluidTag() {
-    return CopperCanItem.getFluidTag(container);
-  }
-
   @Nonnull
   @Override
   public FluidStack getFluidInTank(int tank) {
@@ -75,7 +67,7 @@ public class CopperCanFluidHandler implements IFluidHandlerItem, ICapabilityProv
     if (fluid == Fluids.EMPTY) {
       return FluidStack.EMPTY;
     }
-    return TagUtil.createFluidStack(getFluid(), getCapacity(), getFluidTag());
+    return CopperCanItem.readFluid(container, getCapacity());
   }
 
 
@@ -89,11 +81,7 @@ public class CopperCanFluidHandler implements IFluidHandlerItem, ICapabilityProv
       return 0;
     }
     // update fluid and return
-    if (action.execute()) {
-      // this is not size sensitive so no need to shrink resource for stack size
-      CopperCanItem.setFluid(container, resource);
-    }
-    return capacity;
+    return CopperCanItem.tryStore(container, resource, action.execute()) ? capacity : 0;
   }
 
   @Nonnull
@@ -110,8 +98,9 @@ public class CopperCanFluidHandler implements IFluidHandlerItem, ICapabilityProv
       return FluidStack.EMPTY;
     }
     // make sure NBT matches the requested NBT
-    FluidStack output = TagUtil.createFluidStack(fluid, capacity, getFluidTag());
-    if (!FluidStack.areFluidStackTagsEqual(resource, output)) {
+    FluidStack output = CopperCanItem.readFluid(container, capacity);
+    if (output.isEmpty()) return FluidStack.EMPTY;
+    if (!FluidStack.isSameFluidSameComponents(resource, output)) {
       return FluidStack.EMPTY;
     }
     // output 1 ingot times stack size
@@ -135,7 +124,8 @@ public class CopperCanFluidHandler implements IFluidHandlerItem, ICapabilityProv
       return FluidStack.EMPTY;
     }
     // output 1 ingot
-    FluidStack output = TagUtil.createFluidStack(fluid, capacity, getFluidTag());
+    FluidStack output = CopperCanItem.readFluid(container, capacity);
+    if (output.isEmpty()) return FluidStack.EMPTY;
     if (action.execute()) {
       CopperCanItem.setFluid(container, FluidStack.EMPTY);
     }

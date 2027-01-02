@@ -1,7 +1,7 @@
 {
   "type": "modernfoundry:melting",
   "id": "modernfoundry:smeltery/melting/metal/steel/raw_nugget",
-  "conditions": [
+  "neoforge:conditions": [
     {
       "type": "hilt:tag_filled",
       "tag": "c:raw_nuggets/steel"
