@@ -1,9 +1,7 @@
 package modernmods.modernfoundry.smeltery.block.entity.component;
 import modernmods.modernfoundry.smeltery.item.TankItem;
-import modernmods.modernfoundry.smeltery.block.entity.ILegacyCapabilityBlockEntity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.BlockItem;
@@ -14,13 +12,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.Capability;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.IFluidTank;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import modernmods.modernfoundry.common.multiblock.IMasterLogic;
 import modernmods.modernfoundry.library.client.model.ModelProperties;
 import modernmods.modernfoundry.library.fluid.FluidTankAnimated;
@@ -31,9 +25,8 @@ import modernmods.modernfoundry.smeltery.block.component.SearedTankBlock.TankTyp
 import modernmods.modernfoundry.smeltery.block.entity.ITankBlockEntity;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
-public class TankBlockEntity extends SmelteryComponentBlockEntity implements ITankBlockEntity, ILegacyCapabilityBlockEntity {
+public class TankBlockEntity extends SmelteryComponentBlockEntity implements ITankBlockEntity {
   /** Max capacity for the tank */
   public static final int DEFAULT_CAPACITY = FluidType.BUCKET_VOLUME * 4;
 
@@ -63,8 +56,6 @@ public class TankBlockEntity extends SmelteryComponentBlockEntity implements ITa
 
   /** Internal fluid tank instance */
   protected final FluidTankAnimated tank;
-  /** Capability holder for the tank */
-  private final LazyOptional<IFluidHandler> holder;
   /** Last comparator strength to reduce block updates */
   private int lastStrength = -1;
 
@@ -84,7 +75,6 @@ public class TankBlockEntity extends SmelteryComponentBlockEntity implements ITa
   protected TankBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, ITankBlock block) {
     super(type, pos, state);
     tank = new FluidTankAnimated(block.getCapacity(), this);
-    holder = LazyOptional.of(() -> tank);
   }
 
   public FluidTankAnimated getTank() {
@@ -99,23 +89,9 @@ public class TankBlockEntity extends SmelteryComponentBlockEntity implements ITa
     this.lastStrength = lastStrength;
   }
 
-
   /*
    * Tank methods
    */
-
-  @Nonnull
-  public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction facing) {
-    if (capability == ForgeCapabilities.FLUID_HANDLER) {
-      return holder.cast();
-    }
-    return modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional.empty(); // TODO(neoforge-capabilities): re-expose via RegisterCapabilitiesEvent
-  }
-
-  public void invalidateCaps() {
-    // TODO(neoforge-capabilities): re-expose via RegisterCapabilitiesEvent (was super.invalidateCaps();)
-    holder.invalidate();
-  }
 
   @Nonnull
   @Override

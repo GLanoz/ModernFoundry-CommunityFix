@@ -120,6 +120,16 @@ public abstract class AbstractMaterialContent extends PageContent {
   /** Gets the text to display, empty if no text */
   protected abstract String getTextKey(MaterialId material);
 
+  protected String materialText(MaterialId id, String group) {
+    String base = "material." + id.getNamespace() + "." + id.getPath();
+    String kind = detailed ? "encyclopedia" : "flavor";
+    String specific = base + "." + kind + "." + group;
+    if (I18n.exists(specific)) return specific;
+    String legacy = base + "." + (group.equals("skull") ? "skull_" + kind : group);
+    if ((detailed || group.equals("skull")) && I18n.exists(legacy)) return legacy;
+    return base + "." + kind;
+  }
+
   /** Returns true if this stat type is supported, anything unsupported is hidden from the tools list */
   protected abstract boolean supportsStatType(MaterialStatsId statsId);
 

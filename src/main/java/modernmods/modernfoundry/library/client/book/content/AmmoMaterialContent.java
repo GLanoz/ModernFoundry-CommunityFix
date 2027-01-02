@@ -11,7 +11,6 @@ import modernmods.modernfoundry.library.client.book.elements.TinkerItemElement;
 import modernmods.modernfoundry.library.materials.definition.MaterialId;
 import modernmods.modernfoundry.library.materials.definition.MaterialVariantId;
 import modernmods.modernfoundry.library.materials.stats.MaterialStatsId;
-import modernmods.modernfoundry.library.utils.Util;
 import modernmods.modernfoundry.tables.TinkerTables;
 import modernmods.modernfoundry.tools.stats.StatlessMaterialStats;
 
@@ -44,14 +43,7 @@ public class AmmoMaterialContent extends AbstractMaterialContent {
 
   @Override
   protected String getTextKey(MaterialId material) {
-    if (detailed) {
-      String primaryKey = String.format("material.%s.%s.ammo", material.getNamespace(), material.getPath());
-      if (Util.canTranslate(primaryKey)) {
-        return primaryKey;
-      }
-      return String.format("material.%s.%s.encyclopedia", material.getNamespace(), material.getPath());
-    }
-    return String.format("material.%s.%s.flavor", material.getNamespace(), material.getPath());
+    return materialText(material, "ammo");
   }
 
   @Override

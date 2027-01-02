@@ -11,6 +11,9 @@ import modernmods.modernfoundry.common.TinkerTags;
 import modernmods.modernfoundry.library.client.book.content.AmmoMaterialContent;
 import modernmods.modernfoundry.library.client.book.content.ArmorMaterialContent;
 import modernmods.modernfoundry.library.client.book.content.ContentMaterialSkull;
+import modernmods.modernfoundry.library.client.book.content.SlimesuitMaterialContent;
+import modernmods.modernfoundry.tools.stats.RepairStats;
+import modernmods.modernfoundry.tools.stats.SlimeStats;
 import modernmods.modernfoundry.library.client.book.content.ContentModifier;
 import modernmods.modernfoundry.library.client.book.content.ContentTool;
 import modernmods.modernfoundry.library.client.book.content.FluidEffectContent;
@@ -117,6 +120,14 @@ public class TinkerBook extends BookData {
       HELMET.getId(), CHESTPLATE.getId(), LEGGINGS.getId(), BOOTS.getId(), SHIELD.getId(),
       StatlessMaterialStats.MAILLE.getIdentifier(), StatlessMaterialStats.CUIRASS.getIdentifier(),
       StatlessMaterialStats.SHIELD_CORE.getIdentifier());
+    TierRangeMaterialSectionTransformer.registerMaterialType(getResource("slime"),
+      (id, detailed) -> new SlimesuitMaterialContent(id, detailed, "slime", SlimeStats.ID), SlimeStats.ID);
+    TierRangeMaterialSectionTransformer.registerMaterialType(getResource("ribcage"),
+      (id, detailed) -> new SlimesuitMaterialContent(id, detailed, "ribcage", RepairStats.RIBCAGE.getId()), RepairStats.RIBCAGE.getId());
+    TierRangeMaterialSectionTransformer.registerMaterialType(getResource("shell"),
+      (id, detailed) -> new SlimesuitMaterialContent(id, detailed, "shell", RepairStats.SHELL.getId()), RepairStats.SHELL.getId());
+    TierRangeMaterialSectionTransformer.registerMaterialType(getResource("laces"),
+      (id, detailed) -> new SlimesuitMaterialContent(id, detailed, "laces", RepairStats.LACES.getId()), RepairStats.LACES.getId());
     TierRangeMaterialSectionTransformer.registerMaterialType(getResource("skull"), ContentMaterialSkull::new,
       Comparator.comparing(TierRangeMaterialSectionTransformer.tagOrder(TinkerTags.Materials.SLIMESKULL)), SkullStats.ID);
 

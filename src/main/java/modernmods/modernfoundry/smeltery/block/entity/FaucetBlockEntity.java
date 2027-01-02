@@ -7,27 +7,19 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional;
-import java.util.function.Consumer;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
 import modernmods.hilt.block.entity.HiltBlockEntity;
-import modernmods.hilt.util.WeakConsumerWrapper;
 import modernmods.modernfoundry.common.network.TinkerNetwork;
 import modernmods.modernfoundry.library.recipe.FluidValues;
 import modernmods.modernfoundry.library.utils.TagUtil;
 import modernmods.modernfoundry.smeltery.TinkerSmeltery;
 import modernmods.modernfoundry.smeltery.network.FaucetActivationPacket;
-
 import static modernmods.modernfoundry.smeltery.block.FaucetBlock.FACING;
 
 public class FaucetBlockEntity extends HiltBlockEntity {
@@ -56,14 +48,7 @@ public class FaucetBlockEntity extends HiltBlockEntity {
   /** Used for pulse detection */
   private boolean lastRedstoneState = false;
 
-  /** Fluid handler of the input to the faucet */
-  private LazyOptional<IFluidHandler> inputHandler;
-  /** Fluid handler of the output from the faucet */
-  private LazyOptional<IFluidHandler> outputHandler;
-  /** Listener for when the input handler is invalidated */
-  private final Consumer<LazyOptional<IFluidHandler>> inputListener = new WeakConsumerWrapper<>(this, (self, handler) -> self.inputHandler = null);
-  /** Listener for when the output handler is invalidated */
-  private final Consumer<LazyOptional<IFluidHandler>> outputListener = new WeakConsumerWrapper<>(this, (self, handler) -> self.outputHandler = null);
+  private final NeighborFluidHandlers neighbors = new NeighborFluidHandlers(this);
 
   public FaucetBlockEntity(BlockPos pos, BlockState state) {
     this(TinkerSmeltery.faucet.get(), pos, state);
@@ -73,68 +58,6 @@ public class FaucetBlockEntity extends HiltBlockEntity {
   protected FaucetBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
     super(type, pos, state);
   }
-
-
-  /* Fluid handler */
-
-  /**
-   * Finds the fluid handler on the given side
-   * @param side  Side to check
-   * @return  Fluid handler
-   */
-  private LazyOptional<IFluidHandler> findFluidHandler(Direction side) {
-    assert level != null;
-    BlockPos pos = worldPosition.relative(side);
-    BlockEntity te = level.getBlockEntity(pos);
-    if (te != null) {
-      IFluidHandler handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, level.getBlockState(pos), te, side.getOpposite());
-      return LazyOptional.ofNullable(handler);
-    }
-    return LazyOptional.empty();
-  }
-
-  /**
-   * Gets the input fluid handler
-   * @return  Input fluid handler
-   */
-  private LazyOptional<IFluidHandler> getInputHandler() {
-    if (inputHandler == null) {
-      inputHandler = findFluidHandler(getBlockState().getValue(FACING).getOpposite());
-      if (inputHandler.isPresent()) {
-        inputHandler.addListener(inputListener);
-      }
-    }
-    return inputHandler;
-  }
-
-  /**
-   * Gets the output fluid handler
-   * @return  Output fluid handler
-   */
-  private LazyOptional<IFluidHandler> getOutputHandler() {
-    if (outputHandler == null) {
-      outputHandler = findFluidHandler(Direction.DOWN);
-      if (outputHandler.isPresent()) {
-        outputHandler.addListener(outputListener);
-      }
-    }
-    return outputHandler;
-  }
-
-  /**
-   * Called when a neighbor changes to invalidate the cached fluid handler
-   * @param neighbor  Neighbor position that changed
-   */
-  public void neighborChanged(BlockPos neighbor) {
-    // if the neighbor was below us, remove output
-    if (worldPosition.equals(neighbor.above())) {
-      outputHandler = null;
-      // neighbor behind us
-    } else if (worldPosition.equals(neighbor.relative(getBlockState().getValue(FACING)))) {
-      inputHandler = null;
-    }
-  }
-
 
   /* Data */
 
@@ -191,7 +114,6 @@ public class FaucetBlockEntity extends HiltBlockEntity {
     }
   }
 
-
   /* Pouring */
 
   /** Handles server ticks */
@@ -222,15 +144,13 @@ public class FaucetBlockEntity extends HiltBlockEntity {
    */
   private boolean doTransfer(boolean execute) {
     // still got content left
-    LazyOptional<IFluidHandler> inputOptional = getInputHandler();
-    LazyOptional<IFluidHandler> outputOptional = getOutputHandler();
-    if (inputOptional.isPresent() && outputOptional.isPresent()) {
+    IFluidHandler input = neighbors.get(getBlockState().getValue(FACING).getOpposite());
+    IFluidHandler output = neighbors.get(Direction.DOWN);
+    if (input != null && output != null) {
       // can we drain?
-      IFluidHandler input = inputOptional.orElse(EmptyFluidHandler.INSTANCE);
       FluidStack drained = input.drain(PACKET_SIZE, FluidAction.SIMULATE);
       if (!drained.isEmpty()) {
         // can we fill
-        IFluidHandler output = outputOptional.orElse(EmptyFluidHandler.INSTANCE);
         int filled = output.fill(drained, FluidAction.SIMULATE);
         if (filled > 0) {
           // ensure we can actually fill in our min increment, deals with handlers like copper cans
@@ -281,13 +201,12 @@ public class FaucetBlockEntity extends HiltBlockEntity {
     }
 
     // ensure we have an output
-    LazyOptional<IFluidHandler> outputOptional = getOutputHandler();
-    if (outputOptional.isPresent()) {
+    IFluidHandler output = neighbors.get(Direction.DOWN);
+    if (output != null) {
       FluidStack fillStack = drained.copy();
       fillStack.setAmount(Math.min(drained.getAmount(), MB_PER_TICK));
 
       // can we fill?
-      IFluidHandler output = outputOptional.orElse(EmptyFluidHandler.INSTANCE);
       int filled = output.fill(fillStack, IFluidHandler.FluidAction.SIMULATE);
       if (filled > 0) {
         // update client if they do not think we have fluid
@@ -325,7 +244,6 @@ public class FaucetBlockEntity extends HiltBlockEntity {
   public AABB getRenderBoundingBox() {
     return new AABB(worldPosition.getX(), worldPosition.getY() - 1, worldPosition.getZ(), worldPosition.getX() + 1, worldPosition.getY() + 1, worldPosition.getZ() + 1);
   }
-
 
   /* NBT and networking */
 

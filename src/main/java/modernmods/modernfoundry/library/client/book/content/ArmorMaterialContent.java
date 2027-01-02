@@ -92,14 +92,7 @@ public class ArmorMaterialContent extends AbstractMaterialContent {
 
   @Override
   protected String getTextKey(MaterialId material) {
-    if (detailed) {
-      String primaryKey = String.format("material.%s.%s.armor", material.getNamespace(), material.getPath());
-      if (Util.canTranslate(primaryKey)) {
-        return primaryKey;
-      }
-      return String.format("material.%s.%s.encyclopedia", material.getNamespace(), material.getPath());
-    }
-    return String.format("material.%s.%s.flavor", material.getNamespace(), material.getPath());
+    return materialText(material, "armor");
   }
 
   @Override

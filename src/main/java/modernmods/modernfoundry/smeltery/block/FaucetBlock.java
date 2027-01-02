@@ -123,7 +123,6 @@ public class FaucetBlock extends Block implements EntityBlock {
       return;
     }
     getFaucet(worldIn, pos).ifPresent(faucet -> {
-      faucet.neighborChanged(fromPos);
       faucet.handleRedstone(worldIn.hasNeighborSignal(pos));
     });
   }

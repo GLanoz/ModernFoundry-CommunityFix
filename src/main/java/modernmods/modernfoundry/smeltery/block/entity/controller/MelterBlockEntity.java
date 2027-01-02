@@ -1,10 +1,8 @@
 package modernmods.modernfoundry.smeltery.block.entity.controller;
-import modernmods.modernfoundry.smeltery.block.entity.ILegacyCapabilityBlockEntity;
 
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -17,11 +15,6 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.Capability;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 import modernmods.hilt.block.entity.NameableBlockEntity;
 import modernmods.modernfoundry.TConstruct;
@@ -40,10 +33,9 @@ import modernmods.modernfoundry.smeltery.block.entity.module.MeltingModuleInvent
 import modernmods.modernfoundry.smeltery.block.entity.module.SolidFuelModule;
 import modernmods.modernfoundry.smeltery.menu.MelterContainerMenu;
 
-import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-public class MelterBlockEntity extends NameableBlockEntity implements ITankInventoryBlockEntity, ILegacyCapabilityBlockEntity {
+public class MelterBlockEntity extends NameableBlockEntity implements ITankInventoryBlockEntity {
 
   /** Max capacity for the tank */
   private static final int TANK_CAPACITY = FluidValues.INGOT * 24;
@@ -58,8 +50,6 @@ public class MelterBlockEntity extends NameableBlockEntity implements ITankInven
   /** Internal fluid tank output */
   @Getter
   protected final FluidTankAnimated tank = new FluidTankAnimated(TANK_CAPACITY, this);
-  /** Capability holder for the tank */
-  private final LazyOptional<IFluidHandler> tankHolder = LazyOptional.of(() -> tank);
   /** Last comparator strength to reduce block updates */
   @Getter @Setter
   private int lastStrength = -1;
@@ -70,8 +60,6 @@ public class MelterBlockEntity extends NameableBlockEntity implements ITankInven
   /* Heating */
   /** Handles all the melting needs */
   private final MeltingModuleInventory meltingInventory = new MeltingModuleInventory(this, tank, Config.COMMON.melterOreRate, 3);
-  /** Capability holder for the tank */
-  private final LazyOptional<IItemHandler> inventoryHolder = LazyOptional.of(() -> meltingInventory);
 
   /** Fuel handling logic */
   @Getter
@@ -109,23 +97,6 @@ public class MelterBlockEntity extends NameableBlockEntity implements ITankInven
     return ModelData.builder()
                     .with(ModelProperties.FLUID_STACK, tank.getFluid())
                     .with(ModelProperties.TANK_CAPACITY, tank.getCapacity()).build();
-  }
-
-  @Nonnull
-  public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction facing) {
-    if (capability == ForgeCapabilities.FLUID_HANDLER) {
-      return tankHolder.cast();
-    }
-    if (capability == ForgeCapabilities.ITEM_HANDLER) {
-      return inventoryHolder.cast();
-    }
-    return modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional.empty(); // TODO(neoforge-capabilities): re-expose via RegisterCapabilitiesEvent
-  }
-
-  public void invalidateCaps() {
-    // TODO(neoforge-capabilities): re-expose via RegisterCapabilitiesEvent (was super.invalidateCaps();)
-    this.tankHolder.invalidate();
-    this.inventoryHolder.invalidate();
   }
 
   /*
@@ -182,7 +153,6 @@ public class MelterBlockEntity extends NameableBlockEntity implements ITankInven
     }
     tick = (tick + 1) % 4;
   }
-
 
   /*
    * NBT

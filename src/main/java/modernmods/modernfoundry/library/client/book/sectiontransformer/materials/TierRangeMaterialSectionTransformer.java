@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import modernmods.hilt.client.book.data.BookData;
@@ -76,35 +77,45 @@ public class TierRangeMaterialSectionTransformer extends BookTransformer {
   public void transform(BookData book) {
     for (SectionData section : book.sections) {
       JsonElement element = section.extraData.get(KEY);
-      if (element != null) {
-        try {
-          JsonObject json = GsonHelper.convertToJsonObject(element, KEY.toString());
-          // we handle tier range outside of predicate for efficiency, since the predicates have to refetch materials otherwise
-          IntRange tier = TIER.getOrDefault(json, "tier");
-
-          // load in predicate
-          IJsonPredicate<MaterialVariantId> predicate = MaterialPredicate.ANY;
-          if (json.has("predicate")) {
-            predicate = MaterialPredicate.LOADER.getIfPresent(json, "predicate", CONTEXT);
-          } else if (json.has("tag")) {
-            // shortcut for simple tag predicates
-            predicate = MaterialPredicate.tag(TinkerLoadables.MATERIAL_TAGS.getIfPresent(json, "tag"));
-          }
-
-          // load in type specific data
-          ResourceLocation type = JsonHelper.getResourceLocation(json, "type");
-          MaterialType typeData = MATERIAL_TYPES.get(type);
-          if (typeData == null) {
-            throw new JsonSyntaxException("Invalid material section type " + type);
-          }
-          Function<MaterialVariantId,AbstractMaterialContent> pageBuilder = typeData.getMapping(GsonHelper.getAsBoolean(json, "detailed", false));
-
-          // create final pages
-          createPages(book, section, new ValidMaterial(typeData.visibleStats(), tier, predicate), pageBuilder, typeData.sortComparator);
-        } catch (JsonSyntaxException e) {
-          TConstruct.LOG.error("Failed to parse material tier section data", e);
-        }
+      if (element == null) continue;
+      List<Entry> entries = new ArrayList<>();
+      if (element.isJsonArray()) {
+        for (JsonElement group : element.getAsJsonArray()) addGroup(group, entries, true);
+      } else {
+        addGroup(element, entries, false);
       }
+      renderPages(book, section, entries);
+    }
+  }
+
+  private static void addGroup(JsonElement element, List<Entry> entries, boolean grouped) {
+    try {
+      JsonObject json = GsonHelper.convertToJsonObject(element, KEY.toString());
+      // we handle tier range outside of predicate for efficiency, since the predicates have to refetch materials otherwise
+      IntRange tier = TIER.getOrDefault(json, "tier");
+
+      // load in predicate
+      IJsonPredicate<MaterialVariantId> predicate = MaterialPredicate.ANY;
+      if (json.has("predicate")) {
+        predicate = MaterialPredicate.LOADER.getIfPresent(json, "predicate", CONTEXT);
+      } else if (json.has("tag")) {
+        // shortcut for simple tag predicates
+        predicate = MaterialPredicate.tag(TinkerLoadables.MATERIAL_TAGS.getIfPresent(json, "tag"));
+      }
+
+      // load in type specific data
+      ResourceLocation type = JsonHelper.getResourceLocation(json, "type");
+      MaterialType typeData = MATERIAL_TYPES.get(type);
+      if (typeData == null) {
+        throw new JsonSyntaxException("Invalid material section type " + type);
+      }
+      Function<MaterialVariantId,AbstractMaterialContent> pageBuilder = typeData.getMapping(GsonHelper.getAsBoolean(json, "detailed", false));
+
+      // create final pages
+      collect(entries, new ValidMaterial(typeData.visibleStats(), tier, predicate), pageBuilder,
+              typeData.sortComparator, grouped ? type.toString() + "/" : "", GsonHelper.getAsString(json, "suffix", ""));
+    } catch (JsonSyntaxException e) {
+      TConstruct.LOG.error("Failed to parse material tier group {}", element, e);
     }
   }
 
@@ -170,34 +181,52 @@ public class TierRangeMaterialSectionTransformer extends BookTransformer {
    * @param pageCreator     Logic to create a page
    */
   public static void createPages(BookData book, SectionData sectionData, Predicate<IMaterial> validMaterial, Function<MaterialVariantId,AbstractMaterialContent> pageCreator, @Nullable Comparator<IMaterial> sortComparator) {
-    sectionData.source = BookRepository.DUMMY;
-    sectionData.parent = book;
+    List<Entry> entries = new ArrayList<>();
+    collect(entries, validMaterial, pageCreator, sortComparator, "", "");
+    renderPages(book, sectionData, entries);
+  }
 
+  private record Entry(String name, AbstractMaterialContent content, String suffix) {}
+
+  private static void collect(List<Entry> entries, Predicate<IMaterial> validMaterial,
+                              Function<MaterialVariantId, AbstractMaterialContent> pageCreator,
+                              @Nullable Comparator<IMaterial> sortComparator, String prefix, String suffix) {
     Stream<IMaterial> materialStream = MaterialRegistry.getMaterials().stream().filter(validMaterial);
     if (sortComparator != null) {
       materialStream = materialStream.sorted(sortComparator);
     }
-    List<IMaterial> materialList = materialStream.toList();
-    if (materialList.isEmpty()) {
+    materialStream.forEachOrdered(material -> {
+      MaterialId id = material.getIdentifier();
+      entries.add(new Entry(prefix + id, pageCreator.apply(id), suffix));
+    });
+  }
+
+  private static void renderPages(BookData book, SectionData sectionData, List<Entry> entries) {
+    sectionData.source = BookRepository.DUMMY;
+    sectionData.parent = book;
+    if (entries.isEmpty()) {
       return;
     }
 
     // calculate pages needed
-    List<ContentPageIconList> listPages = ContentPageIconList.getPagesNeededForItemCount(materialList.size(), sectionData, book.translate(sectionData.name), book.strings.get(String.format("%s.subtext", sectionData.name)));
+    List<ContentPageIconList> listPages = ContentPageIconList.getPagesNeededForItemCount(entries.size(), sectionData, book.translate(sectionData.name), book.strings.get(String.format("%s.subtext", sectionData.name)));
 
     // create pages and add to index
     ListIterator<ContentPageIconList> iter = listPages.listIterator();
     ContentPageIconList overview = iter.next();
 
-    List<PageData> newPages = new ArrayList<>(materialList.size());
-    for (IMaterial material : materialList) {
-      MaterialId materialId = material.getIdentifier();
-      AbstractMaterialContent contentMaterial = pageCreator.apply(materialId);
-      PageData page = createPage(sectionData, materialId.toString(), contentMaterial.getId(), contentMaterial);
+    List<PageData> newPages = new ArrayList<>(entries.size());
+    for (Entry entry : entries) {
+      AbstractMaterialContent contentMaterial = entry.content();
+      PageData page = createPage(sectionData, entry.name(), contentMaterial.getId(), contentMaterial);
       newPages.add(page);
 
       SizedBookElement icon = new ItemElement(0, 0, 1f, contentMaterial.getDisplayStacks());
-      while (!overview.addLink(icon, contentMaterial.getTitleComponent(), page)) {
+      Component label = contentMaterial.getTitleComponent();
+      if (!entry.suffix().isEmpty()) {
+        label = label.copy().append(" (").append(Component.translatable(entry.suffix())).append(")");
+      }
+      while (!overview.addLink(icon, label, page)) {
         overview = iter.next();
       }
     }

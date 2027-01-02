@@ -6,6 +6,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemUtils;
 import modernmods.modernfoundry.fluids.fluids.PotionFluidType;
+import modernmods.modernfoundry.fluids.item.PotionBucketItem;
+import modernmods.modernfoundry.fluids.item.ContainerFoodItem.FluidContainerFoodItem;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -211,9 +213,34 @@ public class TankItem extends BlockTooltipItem {
     return new TransferResult(potion, sample, true);
   }
 
-  /** Creative bucket replacement otherwise keeps the original and discards duplicate results. */
+  /** Commit a complete dose only. Creative players keep the original filled container. */
+  private static boolean pourDose(FluidTank tank, Player player, InteractionHand hand, FluidStack dose, ItemStack remainder) {
+    if (dose.isEmpty()) return false;
+    // A bucket may also carry legacy custom data that a bottled potion lacks.
+    FluidStack stored = tank.getFluid();
+    if (dose.getFluid().getFluidType() instanceof PotionFluidType && stored.getFluid() == dose.getFluid()
+        && PotionFluidType.contents(stored).equals(PotionFluidType.contents(dose))) {
+      dose = stored.copyWithAmount(dose.getAmount());
+    }
+    if (player.level().isClientSide || tank.fill(dose, FluidAction.SIMULATE) != dose.getAmount()) return true;
+    if (tank.fill(dose, FluidAction.EXECUTE) == dose.getAmount()) {
+      if (!player.isCreative()) {
+        player.setItemInHand(hand, ItemUtils.createFilledResult(player.getItemInHand(hand), player, remainder));
+      }
+      FluidTransferHelper.playEmptySound(player.level(), player.blockPosition(), player, dose);
+    }
+    return true;
+  }
+
   public static boolean interactWithPlacedTank(FluidTank tank, Player player, InteractionHand hand) {
     ItemStack held = player.getItemInHand(hand);
+    if (held.getItem() instanceof PotionBucketItem) {
+      FluidStack potion = new PotionBucketItem.PotionBucketWrapper(held.copyWithCount(1)).getFluid();
+      return pourDose(tank, player, hand, potion, new ItemStack(Items.BUCKET));
+    }
+    if (held.getItem() instanceof FluidContainerFoodItem bottle) {
+      return pourDose(tank, player, hand, bottle.getFluid(), new ItemStack(Items.GLASS_BOTTLE));
+    }
     if (held.is(Items.GLASS_BOTTLE) && tank.getFluid().getFluidType() instanceof PotionFluidType) {
       if (!player.level().isClientSide) {
         // Creative createFilledResult skips identical potions. Reserve a real slot before draining.
@@ -235,10 +262,11 @@ public class TankItem extends BlockTooltipItem {
     }
     if (!player.isCreative() || held.isEmpty()) return false;
     if (!(held.getItem() instanceof TankItem item)) {
-      if (tank.isEmpty() || !mayHaveFluid(held)) return false;
-      // Run the transfer on detached copies. Let normal handling deal with pouring into the block.
+      if (!mayHaveFluid(held)) return false;
+      // Probe on isolated copies, never return the empty remainder when pouring in creative.
       TransferResult result = FluidTransferHelper.interactWithStack(snapshot(tank), held.copyWithCount(1), TransferDirection.AUTO);
-      if (result == null || !result.didFill()) return false;
+      if (result == null) return false;
+      if (!result.didFill()) return pourDose(tank, player, hand, result.fluid(), ItemStack.EMPTY);
       if (!player.level().isClientSide) {
         int slot = player.getInventory().getFreeSlot();
         if (slot >= 0) {

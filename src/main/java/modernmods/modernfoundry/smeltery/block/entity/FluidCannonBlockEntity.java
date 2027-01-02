@@ -20,12 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.Capability;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.items.IItemHandler;
 import modernmods.hilt.fluid.FluidTransferHelper;
 import modernmods.hilt.inventory.SingleItemHandler;
 import modernmods.modernfoundry.common.network.InventorySlotSyncPacket;
@@ -43,9 +39,6 @@ import modernmods.modernfoundry.smeltery.block.entity.ITankBlockEntity.ITankInve
 import modernmods.modernfoundry.smeltery.block.entity.component.TankBlockEntity;
 import modernmods.modernfoundry.tools.entity.FluidEffectProjectile;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-
 import static net.minecraft.world.level.block.DirectionalBlock.FACING;
 
 /** Tank block entity which also shoots a fluid */
@@ -53,7 +46,6 @@ public class FluidCannonBlockEntity extends TankBlockEntity implements ITankInve
   private final IFluidCannon block;
   @Getter
   private final FluidCannonItemHandler itemHandler = new FluidCannonItemHandler();
-  private final LazyOptional<IItemHandler> itemCapability = LazyOptional.of(() -> itemHandler);
 
   public FluidCannonBlockEntity(BlockPos pos, BlockState state) {
     this(pos, state, state.getBlock() instanceof IFluidCannon tank
@@ -136,7 +128,6 @@ public class FluidCannonBlockEntity extends TankBlockEntity implements ITankInve
           }
         }
 
-
         // if we could not apply the fluid to the block, make a projectile provided its not blocked
         if (!targetState.isFaceSturdy(level, target, facing.getOpposite())) {
           // setup projectile
@@ -164,24 +155,8 @@ public class FluidCannonBlockEntity extends TankBlockEntity implements ITankInve
     level.gameEvent(GameEvent.BLOCK_ACTIVATE, worldPosition, GameEvent.Context.of(state));
   }
 
-
   /* Inventory */
   private static final String TAG_ITEM = "item";
-
-  @Nonnull
-  @Override
-  public <C> LazyOptional<C> getCapability(Capability<C> capability, @Nullable Direction facing) {
-    if (capability == ForgeCapabilities.ITEM_HANDLER) {
-      return itemCapability.cast();
-    }
-    return super.getCapability(capability, facing);
-  }
-
-  @Override
-  public void invalidateCaps() {
-    super.invalidateCaps();
-    itemCapability.invalidate();
-  }
 
   @Override
   public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
@@ -197,7 +172,6 @@ public class FluidCannonBlockEntity extends TankBlockEntity implements ITankInve
     super.saveSynced(tag, registries);
     tag.put(TAG_ITEM, itemHandler.writeToNBT());
   }
-
 
   /** Interface for cannons to return power and capacity */
   public interface IFluidCannon extends ITankBlock {

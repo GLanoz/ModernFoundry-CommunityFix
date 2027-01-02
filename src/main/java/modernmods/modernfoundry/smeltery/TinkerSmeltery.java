@@ -28,11 +28,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.registries.RegisterEvent;
-import modernmods.hilt.block.entity.HiltBlockEntity;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import modernmods.hilt.block.GaugeBlock;
 import modernmods.hilt.fluid.transfer.FluidContainerTransferManager;
@@ -48,7 +45,6 @@ import modernmods.modernfoundry.TConstruct;
 import modernmods.modernfoundry.common.TinkerModule;
 import modernmods.modernfoundry.common.TinkerTags;
 import modernmods.modernfoundry.common.registration.CastItemObject;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
 import modernmods.modernfoundry.fluids.TinkerFluids;
 import modernmods.modernfoundry.fluids.item.EmptyPotionTransfer;
 import modernmods.modernfoundry.library.recipe.FluidValues;
@@ -140,7 +136,6 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-
 import static modernmods.hilt.Hilt.commonResource;
 
 /**
@@ -404,7 +399,6 @@ public final class TinkerSmeltery extends TinkerModule {
   // dummy cast creation items
   public static final EnumObject<ArmorItem.Type,DummyMaterialItem> dummyPlating = ITEMS.registerEnum(ModifiableArmorMaterial.ARMOR_TYPES, "plating_dummy", type -> new DummyMaterialItem(ITEM_PROPS));
 
-
   /*
    * Recipe
    */
@@ -466,30 +460,30 @@ public final class TinkerSmeltery extends TinkerModule {
 
   @SubscribeEvent
   void registerCapabilities(RegisterCapabilitiesEvent event) {
-    registerFluid(event, tank.get());
-    registerFluid(event, drain.get());
-    registerFluid(event, duct.get());
-    registerFluid(event, channel.get());
-    registerFluid(event, fluidCannon.get());
-    registerFluid(event, lantern.get());
-    registerFluid(event, basin.get());
-    registerFluid(event, table.get());
-    registerFluid(event, proxyTank.get());
+    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, tank.get(), (be, side) -> be.getTank());
+    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, drain.get(), (be, side) -> be.exposedFluid());
+    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, duct.get(), (be, side) -> be.exposedFluid());
+    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, channel.get(), (be, side) -> be.exposedFluid(side));
+    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, fluidCannon.get(), (be, side) -> be.getTank());
+    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, lantern.get(), (be, side) -> be.getTank());
+    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, basin.get(), (be, side) -> be.getTank());
+    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, table.get(), (be, side) -> be.getTank());
+    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, proxyTank.get(), (be, side) -> be.getItemTank());
     event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, castingTank.get(), (be, side) -> be.getTank());
-    registerFluid(event, melter.get());
-    registerFluid(event, alloyer.get());
+    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, melter.get(), (be, side) -> be.getTank());
+    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, alloyer.get(), (be, side) -> be.getTank());
 
-    registerItem(event, chute.get());
-    registerItem(event, duct.get());
-    registerItem(event, heater.get());
+    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, chute.get(), (be, side) -> be.getItemHandler());
+    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, duct.get(), (be, side) -> be.getItemHandler());
+    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, heater.get(), (be, side) -> be.getItemHandler());
     event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, basin.get(), (be, side) -> be.getItemHandler());
     event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, table.get(), (be, side) -> be.getItemHandler());
     event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, castingTank.get(), (be, side) -> be.getItemHandler());
-    registerItem(event, fluidCannon.get());
-    registerItem(event, proxyTank.get());
-    registerItem(event, melter.get());
-    registerItem(event, smeltery.get());
-    registerItem(event, foundry.get());
+    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, fluidCannon.get(), (be, side) -> be.getItemHandler());
+    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, proxyTank.get(), (be, side) -> be.getItemTank());
+    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, melter.get(), (be, side) -> be.getItemHandler());
+    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, smeltery.get(), (be, side) -> be.getMeltingInventory());
+    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, foundry.get(), (be, side) -> be.getMeltingInventory());
 
     event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new CopperCanFluidHandler(stack), copperCan);
     registerTankItem(event, searedCastingTank);
@@ -506,14 +500,6 @@ public final class TinkerSmeltery extends TinkerModule {
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> modernmods.modernfoundry.library.tools.capability.fluid.ToolFluidCapability.getHandler(stack), item);
       }
     }
-  }
-
-  private static <BE extends HiltBlockEntity & modernmods.modernfoundry.smeltery.block.entity.ILegacyCapabilityBlockEntity> void registerFluid(RegisterCapabilitiesEvent event, BlockEntityType<BE> type) {
-    event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.getCapability(ForgeCapabilities.FLUID_HANDLER, side).orElse(null));
-  }
-
-  private static <BE extends HiltBlockEntity & modernmods.modernfoundry.smeltery.block.entity.ILegacyCapabilityBlockEntity> void registerItem(RegisterCapabilitiesEvent event, BlockEntityType<BE> type) {
-    event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> be.getCapability(ForgeCapabilities.ITEM_HANDLER, side).orElse(null));
   }
 
   private static void registerTankItem(RegisterCapabilitiesEvent event, ItemLike item) {
@@ -697,7 +683,6 @@ public final class TinkerSmeltery extends TinkerModule {
   private static void acceptIfTag(CreativeModeTab.Output output, Function<CastItemObject,ItemLike> getter, CastItemObject cast) {
     acceptIfTag(output, getter.apply(cast), ItemTags.create(commonResource(cast.getName().getPath() + "s")));
   }
-
 
   // properties
 

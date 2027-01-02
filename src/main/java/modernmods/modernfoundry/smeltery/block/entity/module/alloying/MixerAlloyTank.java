@@ -4,19 +4,16 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import net.minecraft.core.BlockPos;
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional;
-import java.util.function.Consumer;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
 import modernmods.hilt.block.entity.HiltBlockEntity;
-import modernmods.hilt.util.WeakConsumerWrapper;
 import modernmods.modernfoundry.common.TinkerTags;
 import modernmods.modernfoundry.library.recipe.alloying.IMutableAlloyTank;
 
@@ -41,10 +38,8 @@ public class MixerAlloyTank implements IMutableAlloyTank {
   private int temperature = 0;
 
   // side tank cache
-  /** Cache of tanks for each of the sides */
-  private final Map<Direction,LazyOptional<IFluidHandler>> inputs = new EnumMap<>(Direction.class);
-  /** Map of invalidation listeners for each side */
-  private final Map<Direction,Consumer<LazyOptional<IFluidHandler>>> listeners = new EnumMap<>(Direction.class);
+  private final Map<Direction,BlockCapabilityCache<IFluidHandler,Direction>> caches = new EnumMap<>(Direction.class);
+  private final Map<Direction,IFluidHandler> inputs = new EnumMap<>(Direction.class);
   /** Map of tank index to tank on the side */
   @Nullable
   private IFluidHandler[] indexedList = null;
@@ -70,9 +65,9 @@ public class MixerAlloyTank implements IMutableAlloyTank {
         int nextTank = 0;
         for (Direction direction : Direction.values()) {
           if (direction != Direction.DOWN) {
-            LazyOptional<IFluidHandler> handler = inputs.getOrDefault(direction, LazyOptional.empty());
-            if (handler.isPresent()) {
-              indexedList[nextTank] = handler.orElse(EmptyFluidHandler.INSTANCE);
+            IFluidHandler handler = inputs.get(direction);
+            if (handler != null) {
+              indexedList[nextTank] = handler;
               nextTank++;
             }
           }
@@ -134,47 +129,31 @@ public class MixerAlloyTank implements IMutableAlloyTank {
     if (world == null) {
       return;
     }
-    if (needsRefresh) {
-      for (Direction direction : Direction.values()) {
-        // update each direction we are missing
-        if (direction != Direction.DOWN && !inputs.containsKey(direction)) {
-          BlockPos target = parent.getBlockPos().relative(direction);
-          // limit by blocks as that gives the modpack more control, say they want to allow only scorched tanks
-          if (world.getBlockState(target).is(TinkerTags.Blocks.ALLOYER_TANKS)) {
-            BlockEntity te = world.getBlockEntity(target);
-            if (te != null) {
-              // if we found a tank, increment the number of tanks
-              IFluidHandler capability = world.getCapability(Capabilities.FluidHandler.BLOCK, target, null, te, direction.getOpposite());
-              if (capability != null) {
-                // attach a listener so we know when the side invalidates
-                inputs.put(direction, LazyOptional.of(() -> capability));
-                currentTanks++;
-              } else {
-                inputs.put(direction, LazyOptional.empty());
-              }
-            } else {
-              inputs.put(direction, LazyOptional.empty());
-            }
-          }
-        }
+    if (!needsRefresh && world instanceof ServerLevel) return;
+    inputs.clear();
+    indexedList = null;
+    for (Direction side : Direction.values()) {
+      if (side == Direction.DOWN) continue;
+      BlockPos target = parent.getBlockPos().relative(side);
+      IFluidHandler handler;
+      if (world instanceof ServerLevel server) {
+        handler = caches.computeIfAbsent(side, key -> BlockCapabilityCache.create(
+          Capabilities.FluidHandler.BLOCK, server, target, key.getOpposite(),
+          () -> !parent.isRemoved(), () -> refresh(key, false))).getCapability();
+      } else {
+        handler = world.hasChunkAt(target) ? world.getCapability(Capabilities.FluidHandler.BLOCK, target, side.getOpposite()) : null;
       }
-      needsRefresh = false;
+      if (handler != null && handler.getTanks() > 0 && world.getBlockState(target).is(TinkerTags.Blocks.ALLOYER_TANKS)) {
+        inputs.put(side, handler);
+      }
     }
+    currentTanks = inputs.size();
+    needsRefresh = false;
   }
 
-  /**
-   * Called on block update or when a capability invalidates to mark that a direction needs updates
-   * @param direction  Side updating
-   * @param checkInput If true, validates that the side contains an input before reducing tank count. False when invalidated through the capability
-   * */
   public void refresh(Direction direction, boolean checkInput) {
-    if (direction == Direction.DOWN) {
-      return;
-    }
-    if (!checkInput || (inputs.containsKey(direction) && inputs.get(direction).isPresent())) {
-      currentTanks--;
-    }
-    inputs.remove(direction);
+    if (direction == Direction.DOWN) return;
+    if (checkInput) caches.remove(direction);
     needsRefresh = true;
     indexedList = null;
   }

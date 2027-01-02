@@ -7,7 +7,6 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional;
 import net.neoforged.neoforge.items.IItemHandler;
 import modernmods.hilt.inventory.BaseContainerMenu;
 import modernmods.hilt.inventory.EmptyItemHandler;
@@ -21,7 +20,6 @@ public class SideInventoryContainer<TILE extends BlockEntity> extends BaseContai
   private final int columns;
   @Getter
   private final int slotCount;
-  protected final LazyOptional<IItemHandler> itemHandler;
 
   public SideInventoryContainer(MenuType<?> containerType, int windowId, Inventory inv, @Nullable TILE tile, int x, int y, int columns) {
     this(containerType, windowId, inv, tile, null, x, y, columns);
@@ -30,17 +28,11 @@ public class SideInventoryContainer<TILE extends BlockEntity> extends BaseContai
   public SideInventoryContainer(MenuType<?> containerType, int windowId, Inventory inv, @Nullable TILE tile, @Nullable Direction inventoryDirection, int x, int y, int columns) {
     super(containerType, windowId, inv, tile);
 
-    // must have a TE
-    if (tile == null) {
-      this.itemHandler = LazyOptional.of(() -> EmptyItemHandler.INSTANCE);
-    } else {
-      var level = tile.getLevel();
-      IItemHandler handler = level == null ? null : level.getCapability(Capabilities.ItemHandler.BLOCK, tile.getBlockPos(), tile.getBlockState(), tile, inventoryDirection);
-      this.itemHandler = LazyOptional.ofNullable(handler);
-    }
+    var level = tile == null ? null : tile.getLevel();
+    IItemHandler handler = level == null ? null : level.getCapability(
+      Capabilities.ItemHandler.BLOCK, tile.getBlockPos(), tile.getBlockState(), tile, inventoryDirection);
+    if (handler == null) handler = EmptyItemHandler.INSTANCE;
 
-    // slot properties
-    IItemHandler handler = itemHandler.orElse(EmptyItemHandler.INSTANCE);
     this.slotCount = handler.getSlots();
     this.columns = Math.max(1, columns);
     int rows = this.slotCount / this.columns;

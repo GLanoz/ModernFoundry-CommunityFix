@@ -1,6 +1,5 @@
 package modernmods.modernfoundry.smeltery.block.entity.controller;
 import net.minecraft.core.HolderLookup;
-import modernmods.modernfoundry.smeltery.block.entity.ILegacyCapabilityBlockEntity;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -15,10 +14,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.Capability;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import modernmods.hilt.block.entity.NameableBlockEntity;
 import modernmods.modernfoundry.TConstruct;
 import modernmods.modernfoundry.common.TinkerTags;
@@ -35,13 +30,12 @@ import modernmods.modernfoundry.smeltery.block.entity.module.alloying.MixerAlloy
 import modernmods.modernfoundry.smeltery.block.entity.module.alloying.SingleAlloyingModule;
 import modernmods.modernfoundry.smeltery.menu.AlloyerContainerMenu;
 
-import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
  * Dedicated alloying block
  */
-public class AlloyerBlockEntity extends NameableBlockEntity implements ITankBlockEntity, ILegacyCapabilityBlockEntity {
+public class AlloyerBlockEntity extends NameableBlockEntity implements ITankBlockEntity {
   /** Max capacity for the tank */
   private static final int TANK_CAPACITY = TankType.INGOT_TANK.getCapacity();
   /** Name of the container */
@@ -52,8 +46,6 @@ public class AlloyerBlockEntity extends NameableBlockEntity implements ITankBloc
   /** Tank for this mixer */
   @Getter
   protected final FluidTankAnimated tank = new FluidTankAnimated(TANK_CAPACITY, this);
-  /* Capability for return */
-  private final LazyOptional<IFluidHandler> tankHolder = LazyOptional.of(() -> tank);
 
   // modules
   /** Logic for a mixer alloying */
@@ -80,24 +72,6 @@ public class AlloyerBlockEntity extends NameableBlockEntity implements ITankBloc
     super(type, pos, state, NAME);
     this.fuelModule = new SolidFuelModule(this, pos.below());
   }
-
-  /*
-   * Capability
-   */
-
-  @Nonnull
-  public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction facing) {
-    if (capability == ForgeCapabilities.FLUID_HANDLER) {
-      return tankHolder.cast();
-    }
-    return modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional.empty(); // TODO(neoforge-capabilities): re-expose via RegisterCapabilitiesEvent
-  }
-
-  public void invalidateCaps() {
-    // TODO(neoforge-capabilities): re-expose via RegisterCapabilitiesEvent (was super.invalidateCaps();)
-    this.tankHolder.invalidate();
-  }
-
 
   /*
    * Alloying
@@ -167,7 +141,6 @@ public class AlloyerBlockEntity extends NameableBlockEntity implements ITankBloc
   public AbstractContainerMenu createMenu(int id, Inventory inv, Player playerEntity) {
     return new AlloyerContainerMenu(id, inv, this);
   }
-
 
   /*
    * NBT

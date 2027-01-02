@@ -233,6 +233,8 @@ public class FancyItemFrameEntity extends ItemFrame implements IEntityAdditional
     super.addAdditionalSaveData(compound);
     int frameId = this.getFrameId();
     compound.putInt(TAG_VARIANT, frameId);
+    // Vanilla stores its own rotation accessor. Keep the full modded range (0..16).
+    compound.putByte("ItemRotation", (byte)getRotation());
     if (doesRotate(frameId)) {
       compound.putInt(TAG_ROTATION_TIMER, rotationTimer);
     }
@@ -243,6 +245,9 @@ public class FancyItemFrameEntity extends ItemFrame implements IEntityAdditional
     super.readAdditionalSaveData(compound);
     int frameId = compound.getInt(TAG_VARIANT);
     this.entityData.set(VARIANT, frameId);
+    if (compound.contains("ItemRotation", net.minecraft.nbt.Tag.TAG_ANY_NUMERIC)) {
+      setRotation(Math.max(0, compound.getInt("ItemRotation")), false);
+    }
     if (doesRotate(frameId)) {
       rotationTimer = compound.getInt(TAG_ROTATION_TIMER);
     }
