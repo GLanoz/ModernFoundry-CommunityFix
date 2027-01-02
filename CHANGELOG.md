@@ -1,3 +1,55 @@
+# Changelog
+
+## CommunityFix 2.1.1 — 2027-01-02
+
+This release collects the CommunityFix changes since the unofficial 1.6.2 port for Minecraft 1.21.1. It targets NeoForge 21.1.240 and Java 21 and bundles Hilt 1.14 and Sable Companion. Back up your world, remove the previous mod JAR and use the same version on the server and clients.
+
+### Smeltery, Foundry and inventories
+
+- Keep unprocessed items in the controller when a structure breaks or shrinks. Items in inactive slots can be removed or processed once the structure expands. Breaking the controller drops the remaining items once.
+- Restore missing item drops from affected containers and preserve slot indices above 255 in large melting inventories.
+- Reserve space for the main output and all Foundry byproducts before consuming ore. Space out retries when storage is full.
+- Fix cooling, fuel checks and fuel source replacement. Faucets now subtract the amount the destination actually accepts.
+- Migrate block and item handlers to NeoForge capabilities and refresh neighboring fluid handlers when connections change.
+- Preserve inventory components in tools and handle stacked tanks without duplicating their contents.
+
+### Fluids, potions and casting
+
+- Sneak and right-click a Modern Foundry tank with a single Melting tool to transfer fluid. Excess fluid stays in the tool.
+- Preserve the source fluid in Creative mode when filling or emptying tanks. Fix repeated bottling and avoid extra empty containers.
+- Restore transfers from potion buckets and slime bottles. Keep potion data in tanks, buckets, copper cans and converted tipped arrows.
+- Pour a potion bucket onto a block to create an effect cloud. English and Ukrainian tooltips explain why drinking from the bucket grants 2.5 times the bottled duration for timed effects.
+- Fix obsidian melting, honey and rabbit stew fluid tags, plate casts and glass arrowhead recycling. Each glass arrowhead returns 250 mB.
+- Update legacy recipe conditions for NeoForge and correct fluid units for Venom, Fiery Liquid and slime.
+
+### Equipment, loot and world interactions
+
+- Restore global loot modifier registration for Severing and necrotic bone drops. Fix arrow piercing and persistent modifier lookups.
+- Preserve projectile ownership for shurikens, Glowballs and EFLN. Use precise spawn positions for these projectiles and indestructible item entities.
+- Fix fancy frame facing and preserve displayed item rotation. Restore climbing on seared and scorched ladders.
+- Restore the staff Embellishment overlay, tinted armor trims and Queen’s Slime lighting. Use the tinted base for supported armor trims when no dedicated sprite exists.
+- Restore 126 missing textures and the Lucky overlay for large Cleavers.
+
+### JEI and Creative inventory
+
+- Restore missing Smeltery and World entries after joining a server. Include named material variants such as Crimson and Warped Hyphae.
+- Match composite casting inputs to the selected output material, including the wooden base for Nahuatl.
+- Fix entity melting and Severing displays for mobs without spawn eggs. Show rabbit stew transfers and hide Embellishment recipes with no compatible equipment.
+- Use the active connection’s enchantment registry for worktable recipes and move detailed JEI diagnostics to debug logging.
+
+### Books, interface and translations
+
+- Restore the advancement tab and update item predicates, icons, island discovery, tank checks and starting book conditions for Minecraft 1.21.1.
+- Support grouped material tiers in books, restore Slime, Ribcage, Shell and Laces sections, and fix navigation, material descriptions and the Slimy Armor icon.
+- Keep the cursor in place when switching stations.
+- Add Ukrainian translations for the interface, all six books, Ponder tutorials and Hilt. Thanks to Fursikr for contributing translations.
+
+---
+
+# Historical changelogs
+
+The following entries belong to the Unofficial Port and Modern Foundry projects. Their version numbers and unreleased notes predate the independent CommunityFix release series.
+
 # 1.6.2
 * Fixed tools and armor with a tank not exposing their fluid: they can now exchange fluid with tanks and other fluid storage by right-clicking, and with each other in the inventory.
 * Slurping a fluid that is not food now puts the tool on a 2 second cooldown.
