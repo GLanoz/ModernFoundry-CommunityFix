@@ -6,7 +6,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import modernmods.hilt.client.screen.MultiModuleScreen;
 import modernmods.hilt.inventory.BaseContainerMenu;

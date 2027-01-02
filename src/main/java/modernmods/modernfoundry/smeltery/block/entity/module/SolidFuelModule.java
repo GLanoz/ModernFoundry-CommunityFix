@@ -4,61 +4,28 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import modernmods.modernfoundry.compat.neoforged.neoforge.common.ForgeHooks;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional;
-import java.util.function.Consumer;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import modernmods.hilt.block.entity.HiltBlockEntity;
-import modernmods.hilt.inventory.EmptyItemHandler;
-import modernmods.hilt.util.WeakConsumerWrapper;
 import modernmods.modernfoundry.TConstruct;
 import modernmods.modernfoundry.library.recipe.TinkerRecipeTypes;
 import modernmods.modernfoundry.library.recipe.fuel.MeltingFuel;
 import modernmods.modernfoundry.library.recipe.fuel.MeltingFuelLookup;
-import modernmods.modernfoundry.library.utils.Util;
 
 import javax.annotation.Nullable;
 
 /** Fuel module variant that supports both item and fluid fuels. Only supports a single fluid position which should not change. */
 public class SolidFuelModule extends FuelModule {
-  /** Listener to attach to stored item capabilities */
-  private final Consumer<LazyOptional<IItemHandler>> itemListener = new WeakConsumerWrapper<>(this, SolidFuelModule::resetHandler);
-
   /** Location of the fuel tank */
   private final BlockPos fuelPos;
-  /** Last item handler where items were extracted */
-  @Nullable
-  private LazyOptional<IItemHandler> itemHandler;
-
   public SolidFuelModule(HiltBlockEntity parent, BlockPos fuelPos) {
     super(parent);
     this.fuelPos = fuelPos;
   }
-
-  @Override
-  protected void resetHandler(@Nullable LazyOptional<?> source) {
-    // if the source is either of our handlers, clear both listeners to ensure cleanest refetc
-    if (source == null || source == itemHandler || source == fluidHandler) {
-      // remove listeners for efficiency, but we have to skip removing the listener that caused this
-      if (Util.isForge()) {
-        if (itemHandler != null && itemHandler != source) {
-          itemHandler.removeListener(itemListener);
-        }
-        if (fluidHandler != null && fluidHandler != source) {
-          fluidHandler.removeListener(fluidListener);
-        }
-      }
-      itemHandler = null;
-      fluidHandler = null;
-    }
-  }
-
 
   /* Fuel updating */
 
@@ -106,54 +73,19 @@ public class SolidFuelModule extends FuelModule {
     return 0;
   }
 
-  /** Identity check also catches replacements when legacy listeners are unavailable. */
   @Nullable
-  private BlockEntity cachedSource;
-
-  private void fetchHandlers() {
-    Level level = getLevel();
-    BlockEntity te = level.hasChunkAt(fuelPos) ? level.getBlockEntity(fuelPos) : null;
-    if (te != null && te.isRemoved()) {
-      te = null;
-    }
-    if (cachedSource == te && fluidHandler != null && itemHandler != null) {
-      return;
-    }
-    resetHandler(null);
-    cachedSource = te;
-    if (te != null) {
-      // first, identify a capability that has what we need
-      // on the chance both are present, we prioritize fluid; we don't expect that to change
-      IFluidHandler fluidCapability = getLevel().getCapability(Capabilities.FluidHandler.BLOCK, fuelPos, null, te, null);
-      fluidHandler = LazyOptional.ofNullable(fluidCapability);
-      if (fluidHandler.isPresent()) {
-        fluidHandler.addListener(fluidListener);
-      }
-      IItemHandler itemCapability = getLevel().getCapability(Capabilities.ItemHandler.BLOCK, fuelPos, null, te, null);
-      itemHandler = LazyOptional.ofNullable(itemCapability);
-      if (itemHandler.isPresent()) {
-        itemHandler.addListener(itemListener);
-      }
-    } else {
-      fluidHandler = LazyOptional.empty();
-      itemHandler = LazyOptional.empty();
-    }
+  private IItemHandler items() {
+    Level level = parent.getLevel();
+    return level != null && level.hasChunkAt(fuelPos) ? level.getCapability(Capabilities.ItemHandler.BLOCK, fuelPos, null) : null;
   }
 
   @Override
   public int findFuel(boolean consume) {
-    fetchHandlers();
-    assert fluidHandler != null;
-    assert itemHandler != null;
-
     // prioritize liquid fuel - it usually goes hotter
-    int temperature = 0;
-    if (fluidHandler.isPresent()) {
-      temperature = tryLiquidFuel(fluidHandler.orElse(EmptyFluidHandler.INSTANCE), consume);
-    }
-    // next, try solid fuel
-    if (temperature == 0 && itemHandler.isPresent()) {
-      temperature = trySolidFuel(itemHandler.orElse(EmptyItemHandler.INSTANCE), consume);
+    int temperature = tryLiquidFuel(getTank(), consume);
+    if (temperature == 0) {
+      IItemHandler handler = items();
+      if (handler != null) temperature = trySolidFuel(handler, consume);
     }
     // no handler found, tell client of the lack of fuel
     if (temperature == 0 && consume) {
@@ -168,25 +100,14 @@ public class SolidFuelModule extends FuelModule {
 
   @Override
   public FuelInfo getFuelInfo() {
-    fetchHandlers();
-    assert itemHandler != null;
-
-    FuelInfo info = super.getFuelInfo();
-    if (info.isEmpty() && itemHandler.isPresent()) {
-      return FuelInfo.ITEM;
-    }
-    return info;
+    FuelInfo info = describeFuel(getTank());
+    return info.isEmpty() && items() != null ? FuelInfo.ITEM : info;
   }
 
-
-  /* Fluid handler */
-
-  /** Gets the fluid handler for proxy */
   public IFluidHandler getTank() {
-    if (parent.getLevel() != null) fetchHandlers();
-    if (fluidHandler != null) {
-      return fluidHandler.orElse(EmptyFluidHandler.INSTANCE);
-    }
-    return EmptyFluidHandler.INSTANCE;
+    Level level = parent.getLevel();
+    IFluidHandler tank = level != null && level.hasChunkAt(fuelPos)
+      ? level.getCapability(Capabilities.FluidHandler.BLOCK, fuelPos, null) : null;
+    return tank == null ? EmptyFluidHandler.INSTANCE : tank;
   }
 }

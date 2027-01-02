@@ -4,7 +4,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
 import modernmods.hilt.inventory.SmartItemHandlerSlot;
 import modernmods.modernfoundry.shared.inventory.TriggeringBaseContainerMenu;
 import modernmods.modernfoundry.smeltery.TinkerSmeltery;
