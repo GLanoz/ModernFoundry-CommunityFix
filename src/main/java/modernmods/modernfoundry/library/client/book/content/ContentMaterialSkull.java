@@ -59,7 +59,7 @@ public class ContentMaterialSkull extends AbstractMaterialContent {
 
   @Override
   protected String getTextKey(MaterialId material) {
-    return String.format(detailed ? "material.%s.%s.skull_encyclopedia" : "material.%s.%s.skull_flavor", material.getNamespace(), material.getPath());
+    return materialText(material, "skull");
   }
 
   /** Gets the recipe to cast this skull */
