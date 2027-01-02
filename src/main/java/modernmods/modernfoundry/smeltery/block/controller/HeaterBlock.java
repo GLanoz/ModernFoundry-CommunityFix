@@ -55,14 +55,13 @@ public class HeaterBlock extends ControllerBlock {
   @SuppressWarnings("deprecation")
   public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
     if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof HeaterBlockEntity heater) {
-      heater.getCapability(modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities.ITEM_HANDLER, null).ifPresent(handler -> {
-        for (int i = 0; i < handler.getSlots(); i++) {
-          ItemStack stack = handler.getStackInSlot(i);
-          if (!stack.isEmpty()) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack.copy());
-          }
+      var handler = heater.getItemHandler();
+      for (int i = 0; i < handler.getSlots(); i++) {
+        ItemStack stack = handler.getStackInSlot(i);
+        if (!stack.isEmpty()) {
+          Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack.copy());
         }
-      });
+      }
     }
     super.onRemove(state, level, pos, newState, isMoving);
   }

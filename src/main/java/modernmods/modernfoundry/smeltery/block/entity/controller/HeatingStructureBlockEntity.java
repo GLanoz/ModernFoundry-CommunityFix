@@ -1,9 +1,7 @@
 package modernmods.modernfoundry.smeltery.block.entity.controller;
-import modernmods.modernfoundry.smeltery.block.entity.ILegacyCapabilityBlockEntity;
 
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
@@ -24,12 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.Capability;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import modernmods.hilt.block.entity.IRetexturedBlockEntity;
 import modernmods.hilt.block.entity.NameableBlockEntity;
@@ -62,10 +55,9 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
-
 import static modernmods.hilt.util.RetexturedHelper.TAG_TEXTURE;
 
-public abstract class HeatingStructureBlockEntity extends NameableBlockEntity implements IMasterLogic, ISmelteryTankHandler, IRetexturedBlockEntity, ILegacyCapabilityBlockEntity {
+public abstract class HeatingStructureBlockEntity extends NameableBlockEntity implements IMasterLogic, ISmelteryTankHandler, IRetexturedBlockEntity {
   private static final String TAG_STRUCTURE = "multiblock";
   private static final String TAG_TANK = "tank";
   private static final String TAG_INVENTORY = "inventory";
@@ -94,15 +86,9 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
   /** Tank instance for this smeltery */
   @Getter
   protected final SmelteryTank<HeatingStructureBlockEntity> tank = new SmelteryTank<>(this);
-  /** Capability to pass to drains for fluid handling */
-  @Getter
-  private LazyOptional<IFluidHandler> fluidCapability = LazyOptional.empty();
-
   /** Inventory handling melting items */
   @Getter
   protected final MeltingModuleInventory meltingInventory = createMeltingInventory();
-
-  private final LazyOptional<IItemHandler> itemCapability = LazyOptional.of(() -> meltingInventory);
 
   /** Fuel module */
   @Getter
@@ -110,10 +96,8 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
   /** Current fuel consumption rate */
   protected int fuelRate = 1;
 
-
   /** Module handling entity interaction */
   protected final EntityMeltingModule entityModule = new EntityMeltingModule(this, tank, this::canMeltEntities, this::insertIntoInventory, () -> structure == null ? null : structure.getBounds());
-
 
   /* Instance data, this data is not written to Tag */
   /** Timer to allow delaying actions based on number of ticks alive */
@@ -310,25 +294,6 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
     }
   }
 
-  /* Capability */
-
-  public void invalidateCaps() {
-    // TODO(neoforge-capabilities): re-expose via RegisterCapabilitiesEvent (was super.invalidateCaps();)
-    this.itemCapability.invalidate();
-    // fluidCapability is only used by drains, but still need to invalidate it so drains stop talking to an invalid smeltery
-    // on the chance we have no fluid capability (invalid structure), this will simply no-op internally
-    this.fluidCapability.invalidate();
-  }
-
-  @Nonnull
-  public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction facing) {
-    if (capability == ForgeCapabilities.ITEM_HANDLER) {
-      return itemCapability.cast();
-    }
-    return modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional.empty(); // TODO(neoforge-capabilities): re-expose via RegisterCapabilitiesEvent
-  }
-
-
   /* Structure */
 
   /**
@@ -378,21 +343,10 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
       TinkerNetwork.getInstance().sendToClientsAround(
         new StructureUpdatePacket(worldPosition, newStructure.getMinPos(), newStructure.getMaxPos(), newStructure.getTanks()), level, worldPosition);
 
-      // update tank capability, do first for update listeners on the drain blocks
-      if (!fluidCapability.isPresent()) {
-        fluidCapability = LazyOptional.of(() -> tank);
-      }
-
       // set master positions
-      newStructure.assignMaster(this, oldStructure);
       setStructure(newStructure);
+      newStructure.assignMaster(this, oldStructure);
     } else {
-      // remove tank capability
-      if (fluidCapability.isPresent()) {
-        fluidCapability.invalidate();
-        fluidCapability = LazyOptional.empty();
-      }
-
       // clear positions
       if (oldStructure != null) {
         oldStructure.clearMaster(this);
@@ -517,7 +471,6 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
     return ItemHandlerHelper.insertItem(meltingInventory, stack, false);
   }
 
-
   /* UI and sync */
 
   @Nullable
@@ -566,7 +519,6 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
            || isDebugItem(player.getItemBySlot(EquipmentSlot.HEAD));
   }
 
-
   /* Retexturing */
 
   @Override
@@ -583,8 +535,6 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
       RetexturedHelper.onTextureUpdated(this);
     }
   }
-
-
 
   /* Tag */
 
@@ -605,9 +555,6 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
     }
     if (nbt.contains(TAG_STRUCTURE, Tag.TAG_COMPOUND)) {
       setStructure(multiblock.readFromTag(nbt.getCompound(TAG_STRUCTURE), this.worldPosition));
-      if (structure != null) {
-        fluidCapability = LazyOptional.of(() -> tank);
-      }
     }
     // only exists to be sent server to client in update packets
     if (nbt.contains(TAG_ERROR_POS, Tag.TAG_COMPOUND)) {
@@ -709,9 +656,7 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
     return nbt;
   }
 
-
   /* Helpers */
-
 
   /** Handles the unchecked cast for a block entity ticker */
   @Nullable

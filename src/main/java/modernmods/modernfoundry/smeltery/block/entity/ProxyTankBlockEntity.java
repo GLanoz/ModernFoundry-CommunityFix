@@ -3,7 +3,6 @@ package modernmods.modernfoundry.smeltery.block.entity;
 import net.minecraft.core.HolderLookup;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.InteractionHand;
@@ -11,25 +10,18 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.Capability;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional;
-import org.jetbrains.annotations.Nullable;
 import modernmods.hilt.block.entity.HiltBlockEntity;
 import modernmods.hilt.fluid.FluidTransferHelper;
 import modernmods.modernfoundry.library.fluid.IFluidTankUpdater;
 import modernmods.modernfoundry.smeltery.TinkerSmeltery;
 import modernmods.modernfoundry.smeltery.block.entity.tank.ProxyItemTank;
-
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
 
 /** Block entity with a tank that proxies to the nested item handler */
-public class ProxyTankBlockEntity extends HiltBlockEntity implements IFluidTankUpdater, ILegacyCapabilityBlockEntity {
+public class ProxyTankBlockEntity extends HiltBlockEntity implements IFluidTankUpdater {
   /** Direct access to the fluid handler and item handler */
   @Getter
   private final ProxyItemTank<ProxyTankBlockEntity> itemTank = new ProxyItemTank<>(this);
-  /** Capability instance for both items and fluids */
-  private final LazyOptional<ProxyItemTank<?>> capability = LazyOptional.of(() -> itemTank);
   /** Last comparator strength to reduce block updates */
   private int lastStrength = -1;
   protected ProxyTankBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -39,22 +31,6 @@ public class ProxyTankBlockEntity extends HiltBlockEntity implements IFluidTankU
   public ProxyTankBlockEntity(BlockPos pos, BlockState state) {
     this(TinkerSmeltery.proxyTank.get(), pos, state);
   }
-
-
-  /* Capability */
-
-  public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
-    if (cap == ForgeCapabilities.ITEM_HANDLER || cap == ForgeCapabilities.FLUID_HANDLER) {
-      return capability.cast();
-    }
-    return modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional.empty(); // TODO(neoforge-capabilities): re-expose via RegisterCapabilitiesEvent
-  }
-
-  public void invalidateCaps() {
-    // TODO(neoforge-capabilities): re-expose via RegisterCapabilitiesEvent (was super.invalidateCaps();)
-    capability.invalidate();
-  }
-
 
   /* Comparators */
 
@@ -134,7 +110,6 @@ public class ProxyTankBlockEntity extends HiltBlockEntity implements IFluidTankU
       itemTank.setStack(inventory);
     }
   }
-
 
   /* NBT */
   private static final String TAG_ITEM = "item";

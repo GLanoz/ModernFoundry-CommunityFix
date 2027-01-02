@@ -25,16 +25,12 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.Capability;
-import modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities;
-import modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import modernmods.hilt.fluid.FluidTransferHelper;
-import modernmods.hilt.recipe.helper.RecipeHelper;
 import modernmods.hilt.util.BlockEntityHelper;
 import modernmods.modernfoundry.TConstruct;
 import modernmods.modernfoundry.common.Sounds;
@@ -55,7 +51,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.Optional;
 
-public abstract class CastingBlockEntity extends TableBlockEntity implements WorldlyContainer, FluidUpdatePacket.IFluidPacketReceiver, ILegacyCapabilityBlockEntity {
+public abstract class CastingBlockEntity extends TableBlockEntity implements WorldlyContainer, FluidUpdatePacket.IFluidPacketReceiver {
   // slots
   public static final int INPUT = 0;
   public static final int OUTPUT = 1;
@@ -74,7 +70,6 @@ public abstract class CastingBlockEntity extends TableBlockEntity implements Wor
   /** Special casting fluid tank */
   @Getter
   private final CastingFluidHandler tank = new CastingFluidHandler(this);
-  private final LazyOptional<CastingFluidHandler> holder = LazyOptional.of(() -> tank);
 
   /* Casting recipes */
   /** Recipe type for casting recipes, may be basin or table */
@@ -122,13 +117,6 @@ public abstract class CastingBlockEntity extends TableBlockEntity implements Wor
     this.moldingType = moldingType;
     this.castingInventory = new CastingContainerWrapper(this);
     this.moldingInventory = new MoldingContainerWrapper(itemHandler, INPUT);
-  }
-
-  @Nonnull
-  public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> capability, @Nullable Direction facing) {
-    if (capability == ForgeCapabilities.FLUID_HANDLER)
-      return holder.cast();
-    return modernmods.modernfoundry.compat.neoforged.neoforge.common.util.LazyOptional.empty(); // TODO(neoforge-capabilities): re-expose via RegisterCapabilitiesEvent
   }
 
   /**
@@ -372,7 +360,6 @@ public abstract class CastingBlockEntity extends TableBlockEntity implements Wor
     return castingRecipe;
   }
 
-
   /**
    * Finds a molding recipe for the given inventory
    * @return  Recipe, or null if no recipe found
@@ -390,7 +377,6 @@ public abstract class CastingBlockEntity extends TableBlockEntity implements Wor
     }
     return null;
   }
-
 
   /**
    * Called from CastingFluidHandler.fill()
@@ -502,7 +488,6 @@ public abstract class CastingBlockEntity extends TableBlockEntity implements Wor
     return null;
   }
 
-
   /* TER display */
 
   /**
@@ -554,7 +539,6 @@ public abstract class CastingBlockEntity extends TableBlockEntity implements Wor
     // 0: empty
     return 0;
   }
-
 
   /* Tag */
 
@@ -642,7 +626,6 @@ public abstract class CastingBlockEntity extends TableBlockEntity implements Wor
       super(TinkerSmeltery.table.get(), pos, state, TinkerRecipeTypes.CASTING_TABLE.get(), TinkerRecipeTypes.MOLDING_TABLE.get(), TinkerTags.Items.TABLE_EMPTY_CASTS);
     }
   }
-
 
   /* Helpers */
 

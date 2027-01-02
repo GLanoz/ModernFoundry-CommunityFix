@@ -346,9 +346,6 @@ public class ChannelBlock extends Block implements EntityBlock {
 
 		// if we have changes, apply them and return success
 		if (newState != null) {
-			if (!world.isClientSide && world.getBlockEntity(pos) instanceof ChannelBlockEntity te) {
-				te.refreshNeighbor(newState, side);
-			}
 			world.setBlockAndUpdate(pos, newState);
 			return InteractionResult.SUCCESS;
 		}
@@ -366,9 +363,6 @@ public class ChannelBlock extends Block implements EntityBlock {
       if (isPowered != state.getValue(POWERED)) {
         state = state.setValue(POWERED, isPowered).setValue(DOWN, isPowered && canConnect(world, pos, Direction.DOWN));
         world.setBlock(pos, state, Block.UPDATE_CLIENTS);
-      }
-      if (world.getBlockEntity(pos) instanceof ChannelBlockEntity te) {
-        te.removeCachedNeighbor(Util.directionFromOffset(pos, fromPos));
       }
     }
   }
