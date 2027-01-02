@@ -100,7 +100,7 @@
     "name": "armor",
     "icon": {
       "item": {
-        "type": "c:nbt",
+        "type": "forge:nbt",
         "item": "modernfoundry:slime_boots",
         "nbt": {
           "tic_broken": false,
